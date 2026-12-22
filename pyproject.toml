@@ -1,0 +1,38 @@
+[project]
+name = "ienim-schedule-web"
+version = "0.1.0"
+description = "Веб-платформа конструктора расписания ИЕНИМ"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=2.0,<3.0",
+    "openpyxl>=3.1,<4.0",
+    "ortools>=9.10,<10.0",
+    "pandas>=2.2,<4.0",
+]
+
+[project.optional-dependencies]
+web = [
+    "fastapi>=0.110,<1.0",
+    "uvicorn[standard]>=0.27,<1.0",
+    "python-multipart>=0.0.9",
+    "sqlalchemy>=2.0,<3.0",
+    "alembic>=1.13,<2.0",
+    "redis>=5.0,<7.0",
+    "arq>=0.26,<1.0",
+]
+dev = [
+    "pytest>=8.0",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["app*", "parser*", "teachers_fio*"]
+exclude = ["seed-data*", "runs*", "docs*", "tests*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
