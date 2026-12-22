@@ -52,13 +52,14 @@ DEFAULT_PARSER_CONFIG = {
 class Importer:
     """Read the course load, room catalog and teacher preferences from XLSX."""
 
-    data_dir = Path(__file__).resolve().parent / "tables"
+    semester_dir = Path(__file__).resolve().parents[1] / "seed-data" / "semester-2026-27"
+    data_dir = semester_dir / "inputs"
     config_file = Path(__file__).resolve().parent / "config.json"
     rooms_file = data_dir / "rooms.xlsx"
     rooms_sheet = "Аудитории"
-    courses_file = data_dir / "table.xlsx"
-    desires_file = data_dir / "table3.xlsx"
-    pe_file = data_dir / "Физкультура 26-27.xlsx"
+    courses_file = data_dir / "courses.xlsx"
+    desires_file = semester_dir / "wishes" / "teacher-wishes-spring.xlsx"
+    pe_file = data_dir / "physical-education.xlsx"
     pe_sheet = "Лист1"
     pe_institute = "ИЕНиМ"
     course_sheets = ["ХИМ", "ФИНЗ", "ФИНЗ Магистры", "ЭБМ", "МАТЕМАТИКИ", "МАТЕМАТИКИ (ПО ВЫБОРУ)"]
@@ -476,6 +477,10 @@ class Importer:
         if id_column is None:
             raise ParserValidationError(
                 f"Лист {self.rooms_sheet!r}: не найдена колонка «Ауд.»")
+        # Универсальный справочник не содержит семестровой занятости.
+        if not all(day in rooms_df.columns.get_level_values(0) for day in self.days):
+            self._warn_once("В справочнике нет полной сетки занятости аудиторий.")
+            return []
         campus_column = self._room_campus_column(rooms_df)
         room_ids = {room["id"] for room in rooms}
         slot_lookup = {(slot["day"].upper(), slot["slot_index"]): slot["id"]
@@ -612,7 +617,7 @@ class Importer:
         text = re.sub(r"^(\d+)\.0$", r"\1", text)
         text = re.sub(r"\s+", "", text)
         # Номера 266/1, 266/2 и 266/3 — части одной аудитории 266.
-        return re.sub(r"/[123]$", "", text)
+        return re.sub(r"^((?:[КТ]-)?266)/[123]$", r"\1", text)
 
     def _normalize_room_type(self, value: object) -> str | None:
         """Normalize the raw "Вид" value without interpreting its meaning."""
@@ -3516,23 +3521,21 @@ class Importer:
 
 
 def build_arg_parser() -> argparse.ArgumentParser:
-    """Describe the parser CLI. Defaults point at parser/tables, not the cwd."""
-    data_dir = Path(__file__).resolve().parent / "tables"
     parser = argparse.ArgumentParser(
         prog="python -m parser.importer",
         description="Собрать JSON для солвера из Excel-файлов нагрузки, аудиторий и анкеты.")
     parser.add_argument(
-        "--courses", dest="courses_file", type=Path, default=data_dir / "table.xlsx",
-        help="Excel с нагрузкой (по умолчанию parser/tables/table.xlsx)")
+        "--courses", dest="courses_file", type=Path, default=Importer.courses_file,
+        help="Excel с нагрузкой (по умолчанию %(default)s)")
     parser.add_argument(
         "--rooms", "--reference", dest="rooms_file", type=Path,
-        default=data_dir / "rooms.xlsx",
+        default=Importer.rooms_file,
         help="Excel со справочником аудиторий (универсальный inventory, "
-             "по умолчанию parser/tables/rooms.xlsx; legacy: table2.xlsx)")
+             "по умолчанию %(default)s)")
     parser.add_argument(
         "--desires", dest="desires_file", type=Path,
-        default=data_dir / "table3.xlsx",
-        help="Excel с анкетой преподавателей (по умолчанию parser/tables/table3.xlsx)")
+        default=Importer.desires_file,
+        help="Excel с анкетой преподавателей (по умолчанию %(default)s)")
     parser.add_argument(
         "--config", dest="config_file", type=Path, default=None,
         help="JSON-конфиг парсера (по умолчанию parser/config.json)")
@@ -3548,9 +3551,9 @@ def build_arg_parser() -> argparse.ArgumentParser:
         help=f"Имя листа аудиторий (по умолчанию {Importer.rooms_sheet!r})")
     parser.add_argument(
         "--pe-file", dest="pe_file", type=Path,
-        default=data_dir / "Физкультура 26-27.xlsx",
+        default=Importer.pe_file,
         help="Excel с расписанием физкультуры "
-             "(по умолчанию parser/tables/Физкультура 26-27.xlsx)")
+             "(по умолчанию %(default)s)")
     parser.add_argument(
         "--pe-sheet", default=Importer.pe_sheet,
         help=f"Имя листа физкультуры (по умолчанию {Importer.pe_sheet!r})")

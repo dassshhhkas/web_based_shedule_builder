@@ -7,6 +7,7 @@ import sys
 from datetime import datetime
 from pathlib import Path
 from typing import Any, Callable
+from uuid import uuid4
 
 ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
@@ -27,7 +28,7 @@ def _status(cb: StatusCb | None, message: str) -> None:
 def new_run_dir(base: Path | None = None) -> Path:
     root = base or (ROOT / "runs")
     stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-    path = root / stamp
+    path = root / f"{stamp}_{uuid4().hex}"
     (path / "inputs").mkdir(parents=True, exist_ok=True)
     return path
 
@@ -43,9 +44,10 @@ def run_pipeline(
     courses_bytes: bytes,
     rooms_bytes: bytes,
     desires_bytes: bytes,
-    courses_name: str = "table.xlsx",
+    pe_bytes: bytes | None = None,
+    courses_name: str = "courses.xlsx",
     rooms_name: str = "rooms.xlsx",
-    desires_name: str = "table3.xlsx",
+    desires_name: str = "wishes.xlsx",
     max_time: float = 900.0,
     strategy: str = "two_phase",
     parse_room_occupancy: bool = False,
@@ -56,9 +58,17 @@ def run_pipeline(
     run_path = run_dir or new_run_dir()
     inputs = run_path / "inputs"
 
-    courses_path = save_upload(inputs / Path(courses_name).name, courses_bytes)
-    rooms_path = save_upload(inputs / Path(rooms_name).name, rooms_bytes)
-    desires_path = save_upload(inputs / Path(desires_name).name, desires_bytes)
+    names = [Path(name).name for name in (courses_name, rooms_name, desires_name)]
+    pe_name = "physical-education.xlsx"
+    if any(name in {"", ".", ".."} for name in names) or len(
+        {name.casefold() for name in [*names, pe_name]}
+    ) != 4:
+        raise ValueError("Укажите разные имена входных файлов.")
+    pe_data = Importer.pe_file.read_bytes() if pe_bytes is None else pe_bytes
+    courses_path = save_upload(inputs / names[0], courses_bytes)
+    rooms_path = save_upload(inputs / names[1], rooms_bytes)
+    desires_path = save_upload(inputs / names[2], desires_bytes)
+    pe_path = save_upload(inputs / pe_name, pe_data)
 
     data_path = run_path / "data.json"
     schedule_path = run_path / "schedule.xlsx"
@@ -71,6 +81,7 @@ def run_pipeline(
         courses_file=courses_path,
         rooms_file=rooms_path,
         desires_file=desires_path,
+        pe_file=pe_path,
         save_path=data_path,
         config=config_path if config_path.exists() else None,
         parse_room_occupancy=parse_room_occupancy,

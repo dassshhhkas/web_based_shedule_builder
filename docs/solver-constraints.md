@@ -1,7 +1,7 @@
 # Ограничения солвера (OR-Tools / CP-SAT)
 
 Живой документ: что солвер **обязан** соблюдать и что лишь **предпочитает**.  
-Код: `mvp_1.py` → `solve_schedule`. Задачи: [TZ-solver.md](TZ-solver.md). Вход JSON: [TZ-parser.md](TZ-parser.md).
+Код: `mvp_1.py` → `solve_schedule`. Задачи: [ТЗ](web-mvp-plan-3-weeks.md). Вход JSON: [контракт парсера](SCHEMA-course-instances.md).
 
 При изменении ограничений в коде обновляйте этот файл в том же изменении.
 
@@ -70,7 +70,7 @@
 
 ### 8. Онлайн / НТК / внешняя площадка / спортзал — **готово**
 
-Такие занятия **не получают** обычный `room_id` вроде `304`. Им выделяется служебная площадка (`__ONLINE__:…`, `__EXTERNAL__:…`, `__SPORT__:…` и т.п.). Физкультура в импортере относится к `sport` и закрепляется за слотами файла `parser/tables/Физкультура 26-27.xlsx`.
+Такие занятия **не получают** обычный `room_id` вроде `304`. Им выделяется служебная площадка (`__ONLINE__:…`, `__EXTERNAL__:…`, `__SPORT__:…` и т.п.). Физкультура в импортере относится к `sport` и закрепляется за слотами файла `seed-data/semester-2026-27/inputs/physical-education.xlsx`.
 
 Очные курсы эти служебные id не используют.  
 Конфликты преподавателя и группы для онлайн всё равно действуют.
@@ -143,7 +143,7 @@ Pre-check (`precheck_placement_domains`) гоняет каждый instance до
 - **Масштаб** — `solve_strategy` (`auto`/`monolithic`/`two_phase`), `max_candidate_rooms`, `var_threshold_two_phase`, `repair_on_two_phase_fail`, `room_repair_rounds` (по умолчанию 4), `two_phase_time_fraction` (0.50), `scope_course_ids`.
 - **Запас вместимости** — `capacity_overbook_factor` (по умолчанию `1.2`, т.е. +20%).
 - **Аудитории без вместимости** — `null_capacity_default` (по умолчанию `15`): таким аудиториям подставляется маленькая вместимость, чтобы не терять занятия; `null`/`0` — не подставлять.
-- **Справочник аудиторий** — `parser/tables/rooms.xlsx` (универсальный inventory на любой семестр); семестровая занятость в нём не обязательна.
+- **Справочник аудиторий** — `seed-data/semester-2026-27/inputs/rooms.xlsx` (универсальный inventory на любой семестр); семестровая занятость в нём не обязательна.
 - **Веса soft** — `weight_wanted_slot`, `weight_preferred_capacity`, `weight_preferred_room_type`, `weight_preferred_screen`, `weight_time_wish`, `weight_group_gap`, `weight_late_slot`, `weight_saturday`.
 - **Поздние пары** — `late_slot_from` (по умолчанию 5).
 - **Оценка числа студентов**, если парсер не дал точное — `default_group_size`, для лекций потока ещё `lecture_stream_size_factor`.
@@ -180,4 +180,4 @@ Pre-check (`precheck_placement_domains`) гоняет каждый instance до
 2. Явно писать: жёсткое или мягкое.  
 3. Помнить про недели и длинные блоки: конфликт почти всегда «на каждый слот блока + при пересечении недель».  
 4. Новый код ошибки при пустом домене — упомянуть в разделе «до солвера».  
-5. Закрыли пункт в [TZ-solver.md](TZ-solver.md) — здесь статус **готово**.
+5. Закрыли пункт в [ТЗ](web-mvp-plan-3-weeks.md) — здесь статус **готово**.

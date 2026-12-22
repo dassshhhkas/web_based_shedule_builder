@@ -17,7 +17,6 @@ import openpyxl
 
 from parser.importer import Importer
 
-ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_FIO_PATH = Path(__file__).resolve().parent / "data" / "teachers_fio.json"
 URFU_API = "https://urfu.ru/api/personal-pages/ru"
 URFU_LETTERS = list("абвгдеёжзийклмнопрстуфхцчшщэюя")
@@ -134,11 +133,9 @@ def collect_full_names_from_tables(
 ) -> dict[str, str]:
     """Собрать { 'Фамилия И.О.': полное ФИО или пометку о неоднозначности } из Excel."""
     bucket: dict[str, list[tuple[str, str]]] = defaultdict(list)
-    courses = courses_path or (ROOT / "parser" / "tables" / "table.xlsx")
-    rooms = rooms_path or (ROOT / "parser" / "tables" / "rooms.xlsx")
-    if rooms_path is None and not rooms.exists():
-        rooms = ROOT / "parser" / "tables" / "table2.xlsx"
-    desires = desires_path or (ROOT / "parser" / "tables" / "table3.xlsx")
+    courses = courses_path or Importer.courses_file
+    rooms = rooms_path or Importer.rooms_file
+    desires = desires_path or Importer.desires_file
 
     if courses.exists():
         workbook = openpyxl.load_workbook(courses, read_only=True, data_only=True)
@@ -156,7 +153,7 @@ def collect_full_names_from_tables(
             for row in rows:
                 for index in indexes:
                     if index < len(row):
-                        _ingest_cell(bucket, row[index], f"table.xlsx:{sheet_name}")
+                        _ingest_cell(bucket, row[index], f"{courses.name}:{sheet_name}")
         workbook.close()
 
     if rooms.exists():
@@ -171,10 +168,14 @@ def collect_full_names_from_tables(
 
     if desires.exists():
         workbook = openpyxl.load_workbook(desires, read_only=True, data_only=True)
-        worksheet = workbook.active
-        for row in worksheet.iter_rows(values_only=True):
+        worksheet = workbook["Анкета"] if "Анкета" in workbook.sheetnames else workbook.active
+        for row in worksheet.iter_rows(min_row=2, values_only=True):
             if row:
-                _ingest_cell(bucket, row[0], "table3.xlsx")
+                _ingest_cell(bucket, row[0], desires.name)
+        if "Преподаватели" in workbook.sheetnames:
+            for row in workbook["Преподаватели"].iter_rows(min_row=2, values_only=True):
+                if len(row) > 1:
+                    _ingest_cell(bucket, row[1], desires.name)
         workbook.close()
 
     return _bucket_to_map(bucket, source_label="таблицы")
@@ -304,7 +305,7 @@ def rebuild_fio_map(
     path: Path | None = None,
 ) -> dict[str, str]:
     tables = collect_full_names_from_tables()
-    sources = ["parser/tables (table.xlsx, rooms.xlsx, table3.xlsx)"]
+    sources = ["seed-data (courses.xlsx, rooms.xlsx, teacher-wishes-spring.xlsx)"]
     urfu: dict[str, str] = {}
     if include_urfu:
         urfu = collect_full_names_from_urfu()
@@ -324,7 +325,7 @@ def save_fio_map(
     payload = {
         "version": 1,
         "source": source
-        or "parser/tables (table.xlsx, rooms.xlsx, table3.xlsx) + urfu.ru/api/personal-pages",
+        or "seed-data (courses.xlsx, rooms.xlsx, teacher-wishes-spring.xlsx) + urfu.ru/api/personal-pages",
         "teachers": [
             {"initials": initials, "full_name": full}
             for initials, full in sorted(mapping.items(), key=lambda item: item[0].casefold())

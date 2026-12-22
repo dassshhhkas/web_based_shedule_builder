@@ -10,3 +10,7 @@ dist/
 coverage/
 *.log
 runs/
+/parser/data.json
+*.egg-info/
+build/
+.DS_Store

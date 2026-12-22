@@ -2,18 +2,15 @@
 
 from __future__ import annotations
 
-from pathlib import Path
-
 import pandas as pd
 
 from parser.importer import Importer
 
-ROOT = Path(__file__).resolve().parents[1]
-ROOMS = ROOT / "parser" / "tables" / "rooms.xlsx"
+ROOMS = Importer.rooms_file
 
 
 def test_rooms_xlsx_parses_inventory_and_default_slots():
-    assert ROOMS.exists(), "сначала: python scripts/build_rooms_inventory.py"
+    assert ROOMS.is_file(), ROOMS
     importer = Importer(rooms_file=ROOMS)
     frame = pd.read_excel(ROOMS, sheet_name="Аудитории", header=[0, 2])
     rooms = importer._parse_rooms(frame)

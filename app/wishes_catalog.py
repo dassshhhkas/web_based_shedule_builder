@@ -261,7 +261,7 @@ def build_catalog_from_excels(
 
     if desires_path and desires_path.exists():
         wb = openpyxl.load_workbook(desires_path, data_only=True, read_only=True)
-        ws = wb.active
+        ws = wb["Анкета"] if "Анкета" in wb.sheetnames else wb.active
         rows = ws.iter_rows(values_only=True)
         try:
             header = next(rows)
@@ -414,20 +414,10 @@ def normalize_catalog(data: dict[str, Any] | None) -> dict[str, Any]:
     # Старые JSON каталоги содержат только номера. Восстанавливаем филиалы из
     # того же справочника, которым пользуется парсер расписания.
     if any(room.get("campus") is None for room in rooms.values()):
-        inventory = ROOT / "parser" / "tables" / "rooms.xlsx"
-        if not inventory.exists():
-            inventory = ROOT / "parser" / "tables" / "table2.xlsx"
-        if inventory.exists():
-            try:
-                inventory_rooms = _room_records_from_excel(inventory)
-                canonical_numbers = {room["room_number"] for room in inventory_rooms}
-                for room_id, room in list(rooms.items()):
-                    if room_id == room.get("room_number") and room_id in canonical_numbers:
-                        rooms.pop(room_id, None)
-                for room in inventory_rooms:
-                    rooms[room["id"]] = room
-            except Exception:
-                pass
+        inventory_rooms = _room_records_from_excel(Importer.rooms_file)
+        for room in inventory_rooms:
+            rooms.pop(room["room_number"], None)
+            rooms.setdefault(room["id"], room)
     base["rooms"] = sorted(
         rooms.values(), key=lambda room: (len(room["room_number"]), room["id"])
     )

@@ -147,6 +147,7 @@ def test_export_matches_template_layout():
                 "lesson_type": "лекция",
                 "groups": ["МЕН-160409", "МЕН-162401"],
                 "fixed_room": "304",
+                "cannot_reason": "занятость в другом корпусе",
                 "room_type": "м",
                 "capacity": 40,
                 "equipment": ["board", "screen"],
@@ -191,7 +192,7 @@ def test_export_matches_template_layout():
     assert statuses.count("нежелательно") == 1
 
     notes = workbook["Заметки"]
-    assert notes["D2"].value == "на усмотрение"
+    assert notes["D2"].value == "на усмотрение\nПричина запретов: занятость в другом корпусе"
 
     teachers = workbook["Преподаватели"]
     assert teachers["A1"].value == "Фамилия и инициалы"
@@ -215,6 +216,7 @@ def test_exported_template_readable_by_importer(tmp_path):
                 "lesson_type": "лекция",
                 "groups": ["МЕН-160409"],
                 "fixed_room": "304",
+                "cannot_reason": "занятость в другом корпусе",
                 "room_type": "м",
                 "capacity": 40,
                 "equipment": ["screen"],
@@ -228,8 +230,6 @@ def test_exported_template_readable_by_importer(tmp_path):
 
     root = Path(__file__).resolve().parents[1]
     importer = Importer(
-        courses_file=root / "parser" / "tables" / "table.xlsx",
-        rooms_file=root / "parser" / "tables" / "rooms.xlsx",
         desires_file=desires_path,
         save_path=tmp_path / "out.json",
         config=root / "parser" / "config.json",
@@ -253,18 +253,12 @@ def test_exported_template_readable_by_importer(tmp_path):
 
 
 def test_build_catalog_from_project_tables():
-    root = Path(__file__).resolve().parents[1]
-    courses = root / "parser" / "tables" / "table.xlsx"
-    desires = root / "parser" / "tables" / "table3.xlsx"
-    rooms = root / "parser" / "tables" / "rooms.xlsx"
-    if not rooms.exists():
-        rooms = root / "parser" / "tables" / "table2.xlsx"
-    if not courses.exists():
-        return
+    from parser.importer import Importer
+
     catalog = build_catalog_from_excels(
-        courses_path=courses,
-        desires_path=desires if desires.exists() else None,
-        rooms_path=rooms if rooms.exists() else None,
+        courses_path=Importer.courses_file,
+        desires_path=Importer.desires_file,
+        rooms_path=Importer.rooms_file,
     )
     assert len(catalog["teachers"]) > 50
     assert len(catalog["disciplines"]) > 50
@@ -276,9 +270,6 @@ def test_free_text_time_wishes_parsed_by_parser(tmp_path):
 
     root = Path(__file__).resolve().parents[1]
     importer = Importer(
-        courses_file=root / "parser" / "tables" / "table.xlsx",
-        rooms_file=root / "parser" / "tables" / "rooms.xlsx",
-        desires_file=root / "parser" / "tables" / "table3.xlsx",
         save_path=tmp_path / "out.json",
         config=root / "parser" / "config.json",
     )

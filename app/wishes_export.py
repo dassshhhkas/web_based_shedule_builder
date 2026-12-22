@@ -377,6 +377,11 @@ def _preferred_days_from_grid(
 
 def _fill_anketa(sheet: Worksheet, entries: list[dict[str, Any]]) -> None:
     headers = [cell.value for cell in sheet[1]]
+    if "Филиал аудитории" not in headers:
+        headers.append("Филиал аудитории")
+        sheet.cell(1, len(headers), headers[-1])
+        sheet.column_dimensions[get_column_letter(len(headers))].width = 22
+        _style_header_row(sheet)
     _clear_data_rows(sheet)
     for entry in entries:
         pairs = _entry_pairs(entry)

@@ -144,6 +144,7 @@ def _entry_from_spring_row(row: tuple[Any, ...], columns: dict[str, int]) -> dic
         "lesson_type": lesson_type,
         "groups": split_groups(value("Группы")),
         "fixed_room": value("Закреплённая аудитория"),
+        "room_campus": value("Филиал аудитории"),
         "room_type": value("Вид аудитории"),
         "capacity": value("Мин. вместимость"),
         "equipment": equipment,

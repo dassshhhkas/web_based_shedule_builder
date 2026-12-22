@@ -28,6 +28,14 @@ dev = [
 requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
+[tool.setuptools]
+py-modules = ["exporter", "mvp_1"]
+
+[tool.setuptools.package-data]
+app = ["data/*.json"]
+teachers_fio = ["data/*.json"]
+parser = ["config.json"]
+
 [tool.setuptools.packages.find]
 include = ["app*", "parser*", "teachers_fio*"]
 exclude = ["seed-data*", "runs*", "docs*", "tests*"]
