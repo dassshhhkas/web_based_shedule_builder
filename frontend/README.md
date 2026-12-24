@@ -9,6 +9,6 @@ React + TypeScript + Vite. First-week dispatcher page: select a semester, choose
 3. Copy `.env.example` to `.env.local`.
 4. Run `npm run dev`.
 
-By default, `.env.example` enables a visible demo semester and local file-checking mode. Set `VITE_USE_MOCK_API=false` to request semesters from `VITE_API_BASE_URL`.
+By default, `.env.example` loads the active semester from `VITE_API_BASE_URL` and sends the selected Excel files to `POST /api/runs`. Set `VITE_USE_MOCK_API=true` only for a local demo without the backend.
 
-The `POST /api/runs` adapter is wired to the current multipart contract. In demo mode it does not pretend a run was submitted. The run route is currently a backend stub and will return 501 until Backend 3 implements it.
+The backend must be running on port 8000. If `POST /api/runs` is still a Backend 3 stub, the page shows the server error after the upload attempt.

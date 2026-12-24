@@ -2,11 +2,13 @@ from __future__ import annotations
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from sqlalchemy import select
 
 from .api import board, catalog, runs, semesters, wishes
 from .config import settings
-from .db import Base, engine
+from .db import Base, SessionLocal, engine
 from . import models  # noqa: F401  (register models with Base.metadata)
+from .models import Semester
 from .schemas import HealthOut
 
 
@@ -28,11 +30,24 @@ app.add_middleware(
 )
 
 
+def ensure_default_semester() -> None:
+    db = SessionLocal()
+    try:
+        exists = db.scalar(select(Semester.id).limit(1))
+        if exists:
+            return
+        db.add(Semester(name="2026–2027", is_active=True, is_archived=False))
+        db.commit()
+    finally:
+        db.close()
+
+
 @app.on_event("startup")
 def on_startup() -> None:
     # For MVP bootstrap we create tables automatically.
     # Alembic can be added later when schema migrations are needed.
     Base.metadata.create_all(bind=engine)
+    ensure_default_semester()
 
 
 @app.get("/health", response_model=HealthOut, tags=["health"])

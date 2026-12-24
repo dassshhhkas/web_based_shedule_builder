@@ -29,3 +29,106 @@ export interface ApiResult<T> {
   data: T;
   source: "api" | "mock";
 }
+
+export type WeekPatternType = "all" | "odd" | "even" | string;
+
+export interface WeekPattern {
+  type: WeekPatternType;
+}
+
+export interface SolverLesson {
+  course_id: string;
+  course_name: string;
+  teacher_id?: string;
+  teacher_ids?: string[];
+  teacher_missing?: boolean;
+  teacher_is_placeholder?: boolean;
+  teaching_mode?: string;
+  lesson_kind?: string;
+  students_needed?: number;
+  group_ids: string[];
+  day: string;
+  slot_index: number;
+  slot_index_start: number;
+  slot_index_end: number;
+  timeslots_ids?: number[];
+  duration_slots: number;
+  time?: string;
+  room_id: string;
+  venue_type?: string;
+  needs_physical_room?: boolean;
+  requirements?: string[];
+  instance_id: string;
+  week_pattern?: WeekPattern | string;
+  weeks?: number[];
+  subgroup_index?: number;
+  subgroup_count?: number;
+  is_preassigned?: boolean;
+}
+
+export interface UnplacedLesson {
+  code: string;
+  message: string;
+  course_id: string;
+  entity_ids: string[];
+  name: string;
+  group_ids: string[];
+  students_needed?: number;
+  requirements?: string[];
+  cause_code?: string;
+}
+
+export interface ReservedEvent {
+  course_id: string;
+  course_name: string;
+  lesson_type?: string;
+  teacher_ids: string[];
+  group_ids: string[];
+  timeslots_ids: number[];
+  weeks?: number[];
+  duration_slots: number;
+  venue_type?: string;
+  room_id: string;
+  is_preassigned?: boolean;
+}
+
+export interface BoardMockResult {
+  run_id: string;
+  semester_id: string;
+  status: string;
+  schedule: SolverLesson[];
+  unplaced: UnplacedLesson[];
+  reserved_events: ReservedEvent[];
+  meta: {
+    lessons_count?: number;
+    unplaced_instances?: number;
+    unplaced_warning_count?: number;
+    solver_status?: string;
+    source?: string;
+    note?: string;
+  };
+}
+
+export interface BoardFilters {
+  group_id: string;
+  teacher_id: string;
+  room_id: string;
+  day: string;
+}
+
+export interface BoardFilterOptions {
+  groups: string[];
+  teachers: string[];
+  rooms: string[];
+  days: string[];
+}
+
+export interface BoardViewModel {
+  run_id: string;
+  semester_id: string;
+  status: string;
+  lessons: SolverLesson[];
+  unplaced: UnplacedLesson[];
+  filters: BoardFilterOptions;
+  meta: BoardMockResult["meta"];
+}

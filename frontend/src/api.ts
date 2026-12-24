@@ -14,8 +14,14 @@ const demoSemesters: Semester[] = [
 
 async function readError(response: Response): Promise<string> {
   try {
-    const body = (await response.json()) as { detail?: string };
-    if (body.detail) return body.detail;
+    const body = (await response.json()) as { detail?: unknown };
+    if (typeof body.detail === "string" && body.detail) return body.detail;
+    if (Array.isArray(body.detail)) {
+      const messages = body.detail
+        .map((item) => (item && typeof item === "object" && "msg" in item ? String(item.msg) : ""))
+        .filter(Boolean);
+      if (messages.length) return messages.join("; ");
+    }
   } catch {
     // Keep a useful status message for non-JSON responses.
   }
@@ -29,6 +35,15 @@ export async function getSemesters(): Promise<ApiResult<Semester[]>> {
   if (!response.ok) throw new Error(await readError(response));
   const body = (await response.json()) as SemesterListResponse;
   return { data: body.items ?? [], source: "api" };
+}
+
+export async function getActiveSemester(): Promise<Semester | null> {
+  if (USE_MOCK_API) return demoSemesters[0] ?? null;
+
+  const response = await fetch(`${API_BASE}/semesters/active`);
+  if (response.status === 404) return null;
+  if (!response.ok) throw new Error(await readError(response));
+  return (await response.json()) as Semester;
 }
 
 export async function createRun(input: RunUpload): Promise<RunCreated> {

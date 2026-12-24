@@ -1,0 +1,7067 @@
+{
+  "run_id": "mock-week1-board",
+  "semester_id": "demo-2026-27",
+  "status": "SUCCESS_WITH_WARNINGS",
+  "schedule": [
+    {
+      "course_id": "c3",
+      "course_name": "История России (лекция)",
+      "teacher_id": "UNKNOWN:c3",
+      "teacher_ids": [
+        "UNKNOWN:c3"
+      ],
+      "teacher_missing": false,
+      "teacher_is_placeholder": true,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "lecture_stream",
+      "students_needed": 150,
+      "group_ids": [
+        "МЕН-160409",
+        "МЕН-162401",
+        "МЕН-162402",
+        "МЕН-162403",
+        "МЕН-164401"
+      ],
+      "day": "Суббота",
+      "slot_index": 6,
+      "slot_index_start": 6,
+      "slot_index_end": 6,
+      "timeslots_ids": [
+        36
+      ],
+      "duration_slots": 1,
+      "time": "18:40-20:15",
+      "room_id": "К-402",
+      "venue_type": "room",
+      "needs_physical_room": true,
+      "requirements": [],
+      "instance_id": "c3_c3_i1_L0",
+      "week_pattern": {
+        "type": "all"
+      },
+      "weeks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "subgroup_index": 1,
+      "subgroup_count": 1
+    },
+    {
+      "course_id": "c3",
+      "course_name": "История России (лекция)",
+      "teacher_id": "UNKNOWN:c3",
+      "teacher_ids": [
+        "UNKNOWN:c3"
+      ],
+      "teacher_missing": false,
+      "teacher_is_placeholder": true,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "lecture_stream",
+      "students_needed": 150,
+      "group_ids": [
+        "МЕН-160409",
+        "МЕН-162401",
+        "МЕН-162402",
+        "МЕН-162403",
+        "МЕН-164401"
+      ],
+      "day": "Четверг",
+      "slot_index": 4,
+      "slot_index_start": 4,
+      "slot_index_end": 4,
+      "timeslots_ids": [
+        22
+      ],
+      "duration_slots": 1,
+      "time": "15:00-16:35",
+      "room_id": "К-402",
+      "venue_type": "room",
+      "needs_physical_room": true,
+      "requirements": [],
+      "instance_id": "c3_c3_i1_L1",
+      "week_pattern": {
+        "type": "all"
+      },
+      "weeks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "subgroup_index": 1,
+      "subgroup_count": 1
+    },
+    {
+      "course_id": "c4",
+      "course_name": "История России (практика), подгруппа 1/4",
+      "teacher_id": "UNKNOWN:c4",
+      "teacher_ids": [
+        "UNKNOWN:c4"
+      ],
+      "teacher_missing": false,
+      "teacher_is_placeholder": true,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "practice_subgroup",
+      "students_needed": 38,
+      "group_ids": [
+        "МЕН-160409",
+        "МЕН-162401",
+        "МЕН-162402",
+        "МЕН-162403",
+        "МЕН-164401"
+      ],
+      "day": "Суббота",
+      "slot_index": 1,
+      "slot_index_start": 1,
+      "slot_index_end": 1,
+      "timeslots_ids": [
+        31
+      ],
+      "duration_slots": 1,
+      "time": "09:00-10:35",
+      "room_id": "К-429",
+      "venue_type": "room",
+      "needs_physical_room": true,
+      "requirements": [],
+      "instance_id": "c4_c4_i1_L0",
+      "week_pattern": {
+        "type": "all"
+      },
+      "weeks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "subgroup_index": 1,
+      "subgroup_count": 4
+    },
+    {
+      "course_id": "c4",
+      "course_name": "История России (практика), подгруппа 3/4",
+      "teacher_id": "UNKNOWN:c4",
+      "teacher_ids": [
+        "UNKNOWN:c4"
+      ],
+      "teacher_missing": false,
+      "teacher_is_placeholder": true,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "practice_subgroup",
+      "students_needed": 38,
+      "group_ids": [
+        "МЕН-160409",
+        "МЕН-162401",
+        "МЕН-162402",
+        "МЕН-162403",
+        "МЕН-164401"
+      ],
+      "day": "Пятница",
+      "slot_index": 6,
+      "slot_index_start": 6,
+      "slot_index_end": 6,
+      "timeslots_ids": [
+        30
+      ],
+      "duration_slots": 1,
+      "time": "18:40-20:15",
+      "room_id": "Т-507",
+      "venue_type": "room",
+      "needs_physical_room": true,
+      "requirements": [],
+      "instance_id": "c4_c4_i3_L0",
+      "week_pattern": {
+        "type": "all"
+      },
+      "weeks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "subgroup_index": 3,
+      "subgroup_count": 4
+    },
+    {
+      "course_id": "c4",
+      "course_name": "История России (практика), подгруппа 4/4",
+      "teacher_id": "UNKNOWN:c4",
+      "teacher_ids": [
+        "UNKNOWN:c4"
+      ],
+      "teacher_missing": false,
+      "teacher_is_placeholder": true,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "practice_subgroup",
+      "students_needed": 38,
+      "group_ids": [
+        "МЕН-160409",
+        "МЕН-162401",
+        "МЕН-162402",
+        "МЕН-162403",
+        "МЕН-164401"
+      ],
+      "day": "Пятница",
+      "slot_index": 2,
+      "slot_index_start": 2,
+      "slot_index_end": 2,
+      "timeslots_ids": [
+        26
+      ],
+      "duration_slots": 1,
+      "time": "10:50-12:25",
+      "room_id": "К-801",
+      "venue_type": "room",
+      "needs_physical_room": true,
+      "requirements": [],
+      "instance_id": "c4_c4_i4_L0",
+      "week_pattern": {
+        "type": "all"
+      },
+      "weeks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "subgroup_index": 4,
+      "subgroup_count": 4
+    },
+    {
+      "course_id": "c5",
+      "course_name": "Основы военной подготовки и безопасность жизнедеятельности (практика), подгруппа 1/12",
+      "teacher_id": "UNKNOWN:c5:sg1",
+      "teacher_ids": [
+        "UNKNOWN:c5:sg1"
+      ],
+      "teacher_missing": true,
+      "teacher_is_placeholder": true,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "practice_subgroup",
+      "students_needed": 28,
+      "group_ids": [
+        "МЕН-160409",
+        "МЕН-162401",
+        "МЕН-162402",
+        "МЕН-162403",
+        "МЕН-164401",
+        "МЕН-162701",
+        "МЕН-162901",
+        "МЕН-160601",
+        "МЕН-163001",
+        "МЕН-163009",
+        "МЕН-163105"
+      ],
+      "day": "Суббота",
+      "slot_index": 4,
+      "slot_index_start": 4,
+      "slot_index_end": 4,
+      "timeslots_ids": [
+        34
+      ],
+      "duration_slots": 1,
+      "time": "15:00-16:35",
+      "room_id": "__ONLINE__:c5",
+      "venue_type": "online",
+      "needs_physical_room": false,
+      "requirements": [],
+      "instance_id": "c5_c5_i1_L0",
+      "week_pattern": {
+        "type": "odd"
+      },
+      "weeks": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+      ],
+      "subgroup_index": 1,
+      "subgroup_count": 12
+    },
+    {
+      "course_id": "c5",
+      "course_name": "Основы военной подготовки и безопасность жизнедеятельности (практика), подгруппа 2/12",
+      "teacher_id": "UNKNOWN:c5:sg2",
+      "teacher_ids": [
+        "UNKNOWN:c5:sg2"
+      ],
+      "teacher_missing": true,
+      "teacher_is_placeholder": true,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "practice_subgroup",
+      "students_needed": 28,
+      "group_ids": [
+        "МЕН-160409",
+        "МЕН-162401",
+        "МЕН-162402",
+        "МЕН-162403",
+        "МЕН-164401",
+        "МЕН-162701",
+        "МЕН-162901",
+        "МЕН-160601",
+        "МЕН-163001",
+        "МЕН-163009",
+        "МЕН-163105"
+      ],
+      "day": "Суббота",
+      "slot_index": 4,
+      "slot_index_start": 4,
+      "slot_index_end": 4,
+      "timeslots_ids": [
+        34
+      ],
+      "duration_slots": 1,
+      "time": "15:00-16:35",
+      "room_id": "__ONLINE__:c5",
+      "venue_type": "online",
+      "needs_physical_room": false,
+      "requirements": [],
+      "instance_id": "c5_c5_i2_L0",
+      "week_pattern": {
+        "type": "odd"
+      },
+      "weeks": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+      ],
+      "subgroup_index": 2,
+      "subgroup_count": 12
+    },
+    {
+      "course_id": "c5",
+      "course_name": "Основы военной подготовки и безопасность жизнедеятельности (практика), подгруппа 3/12",
+      "teacher_id": "UNKNOWN:c5:sg3",
+      "teacher_ids": [
+        "UNKNOWN:c5:sg3"
+      ],
+      "teacher_missing": true,
+      "teacher_is_placeholder": true,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "practice_subgroup",
+      "students_needed": 28,
+      "group_ids": [
+        "МЕН-160409",
+        "МЕН-162401",
+        "МЕН-162402",
+        "МЕН-162403",
+        "МЕН-164401",
+        "МЕН-162701",
+        "МЕН-162901",
+        "МЕН-160601",
+        "МЕН-163001",
+        "МЕН-163009",
+        "МЕН-163105"
+      ],
+      "day": "Суббота",
+      "slot_index": 4,
+      "slot_index_start": 4,
+      "slot_index_end": 4,
+      "timeslots_ids": [
+        34
+      ],
+      "duration_slots": 1,
+      "time": "15:00-16:35",
+      "room_id": "__ONLINE__:c5",
+      "venue_type": "online",
+      "needs_physical_room": false,
+      "requirements": [],
+      "instance_id": "c5_c5_i3_L0",
+      "week_pattern": {
+        "type": "odd"
+      },
+      "weeks": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+      ],
+      "subgroup_index": 3,
+      "subgroup_count": 12
+    },
+    {
+      "course_id": "c5",
+      "course_name": "Основы военной подготовки и безопасность жизнедеятельности (практика), подгруппа 4/12",
+      "teacher_id": "UNKNOWN:c5:sg4",
+      "teacher_ids": [
+        "UNKNOWN:c5:sg4"
+      ],
+      "teacher_missing": true,
+      "teacher_is_placeholder": true,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "practice_subgroup",
+      "students_needed": 28,
+      "group_ids": [
+        "МЕН-160409",
+        "МЕН-162401",
+        "МЕН-162402",
+        "МЕН-162403",
+        "МЕН-164401",
+        "МЕН-162701",
+        "МЕН-162901",
+        "МЕН-160601",
+        "МЕН-163001",
+        "МЕН-163009",
+        "МЕН-163105"
+      ],
+      "day": "Суббота",
+      "slot_index": 4,
+      "slot_index_start": 4,
+      "slot_index_end": 4,
+      "timeslots_ids": [
+        34
+      ],
+      "duration_slots": 1,
+      "time": "15:00-16:35",
+      "room_id": "__ONLINE__:c5",
+      "venue_type": "online",
+      "needs_physical_room": false,
+      "requirements": [],
+      "instance_id": "c5_c5_i4_L0",
+      "week_pattern": {
+        "type": "odd"
+      },
+      "weeks": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+      ],
+      "subgroup_index": 4,
+      "subgroup_count": 12
+    },
+    {
+      "course_id": "c5",
+      "course_name": "Основы военной подготовки и безопасность жизнедеятельности (практика), подгруппа 5/12",
+      "teacher_id": "UNKNOWN:c5:sg5",
+      "teacher_ids": [
+        "UNKNOWN:c5:sg5"
+      ],
+      "teacher_missing": true,
+      "teacher_is_placeholder": true,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "practice_subgroup",
+      "students_needed": 28,
+      "group_ids": [
+        "МЕН-160409",
+        "МЕН-162401",
+        "МЕН-162402",
+        "МЕН-162403",
+        "МЕН-164401",
+        "МЕН-162701",
+        "МЕН-162901",
+        "МЕН-160601",
+        "МЕН-163001",
+        "МЕН-163009",
+        "МЕН-163105"
+      ],
+      "day": "Суббота",
+      "slot_index": 4,
+      "slot_index_start": 4,
+      "slot_index_end": 4,
+      "timeslots_ids": [
+        34
+      ],
+      "duration_slots": 1,
+      "time": "15:00-16:35",
+      "room_id": "__ONLINE__:c5",
+      "venue_type": "online",
+      "needs_physical_room": false,
+      "requirements": [],
+      "instance_id": "c5_c5_i5_L0",
+      "week_pattern": {
+        "type": "odd"
+      },
+      "weeks": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+      ],
+      "subgroup_index": 5,
+      "subgroup_count": 12
+    },
+    {
+      "course_id": "c5",
+      "course_name": "Основы военной подготовки и безопасность жизнедеятельности (практика), подгруппа 6/12",
+      "teacher_id": "UNKNOWN:c5:sg6",
+      "teacher_ids": [
+        "UNKNOWN:c5:sg6"
+      ],
+      "teacher_missing": true,
+      "teacher_is_placeholder": true,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "practice_subgroup",
+      "students_needed": 28,
+      "group_ids": [
+        "МЕН-160409",
+        "МЕН-162401",
+        "МЕН-162402",
+        "МЕН-162403",
+        "МЕН-164401",
+        "МЕН-162701",
+        "МЕН-162901",
+        "МЕН-160601",
+        "МЕН-163001",
+        "МЕН-163009",
+        "МЕН-163105"
+      ],
+      "day": "Суббота",
+      "slot_index": 4,
+      "slot_index_start": 4,
+      "slot_index_end": 4,
+      "timeslots_ids": [
+        34
+      ],
+      "duration_slots": 1,
+      "time": "15:00-16:35",
+      "room_id": "__ONLINE__:c5",
+      "venue_type": "online",
+      "needs_physical_room": false,
+      "requirements": [],
+      "instance_id": "c5_c5_i6_L0",
+      "week_pattern": {
+        "type": "odd"
+      },
+      "weeks": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+      ],
+      "subgroup_index": 6,
+      "subgroup_count": 12
+    },
+    {
+      "course_id": "c5",
+      "course_name": "Основы военной подготовки и безопасность жизнедеятельности (практика), подгруппа 7/12",
+      "teacher_id": "UNKNOWN:c5:sg7",
+      "teacher_ids": [
+        "UNKNOWN:c5:sg7"
+      ],
+      "teacher_missing": true,
+      "teacher_is_placeholder": true,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "practice_subgroup",
+      "students_needed": 28,
+      "group_ids": [
+        "МЕН-160409",
+        "МЕН-162401",
+        "МЕН-162402",
+        "МЕН-162403",
+        "МЕН-164401",
+        "МЕН-162701",
+        "МЕН-162901",
+        "МЕН-160601",
+        "МЕН-163001",
+        "МЕН-163009",
+        "МЕН-163105"
+      ],
+      "day": "Суббота",
+      "slot_index": 4,
+      "slot_index_start": 4,
+      "slot_index_end": 4,
+      "timeslots_ids": [
+        34
+      ],
+      "duration_slots": 1,
+      "time": "15:00-16:35",
+      "room_id": "__ONLINE__:c5",
+      "venue_type": "online",
+      "needs_physical_room": false,
+      "requirements": [],
+      "instance_id": "c5_c5_i7_L0",
+      "week_pattern": {
+        "type": "odd"
+      },
+      "weeks": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+      ],
+      "subgroup_index": 7,
+      "subgroup_count": 12
+    },
+    {
+      "course_id": "c5",
+      "course_name": "Основы военной подготовки и безопасность жизнедеятельности (практика), подгруппа 8/12",
+      "teacher_id": "UNKNOWN:c5:sg8",
+      "teacher_ids": [
+        "UNKNOWN:c5:sg8"
+      ],
+      "teacher_missing": true,
+      "teacher_is_placeholder": true,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "practice_subgroup",
+      "students_needed": 28,
+      "group_ids": [
+        "МЕН-160409",
+        "МЕН-162401",
+        "МЕН-162402",
+        "МЕН-162403",
+        "МЕН-164401",
+        "МЕН-162701",
+        "МЕН-162901",
+        "МЕН-160601",
+        "МЕН-163001",
+        "МЕН-163009",
+        "МЕН-163105"
+      ],
+      "day": "Суббота",
+      "slot_index": 4,
+      "slot_index_start": 4,
+      "slot_index_end": 4,
+      "timeslots_ids": [
+        34
+      ],
+      "duration_slots": 1,
+      "time": "15:00-16:35",
+      "room_id": "__ONLINE__:c5",
+      "venue_type": "online",
+      "needs_physical_room": false,
+      "requirements": [],
+      "instance_id": "c5_c5_i8_L0",
+      "week_pattern": {
+        "type": "odd"
+      },
+      "weeks": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+      ],
+      "subgroup_index": 8,
+      "subgroup_count": 12
+    },
+    {
+      "course_id": "c5",
+      "course_name": "Основы военной подготовки и безопасность жизнедеятельности (практика), подгруппа 9/12",
+      "teacher_id": "UNKNOWN:c5:sg9",
+      "teacher_ids": [
+        "UNKNOWN:c5:sg9"
+      ],
+      "teacher_missing": true,
+      "teacher_is_placeholder": true,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "practice_subgroup",
+      "students_needed": 28,
+      "group_ids": [
+        "МЕН-160409",
+        "МЕН-162401",
+        "МЕН-162402",
+        "МЕН-162403",
+        "МЕН-164401",
+        "МЕН-162701",
+        "МЕН-162901",
+        "МЕН-160601",
+        "МЕН-163001",
+        "МЕН-163009",
+        "МЕН-163105"
+      ],
+      "day": "Суббота",
+      "slot_index": 4,
+      "slot_index_start": 4,
+      "slot_index_end": 4,
+      "timeslots_ids": [
+        34
+      ],
+      "duration_slots": 1,
+      "time": "15:00-16:35",
+      "room_id": "__ONLINE__:c5",
+      "venue_type": "online",
+      "needs_physical_room": false,
+      "requirements": [],
+      "instance_id": "c5_c5_i9_L0",
+      "week_pattern": {
+        "type": "odd"
+      },
+      "weeks": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+      ],
+      "subgroup_index": 9,
+      "subgroup_count": 12
+    },
+    {
+      "course_id": "c5",
+      "course_name": "Основы военной подготовки и безопасность жизнедеятельности (практика), подгруппа 10/12",
+      "teacher_id": "UNKNOWN:c5:sg10",
+      "teacher_ids": [
+        "UNKNOWN:c5:sg10"
+      ],
+      "teacher_missing": true,
+      "teacher_is_placeholder": true,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "practice_subgroup",
+      "students_needed": 28,
+      "group_ids": [
+        "МЕН-160409",
+        "МЕН-162401",
+        "МЕН-162402",
+        "МЕН-162403",
+        "МЕН-164401",
+        "МЕН-162701",
+        "МЕН-162901",
+        "МЕН-160601",
+        "МЕН-163001",
+        "МЕН-163009",
+        "МЕН-163105"
+      ],
+      "day": "Суббота",
+      "slot_index": 4,
+      "slot_index_start": 4,
+      "slot_index_end": 4,
+      "timeslots_ids": [
+        34
+      ],
+      "duration_slots": 1,
+      "time": "15:00-16:35",
+      "room_id": "__ONLINE__:c5",
+      "venue_type": "online",
+      "needs_physical_room": false,
+      "requirements": [],
+      "instance_id": "c5_c5_i10_L0",
+      "week_pattern": {
+        "type": "odd"
+      },
+      "weeks": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+      ],
+      "subgroup_index": 10,
+      "subgroup_count": 12
+    },
+    {
+      "course_id": "c5",
+      "course_name": "Основы военной подготовки и безопасность жизнедеятельности (практика), подгруппа 11/12",
+      "teacher_id": "UNKNOWN:c5:sg11",
+      "teacher_ids": [
+        "UNKNOWN:c5:sg11"
+      ],
+      "teacher_missing": true,
+      "teacher_is_placeholder": true,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "practice_subgroup",
+      "students_needed": 28,
+      "group_ids": [
+        "МЕН-160409",
+        "МЕН-162401",
+        "МЕН-162402",
+        "МЕН-162403",
+        "МЕН-164401",
+        "МЕН-162701",
+        "МЕН-162901",
+        "МЕН-160601",
+        "МЕН-163001",
+        "МЕН-163009",
+        "МЕН-163105"
+      ],
+      "day": "Суббота",
+      "slot_index": 4,
+      "slot_index_start": 4,
+      "slot_index_end": 4,
+      "timeslots_ids": [
+        34
+      ],
+      "duration_slots": 1,
+      "time": "15:00-16:35",
+      "room_id": "__ONLINE__:c5",
+      "venue_type": "online",
+      "needs_physical_room": false,
+      "requirements": [],
+      "instance_id": "c5_c5_i11_L0",
+      "week_pattern": {
+        "type": "odd"
+      },
+      "weeks": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+      ],
+      "subgroup_index": 11,
+      "subgroup_count": 12
+    },
+    {
+      "course_id": "c5",
+      "course_name": "Основы военной подготовки и безопасность жизнедеятельности (практика), подгруппа 12/12",
+      "teacher_id": "UNKNOWN:c5:sg12",
+      "teacher_ids": [
+        "UNKNOWN:c5:sg12"
+      ],
+      "teacher_missing": true,
+      "teacher_is_placeholder": true,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "practice_subgroup",
+      "students_needed": 28,
+      "group_ids": [
+        "МЕН-160409",
+        "МЕН-162401",
+        "МЕН-162402",
+        "МЕН-162403",
+        "МЕН-164401",
+        "МЕН-162701",
+        "МЕН-162901",
+        "МЕН-160601",
+        "МЕН-163001",
+        "МЕН-163009",
+        "МЕН-163105"
+      ],
+      "day": "Суббота",
+      "slot_index": 4,
+      "slot_index_start": 4,
+      "slot_index_end": 4,
+      "timeslots_ids": [
+        34
+      ],
+      "duration_slots": 1,
+      "time": "15:00-16:35",
+      "room_id": "__ONLINE__:c5",
+      "venue_type": "online",
+      "needs_physical_room": false,
+      "requirements": [],
+      "instance_id": "c5_c5_i12_L0",
+      "week_pattern": {
+        "type": "odd"
+      },
+      "weeks": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+      ],
+      "subgroup_index": 12,
+      "subgroup_count": 12
+    },
+    {
+      "course_id": "c9",
+      "course_name": "Грамотность в области искусственного интеллекта (практика), подгруппа 4/12",
+      "teacher_id": "UNKNOWN:c9",
+      "teacher_ids": [
+        "UNKNOWN:c9"
+      ],
+      "teacher_missing": false,
+      "teacher_is_placeholder": true,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "practice_subgroup",
+      "students_needed": 28,
+      "group_ids": [
+        "МЕН-160409",
+        "МЕН-162401",
+        "МЕН-162402",
+        "МЕН-162403",
+        "МЕН-164401",
+        "МЕН-162701",
+        "МЕН-162901",
+        "МЕН-160601",
+        "МЕН-163001",
+        "МЕН-163009",
+        "МЕН-163105"
+      ],
+      "day": "Понедельник",
+      "slot_index": 4,
+      "slot_index_start": 4,
+      "slot_index_end": 4,
+      "timeslots_ids": [
+        4
+      ],
+      "duration_slots": 1,
+      "time": "15:00-16:35",
+      "room_id": "К-338",
+      "venue_type": "room",
+      "needs_physical_room": true,
+      "requirements": [],
+      "instance_id": "c9_c9_i4_L0",
+      "week_pattern": {
+        "type": "odd"
+      },
+      "weeks": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+      ],
+      "subgroup_index": 4,
+      "subgroup_count": 12
+    },
+    {
+      "course_id": "c12",
+      "course_name": "Химия s, p и 3d-элементов (лекция)",
+      "teacher_id": "Гусева А.Ф.",
+      "teacher_ids": [
+        "Гусева А.Ф."
+      ],
+      "teacher_missing": false,
+      "teacher_is_placeholder": false,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "lecture_stream",
+      "students_needed": 150,
+      "group_ids": [
+        "МЕН-160409",
+        "МЕН-162401",
+        "МЕН-162402",
+        "МЕН-162403",
+        "МЕН-164401"
+      ],
+      "day": "Среда",
+      "slot_index": 4,
+      "slot_index_start": 4,
+      "slot_index_end": 4,
+      "timeslots_ids": [
+        16
+      ],
+      "duration_slots": 1,
+      "time": "15:00-16:35",
+      "room_id": "К-402",
+      "venue_type": "room",
+      "needs_physical_room": true,
+      "requirements": [
+        "multimedia_board"
+      ],
+      "instance_id": "c12_c12_i1_L0",
+      "week_pattern": {
+        "type": "all"
+      },
+      "weeks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "time_wishes": [
+        {
+          "type": "no_day",
+          "strength": "hard",
+          "day": "суббота"
+        },
+        {
+          "type": "forbid_slots",
+          "strength": "hard",
+          "timeslots_ids": [
+            11,
+            12,
+            30
+          ]
+        }
+      ],
+      "time_wish_raw": "Не ставить пары во вторник после 15:00 и в пятницу после 17:00. Не ставить в субботу.",
+      "subgroup_index": 1,
+      "subgroup_count": 1
+    },
+    {
+      "course_id": "c12",
+      "course_name": "Химия s, p и 3d-элементов (лекция)",
+      "teacher_id": "Гусева А.Ф.",
+      "teacher_ids": [
+        "Гусева А.Ф."
+      ],
+      "teacher_missing": false,
+      "teacher_is_placeholder": false,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "lecture_stream",
+      "students_needed": 150,
+      "group_ids": [
+        "МЕН-160409",
+        "МЕН-162401",
+        "МЕН-162402",
+        "МЕН-162403",
+        "МЕН-164401"
+      ],
+      "day": "Среда",
+      "slot_index": 3,
+      "slot_index_start": 3,
+      "slot_index_end": 3,
+      "timeslots_ids": [
+        15
+      ],
+      "duration_slots": 1,
+      "time": "13:10-14:45",
+      "room_id": "К-700",
+      "venue_type": "room",
+      "needs_physical_room": true,
+      "requirements": [
+        "multimedia_board"
+      ],
+      "instance_id": "c12_c12_i1_L2",
+      "week_pattern": {
+        "type": "all"
+      },
+      "weeks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "time_wishes": [
+        {
+          "type": "no_day",
+          "strength": "hard",
+          "day": "суббота"
+        },
+        {
+          "type": "forbid_slots",
+          "strength": "hard",
+          "timeslots_ids": [
+            11,
+            12,
+            30
+          ]
+        }
+      ],
+      "time_wish_raw": "Не ставить пары во вторник после 15:00 и в пятницу после 17:00. Не ставить в субботу.",
+      "subgroup_index": 1,
+      "subgroup_count": 1
+    },
+    {
+      "course_id": "c15",
+      "course_name": "Лабораторный практикум по неорганической химии (лабораторная), подгруппа 1/3",
+      "teacher_id": "Гусева А.Ф.",
+      "teacher_ids": [
+        "Гусева А.Ф."
+      ],
+      "teacher_missing": false,
+      "teacher_is_placeholder": false,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "practice_subgroup",
+      "students_needed": 10,
+      "group_ids": [
+        "МЕН-160409"
+      ],
+      "day": "Понедельник",
+      "slot_index": 6,
+      "slot_index_start": 6,
+      "slot_index_end": 6,
+      "timeslots_ids": [
+        6
+      ],
+      "duration_slots": 1,
+      "time": "18:40-20:15",
+      "room_id": "К-405",
+      "venue_type": "room",
+      "needs_physical_room": true,
+      "requirements": [],
+      "instance_id": "c15_c15_i1_L0",
+      "week_pattern": {
+        "type": "all"
+      },
+      "weeks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "allowed_room_ids": [
+        "К-403",
+        "К-405",
+        "К-302"
+      ],
+      "time_wishes": [
+        {
+          "type": "forbid_slots",
+          "strength": "hard",
+          "timeslots_ids": [
+            11,
+            12,
+            30
+          ]
+        },
+        {
+          "type": "no_day",
+          "strength": "soft",
+          "day": "четверг"
+        },
+        {
+          "type": "forbid_slots",
+          "strength": "soft",
+          "timeslots_ids": [
+            3,
+            4,
+            5,
+            6,
+            12
+          ]
+        },
+        {
+          "type": "no_slot_after",
+          "strength": "soft",
+          "slot_index": 3
+        }
+      ],
+      "time_wish_raw": "Гусева А.Ф. не ставить во вторник после 15:00 и в пятницу после 17:00; Анимица И.Е. желательно не савить в четверг; Кочетова Н.А. желательно с утра, лучше с 9:00, понедельник не ставить после 13:00, вторник не ставить после 17:00",
+      "subgroup_index": 1,
+      "subgroup_count": 3
+    },
+    {
+      "course_id": "c15",
+      "course_name": "Лабораторный практикум по неорганической химии (лабораторная), подгруппа 1/3",
+      "teacher_id": "Гусева А.Ф.",
+      "teacher_ids": [
+        "Гусева А.Ф."
+      ],
+      "teacher_missing": false,
+      "teacher_is_placeholder": false,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "practice_subgroup",
+      "students_needed": 10,
+      "group_ids": [
+        "МЕН-160409"
+      ],
+      "day": "Среда",
+      "slot_index": 1,
+      "slot_index_start": 1,
+      "slot_index_end": 1,
+      "timeslots_ids": [
+        13
+      ],
+      "duration_slots": 1,
+      "time": "09:00-10:35",
+      "room_id": "К-403",
+      "venue_type": "room",
+      "needs_physical_room": true,
+      "requirements": [],
+      "instance_id": "c15_c15_i1_L1",
+      "week_pattern": {
+        "type": "all"
+      },
+      "weeks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "allowed_room_ids": [
+        "К-403",
+        "К-405",
+        "К-302"
+      ],
+      "time_wishes": [
+        {
+          "type": "forbid_slots",
+          "strength": "hard",
+          "timeslots_ids": [
+            11,
+            12,
+            30
+          ]
+        },
+        {
+          "type": "no_day",
+          "strength": "soft",
+          "day": "четверг"
+        },
+        {
+          "type": "forbid_slots",
+          "strength": "soft",
+          "timeslots_ids": [
+            3,
+            4,
+            5,
+            6,
+            12
+          ]
+        },
+        {
+          "type": "no_slot_after",
+          "strength": "soft",
+          "slot_index": 3
+        }
+      ],
+      "time_wish_raw": "Гусева А.Ф. не ставить во вторник после 15:00 и в пятницу после 17:00; Анимица И.Е. желательно не савить в четверг; Кочетова Н.А. желательно с утра, лучше с 9:00, понедельник не ставить после 13:00, вторник не ставить после 17:00",
+      "subgroup_index": 1,
+      "subgroup_count": 3
+    },
+    {
+      "course_id": "c15",
+      "course_name": "Лабораторный практикум по неорганической химии (лабораторная), подгруппа 1/3",
+      "teacher_id": "Гусева А.Ф.",
+      "teacher_ids": [
+        "Гусева А.Ф."
+      ],
+      "teacher_missing": false,
+      "teacher_is_placeholder": false,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "practice_subgroup",
+      "students_needed": 10,
+      "group_ids": [
+        "МЕН-160409"
+      ],
+      "day": "Пятница",
+      "slot_index": 1,
+      "slot_index_start": 1,
+      "slot_index_end": 1,
+      "timeslots_ids": [
+        25
+      ],
+      "duration_slots": 1,
+      "time": "09:00-10:35",
+      "room_id": "К-405",
+      "venue_type": "room",
+      "needs_physical_room": true,
+      "requirements": [],
+      "instance_id": "c15_c15_i1_L2",
+      "week_pattern": {
+        "type": "all"
+      },
+      "weeks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "allowed_room_ids": [
+        "К-403",
+        "К-405",
+        "К-302"
+      ],
+      "time_wishes": [
+        {
+          "type": "forbid_slots",
+          "strength": "hard",
+          "timeslots_ids": [
+            11,
+            12,
+            30
+          ]
+        },
+        {
+          "type": "no_day",
+          "strength": "soft",
+          "day": "четверг"
+        },
+        {
+          "type": "forbid_slots",
+          "strength": "soft",
+          "timeslots_ids": [
+            3,
+            4,
+            5,
+            6,
+            12
+          ]
+        },
+        {
+          "type": "no_slot_after",
+          "strength": "soft",
+          "slot_index": 3
+        }
+      ],
+      "time_wish_raw": "Гусева А.Ф. не ставить во вторник после 15:00 и в пятницу после 17:00; Анимица И.Е. желательно не савить в четверг; Кочетова Н.А. желательно с утра, лучше с 9:00, понедельник не ставить после 13:00, вторник не ставить после 17:00",
+      "subgroup_index": 1,
+      "subgroup_count": 3
+    },
+    {
+      "course_id": "c15",
+      "course_name": "Лабораторный практикум по неорганической химии (лабораторная), подгруппа 2/3",
+      "teacher_id": "Анимица И.Е.",
+      "teacher_ids": [
+        "Анимица И.Е."
+      ],
+      "teacher_missing": false,
+      "teacher_is_placeholder": false,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "practice_subgroup",
+      "students_needed": 10,
+      "group_ids": [
+        "МЕН-160409"
+      ],
+      "day": "Понедельник",
+      "slot_index": 2,
+      "slot_index_start": 2,
+      "slot_index_end": 2,
+      "timeslots_ids": [
+        2
+      ],
+      "duration_slots": 1,
+      "time": "10:50-12:25",
+      "room_id": "К-405",
+      "venue_type": "room",
+      "needs_physical_room": true,
+      "requirements": [],
+      "instance_id": "c15_c15_i2_L0",
+      "week_pattern": {
+        "type": "all"
+      },
+      "weeks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "allowed_room_ids": [
+        "К-403",
+        "К-405",
+        "К-302"
+      ],
+      "time_wishes": [
+        {
+          "type": "forbid_slots",
+          "strength": "hard",
+          "timeslots_ids": [
+            11,
+            12,
+            30
+          ]
+        },
+        {
+          "type": "no_day",
+          "strength": "soft",
+          "day": "четверг"
+        },
+        {
+          "type": "forbid_slots",
+          "strength": "soft",
+          "timeslots_ids": [
+            3,
+            4,
+            5,
+            6,
+            12
+          ]
+        },
+        {
+          "type": "no_slot_after",
+          "strength": "soft",
+          "slot_index": 3
+        }
+      ],
+      "time_wish_raw": "Гусева А.Ф. не ставить во вторник после 15:00 и в пятницу после 17:00; Анимица И.Е. желательно не савить в четверг; Кочетова Н.А. желательно с утра, лучше с 9:00, понедельник не ставить после 13:00, вторник не ставить после 17:00",
+      "subgroup_index": 2,
+      "subgroup_count": 3
+    },
+    {
+      "course_id": "c15",
+      "course_name": "Лабораторный практикум по неорганической химии (лабораторная), подгруппа 2/3",
+      "teacher_id": "Анимица И.Е.",
+      "teacher_ids": [
+        "Анимица И.Е."
+      ],
+      "teacher_missing": false,
+      "teacher_is_placeholder": false,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "practice_subgroup",
+      "students_needed": 10,
+      "group_ids": [
+        "МЕН-160409"
+      ],
+      "day": "Среда",
+      "slot_index": 1,
+      "slot_index_start": 1,
+      "slot_index_end": 1,
+      "timeslots_ids": [
+        13
+      ],
+      "duration_slots": 1,
+      "time": "09:00-10:35",
+      "room_id": "К-405",
+      "venue_type": "room",
+      "needs_physical_room": true,
+      "requirements": [],
+      "instance_id": "c15_c15_i2_L1",
+      "week_pattern": {
+        "type": "all"
+      },
+      "weeks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "allowed_room_ids": [
+        "К-403",
+        "К-405",
+        "К-302"
+      ],
+      "time_wishes": [
+        {
+          "type": "forbid_slots",
+          "strength": "hard",
+          "timeslots_ids": [
+            11,
+            12,
+            30
+          ]
+        },
+        {
+          "type": "no_day",
+          "strength": "soft",
+          "day": "четверг"
+        },
+        {
+          "type": "forbid_slots",
+          "strength": "soft",
+          "timeslots_ids": [
+            3,
+            4,
+            5,
+            6,
+            12
+          ]
+        },
+        {
+          "type": "no_slot_after",
+          "strength": "soft",
+          "slot_index": 3
+        }
+      ],
+      "time_wish_raw": "Гусева А.Ф. не ставить во вторник после 15:00 и в пятницу после 17:00; Анимица И.Е. желательно не савить в четверг; Кочетова Н.А. желательно с утра, лучше с 9:00, понедельник не ставить после 13:00, вторник не ставить после 17:00",
+      "subgroup_index": 2,
+      "subgroup_count": 3
+    },
+    {
+      "course_id": "c15",
+      "course_name": "Лабораторный практикум по неорганической химии (лабораторная), подгруппа 2/3",
+      "teacher_id": "Анимица И.Е.",
+      "teacher_ids": [
+        "Анимица И.Е."
+      ],
+      "teacher_missing": false,
+      "teacher_is_placeholder": false,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "practice_subgroup",
+      "students_needed": 10,
+      "group_ids": [
+        "МЕН-160409"
+      ],
+      "day": "Суббота",
+      "slot_index": 3,
+      "slot_index_start": 3,
+      "slot_index_end": 3,
+      "timeslots_ids": [
+        33
+      ],
+      "duration_slots": 1,
+      "time": "13:10-14:45",
+      "room_id": "К-405",
+      "venue_type": "room",
+      "needs_physical_room": true,
+      "requirements": [],
+      "instance_id": "c15_c15_i2_L2",
+      "week_pattern": {
+        "type": "all"
+      },
+      "weeks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "allowed_room_ids": [
+        "К-403",
+        "К-405",
+        "К-302"
+      ],
+      "time_wishes": [
+        {
+          "type": "forbid_slots",
+          "strength": "hard",
+          "timeslots_ids": [
+            11,
+            12,
+            30
+          ]
+        },
+        {
+          "type": "no_day",
+          "strength": "soft",
+          "day": "четверг"
+        },
+        {
+          "type": "forbid_slots",
+          "strength": "soft",
+          "timeslots_ids": [
+            3,
+            4,
+            5,
+            6,
+            12
+          ]
+        },
+        {
+          "type": "no_slot_after",
+          "strength": "soft",
+          "slot_index": 3
+        }
+      ],
+      "time_wish_raw": "Гусева А.Ф. не ставить во вторник после 15:00 и в пятницу после 17:00; Анимица И.Е. желательно не савить в четверг; Кочетова Н.А. желательно с утра, лучше с 9:00, понедельник не ставить после 13:00, вторник не ставить после 17:00",
+      "subgroup_index": 2,
+      "subgroup_count": 3
+    },
+    {
+      "course_id": "c15",
+      "course_name": "Лабораторный практикум по неорганической химии (лабораторная), подгруппа 3/3",
+      "teacher_id": "Кочетова Н.А.",
+      "teacher_ids": [
+        "Кочетова Н.А."
+      ],
+      "teacher_missing": false,
+      "teacher_is_placeholder": false,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "practice_subgroup",
+      "students_needed": 10,
+      "group_ids": [
+        "МЕН-160409"
+      ],
+      "day": "Понедельник",
+      "slot_index": 6,
+      "slot_index_start": 6,
+      "slot_index_end": 6,
+      "timeslots_ids": [
+        6
+      ],
+      "duration_slots": 1,
+      "time": "18:40-20:15",
+      "room_id": "К-403",
+      "venue_type": "room",
+      "needs_physical_room": true,
+      "requirements": [],
+      "instance_id": "c15_c15_i3_L0",
+      "week_pattern": {
+        "type": "all"
+      },
+      "weeks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "allowed_room_ids": [
+        "К-403",
+        "К-405",
+        "К-302"
+      ],
+      "time_wishes": [
+        {
+          "type": "forbid_slots",
+          "strength": "hard",
+          "timeslots_ids": [
+            11,
+            12,
+            30
+          ]
+        },
+        {
+          "type": "no_day",
+          "strength": "soft",
+          "day": "четверг"
+        },
+        {
+          "type": "forbid_slots",
+          "strength": "soft",
+          "timeslots_ids": [
+            3,
+            4,
+            5,
+            6,
+            12
+          ]
+        },
+        {
+          "type": "no_slot_after",
+          "strength": "soft",
+          "slot_index": 3
+        }
+      ],
+      "time_wish_raw": "Гусева А.Ф. не ставить во вторник после 15:00 и в пятницу после 17:00; Анимица И.Е. желательно не савить в четверг; Кочетова Н.А. желательно с утра, лучше с 9:00, понедельник не ставить после 13:00, вторник не ставить после 17:00",
+      "subgroup_index": 3,
+      "subgroup_count": 3
+    },
+    {
+      "course_id": "c15",
+      "course_name": "Лабораторный практикум по неорганической химии (лабораторная), подгруппа 3/3",
+      "teacher_id": "Кочетова Н.А.",
+      "teacher_ids": [
+        "Кочетова Н.А."
+      ],
+      "teacher_missing": false,
+      "teacher_is_placeholder": false,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "practice_subgroup",
+      "students_needed": 10,
+      "group_ids": [
+        "МЕН-160409"
+      ],
+      "day": "Понедельник",
+      "slot_index": 2,
+      "slot_index_start": 2,
+      "slot_index_end": 2,
+      "timeslots_ids": [
+        2
+      ],
+      "duration_slots": 1,
+      "time": "10:50-12:25",
+      "room_id": "К-403",
+      "venue_type": "room",
+      "needs_physical_room": true,
+      "requirements": [],
+      "instance_id": "c15_c15_i3_L1",
+      "week_pattern": {
+        "type": "all"
+      },
+      "weeks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "allowed_room_ids": [
+        "К-403",
+        "К-405",
+        "К-302"
+      ],
+      "time_wishes": [
+        {
+          "type": "forbid_slots",
+          "strength": "hard",
+          "timeslots_ids": [
+            11,
+            12,
+            30
+          ]
+        },
+        {
+          "type": "no_day",
+          "strength": "soft",
+          "day": "четверг"
+        },
+        {
+          "type": "forbid_slots",
+          "strength": "soft",
+          "timeslots_ids": [
+            3,
+            4,
+            5,
+            6,
+            12
+          ]
+        },
+        {
+          "type": "no_slot_after",
+          "strength": "soft",
+          "slot_index": 3
+        }
+      ],
+      "time_wish_raw": "Гусева А.Ф. не ставить во вторник после 15:00 и в пятницу после 17:00; Анимица И.Е. желательно не савить в четверг; Кочетова Н.А. желательно с утра, лучше с 9:00, понедельник не ставить после 13:00, вторник не ставить после 17:00",
+      "subgroup_index": 3,
+      "subgroup_count": 3
+    },
+    {
+      "course_id": "c15",
+      "course_name": "Лабораторный практикум по неорганической химии (лабораторная), подгруппа 3/3",
+      "teacher_id": "Кочетова Н.А.",
+      "teacher_ids": [
+        "Кочетова Н.А."
+      ],
+      "teacher_missing": false,
+      "teacher_is_placeholder": false,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "practice_subgroup",
+      "students_needed": 10,
+      "group_ids": [
+        "МЕН-160409"
+      ],
+      "day": "Среда",
+      "slot_index": 1,
+      "slot_index_start": 1,
+      "slot_index_end": 1,
+      "timeslots_ids": [
+        13
+      ],
+      "duration_slots": 1,
+      "time": "09:00-10:35",
+      "room_id": "К-302",
+      "venue_type": "room",
+      "needs_physical_room": true,
+      "requirements": [],
+      "instance_id": "c15_c15_i3_L2",
+      "week_pattern": {
+        "type": "all"
+      },
+      "weeks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "allowed_room_ids": [
+        "К-403",
+        "К-405",
+        "К-302"
+      ],
+      "time_wishes": [
+        {
+          "type": "forbid_slots",
+          "strength": "hard",
+          "timeslots_ids": [
+            11,
+            12,
+            30
+          ]
+        },
+        {
+          "type": "no_day",
+          "strength": "soft",
+          "day": "четверг"
+        },
+        {
+          "type": "forbid_slots",
+          "strength": "soft",
+          "timeslots_ids": [
+            3,
+            4,
+            5,
+            6,
+            12
+          ]
+        },
+        {
+          "type": "no_slot_after",
+          "strength": "soft",
+          "slot_index": 3
+        }
+      ],
+      "time_wish_raw": "Гусева А.Ф. не ставить во вторник после 15:00 и в пятницу после 17:00; Анимица И.Е. желательно не савить в четверг; Кочетова Н.А. желательно с утра, лучше с 9:00, понедельник не ставить после 13:00, вторник не ставить после 17:00",
+      "subgroup_index": 3,
+      "subgroup_count": 3
+    },
+    {
+      "course_id": "c20",
+      "course_name": "Проектный практикум 2 (лекция)",
+      "teacher_id": "UNKNOWN:c20",
+      "teacher_ids": [
+        "UNKNOWN:c20"
+      ],
+      "teacher_missing": false,
+      "teacher_is_placeholder": true,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "lecture_stream",
+      "students_needed": 120,
+      "group_ids": [
+        "МЕН-160409",
+        "МЕН-162401",
+        "МЕН-162402",
+        "МЕН-162403"
+      ],
+      "day": "Среда",
+      "slot_index": 5,
+      "slot_index_start": 5,
+      "slot_index_end": 5,
+      "timeslots_ids": [
+        17
+      ],
+      "duration_slots": 1,
+      "time": "16:50-18:25",
+      "room_id": "К-402",
+      "venue_type": "room",
+      "needs_physical_room": true,
+      "requirements": [],
+      "instance_id": "c20_c20_i1_L0",
+      "week_pattern": {
+        "type": "even"
+      },
+      "weeks": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16
+      ],
+      "subgroup_index": 1,
+      "subgroup_count": 1
+    },
+    {
+      "course_id": "c91",
+      "course_name": "Химические основы биологических процессов (лекция)",
+      "teacher_id": "Обыденнов Д.Л.",
+      "teacher_ids": [
+        "Обыденнов Д.Л."
+      ],
+      "teacher_missing": false,
+      "teacher_is_placeholder": false,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "lecture_stream",
+      "students_needed": 60,
+      "group_ids": [
+        "МЕН-432401",
+        "МЕН-432402"
+      ],
+      "day": "Четверг",
+      "slot_index": 1,
+      "slot_index_start": 1,
+      "slot_index_end": 1,
+      "timeslots_ids": [
+        19
+      ],
+      "duration_slots": 1,
+      "time": "09:00-10:35",
+      "room_id": "К-460",
+      "venue_type": "unspecified",
+      "needs_physical_room": true,
+      "requirements": [],
+      "instance_id": "c91_c91_i1_L0",
+      "week_pattern": {
+        "type": "all"
+      },
+      "weeks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "subgroup_index": 1,
+      "subgroup_count": 1
+    },
+    {
+      "course_id": "c92",
+      "course_name": "Химические основы биологических процессов (практика), подгруппа 1/2",
+      "teacher_id": "Обыденнов Д.Л.",
+      "teacher_ids": [
+        "Обыденнов Д.Л."
+      ],
+      "teacher_missing": false,
+      "teacher_is_placeholder": false,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "practice_subgroup",
+      "students_needed": 30,
+      "group_ids": [
+        "МЕН-432401"
+      ],
+      "day": "Понедельник",
+      "slot_index": 2,
+      "slot_index_start": 2,
+      "slot_index_end": 2,
+      "timeslots_ids": [
+        2
+      ],
+      "duration_slots": 1,
+      "time": "10:50-12:25",
+      "room_id": "К-503",
+      "venue_type": "unspecified",
+      "needs_physical_room": true,
+      "requirements": [],
+      "instance_id": "c92_c92_i1_L0",
+      "week_pattern": {
+        "type": "odd"
+      },
+      "weeks": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+      ],
+      "subgroup_index": 1,
+      "subgroup_count": 2
+    },
+    {
+      "course_id": "c93",
+      "course_name": "Методы исследования структуры и физико-химических свойств неорганических соединений (лекция)",
+      "teacher_id": "UNKNOWN:c93",
+      "teacher_ids": [
+        "UNKNOWN:c93"
+      ],
+      "teacher_missing": false,
+      "teacher_is_placeholder": true,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "lecture_stream",
+      "students_needed": 60,
+      "group_ids": [
+        "МЕН-432401",
+        "МЕН-432402"
+      ],
+      "day": "Среда",
+      "slot_index": 3,
+      "slot_index_start": 3,
+      "slot_index_end": 3,
+      "timeslots_ids": [
+        15
+      ],
+      "duration_slots": 1,
+      "time": "13:10-14:45",
+      "room_id": "К-430",
+      "venue_type": "room",
+      "needs_physical_room": true,
+      "requirements": [],
+      "instance_id": "c93_c93_i1_L0",
+      "week_pattern": {
+        "type": "all"
+      },
+      "weeks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "subgroup_index": 1,
+      "subgroup_count": 1
+    },
+    {
+      "course_id": "c93",
+      "course_name": "Методы исследования структуры и физико-химических свойств неорганических соединений (лекция)",
+      "teacher_id": "UNKNOWN:c93",
+      "teacher_ids": [
+        "UNKNOWN:c93"
+      ],
+      "teacher_missing": false,
+      "teacher_is_placeholder": true,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "lecture_stream",
+      "students_needed": 60,
+      "group_ids": [
+        "МЕН-432401",
+        "МЕН-432402"
+      ],
+      "day": "Понедельник",
+      "slot_index": 6,
+      "slot_index_start": 6,
+      "slot_index_end": 6,
+      "timeslots_ids": [
+        6
+      ],
+      "duration_slots": 1,
+      "time": "18:40-20:15",
+      "room_id": "К-609",
+      "venue_type": "room",
+      "needs_physical_room": true,
+      "requirements": [],
+      "instance_id": "c93_c93_i1_L1",
+      "week_pattern": {
+        "type": "all"
+      },
+      "weeks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "subgroup_index": 1,
+      "subgroup_count": 1
+    },
+    {
+      "course_id": "c94",
+      "course_name": "Методы исследования структуры и физико-химических свойств неорганических соединений (практика), подгруппа 1/2",
+      "teacher_id": "UNKNOWN:c94",
+      "teacher_ids": [
+        "UNKNOWN:c94"
+      ],
+      "teacher_missing": false,
+      "teacher_is_placeholder": true,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "practice_subgroup",
+      "students_needed": 30,
+      "group_ids": [
+        "МЕН-432401"
+      ],
+      "day": "Понедельник",
+      "slot_index": 4,
+      "slot_index_start": 4,
+      "slot_index_end": 4,
+      "timeslots_ids": [
+        4
+      ],
+      "duration_slots": 1,
+      "time": "15:00-16:35",
+      "room_id": "К-503",
+      "venue_type": "room",
+      "needs_physical_room": true,
+      "requirements": [],
+      "instance_id": "c94_c94_i1_L0",
+      "week_pattern": {
+        "type": "all"
+      },
+      "weeks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "subgroup_index": 1,
+      "subgroup_count": 2
+    },
+    {
+      "course_id": "c94",
+      "course_name": "Методы исследования структуры и физико-химических свойств неорганических соединений (практика), подгруппа 1/2",
+      "teacher_id": "UNKNOWN:c94",
+      "teacher_ids": [
+        "UNKNOWN:c94"
+      ],
+      "teacher_missing": false,
+      "teacher_is_placeholder": true,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "practice_subgroup",
+      "students_needed": 30,
+      "group_ids": [
+        "МЕН-432401"
+      ],
+      "day": "Среда",
+      "slot_index": 2,
+      "slot_index_start": 2,
+      "slot_index_end": 2,
+      "timeslots_ids": [
+        14
+      ],
+      "duration_slots": 1,
+      "time": "10:50-12:25",
+      "room_id": "Т-623",
+      "venue_type": "room",
+      "needs_physical_room": true,
+      "requirements": [],
+      "instance_id": "c94_c94_i1_L1",
+      "week_pattern": {
+        "type": "all"
+      },
+      "weeks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "subgroup_index": 1,
+      "subgroup_count": 2
+    },
+    {
+      "course_id": "c95",
+      "course_name": "Теоретические основы неорганического материаловедения (лекция)",
+      "teacher_id": "UNKNOWN:c95",
+      "teacher_ids": [
+        "UNKNOWN:c95"
+      ],
+      "teacher_missing": false,
+      "teacher_is_placeholder": true,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "lecture_stream",
+      "students_needed": 60,
+      "group_ids": [
+        "МЕН-432401",
+        "МЕН-432402"
+      ],
+      "day": "Пятница",
+      "slot_index": 4,
+      "slot_index_start": 4,
+      "slot_index_end": 4,
+      "timeslots_ids": [
+        28
+      ],
+      "duration_slots": 1,
+      "time": "15:00-16:35",
+      "room_id": "К-460",
+      "venue_type": "room",
+      "needs_physical_room": true,
+      "requirements": [],
+      "instance_id": "c95_c95_i1_L0",
+      "week_pattern": {
+        "type": "all"
+      },
+      "weeks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "subgroup_index": 1,
+      "subgroup_count": 1
+    },
+    {
+      "course_id": "c96",
+      "course_name": "Теоретические основы неорганического материаловедения (практика), подгруппа 1/2",
+      "teacher_id": "UNKNOWN:c96",
+      "teacher_ids": [
+        "UNKNOWN:c96"
+      ],
+      "teacher_missing": false,
+      "teacher_is_placeholder": true,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "practice_subgroup",
+      "students_needed": 30,
+      "group_ids": [
+        "МЕН-432401"
+      ],
+      "day": "Вторник",
+      "slot_index": 3,
+      "slot_index_start": 3,
+      "slot_index_end": 3,
+      "timeslots_ids": [
+        9
+      ],
+      "duration_slots": 1,
+      "time": "13:10-14:45",
+      "room_id": "К-503",
+      "venue_type": "room",
+      "needs_physical_room": true,
+      "requirements": [],
+      "instance_id": "c96_c96_i1_L0",
+      "week_pattern": {
+        "type": "even"
+      },
+      "weeks": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16
+      ],
+      "subgroup_index": 1,
+      "subgroup_count": 2
+    },
+    {
+      "course_id": "c97",
+      "course_name": "Химия и технология наноразмерных неорганических материалов (лекция)",
+      "teacher_id": "UNKNOWN:c97",
+      "teacher_ids": [
+        "UNKNOWN:c97"
+      ],
+      "teacher_missing": false,
+      "teacher_is_placeholder": true,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "lecture_stream",
+      "students_needed": 60,
+      "group_ids": [
+        "МЕН-432401",
+        "МЕН-432402"
+      ],
+      "day": "Четверг",
+      "slot_index": 2,
+      "slot_index_start": 2,
+      "slot_index_end": 2,
+      "timeslots_ids": [
+        20
+      ],
+      "duration_slots": 1,
+      "time": "10:50-12:25",
+      "room_id": "К-609",
+      "venue_type": "room",
+      "needs_physical_room": true,
+      "requirements": [],
+      "instance_id": "c97_c97_i1_L0",
+      "week_pattern": {
+        "type": "all"
+      },
+      "weeks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "subgroup_index": 1,
+      "subgroup_count": 1
+    },
+    {
+      "course_id": "c98",
+      "course_name": "Химия и технология наноразмерных неорганических материалов (практика), подгруппа 1/2",
+      "teacher_id": "UNKNOWN:c98",
+      "teacher_ids": [
+        "UNKNOWN:c98"
+      ],
+      "teacher_missing": false,
+      "teacher_is_placeholder": true,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "practice_subgroup",
+      "students_needed": 30,
+      "group_ids": [
+        "МЕН-432401"
+      ],
+      "day": "Пятница",
+      "slot_index": 5,
+      "slot_index_start": 5,
+      "slot_index_end": 5,
+      "timeslots_ids": [
+        29
+      ],
+      "duration_slots": 1,
+      "time": "16:50-18:25",
+      "room_id": "Т-605",
+      "venue_type": "room",
+      "needs_physical_room": true,
+      "requirements": [],
+      "instance_id": "c98_c98_i1_L0",
+      "week_pattern": {
+        "type": "odd"
+      },
+      "weeks": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+      ],
+      "subgroup_index": 1,
+      "subgroup_count": 2
+    },
+    {
+      "course_id": "c99",
+      "course_name": "Химия и технология наноразмерных неорганических материалов (лабораторная), подгруппа 1/2",
+      "teacher_id": "UNKNOWN:c99",
+      "teacher_ids": [
+        "UNKNOWN:c99"
+      ],
+      "teacher_missing": false,
+      "teacher_is_placeholder": true,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "practice_subgroup",
+      "students_needed": 30,
+      "group_ids": [
+        "МЕН-432401"
+      ],
+      "day": "Понедельник",
+      "slot_index": 3,
+      "slot_index_start": 3,
+      "slot_index_end": 3,
+      "timeslots_ids": [
+        3
+      ],
+      "duration_slots": 1,
+      "time": "13:10-14:45",
+      "room_id": "Т-622а",
+      "venue_type": "room",
+      "needs_physical_room": true,
+      "requirements": [],
+      "instance_id": "c99_c99_i1_L0",
+      "week_pattern": {
+        "type": "even"
+      },
+      "weeks": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16
+      ],
+      "subgroup_index": 1,
+      "subgroup_count": 2
+    },
+    {
+      "course_id": "c100",
+      "course_name": "Диаграммы состояния многокомпонентных систем (лекция)",
+      "teacher_id": "Аксенова Т.В.",
+      "teacher_ids": [
+        "Аксенова Т.В."
+      ],
+      "teacher_missing": false,
+      "teacher_is_placeholder": false,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "lecture_stream",
+      "students_needed": 60,
+      "group_ids": [
+        "МЕН-432401",
+        "МЕН-432402"
+      ],
+      "day": "Суббота",
+      "slot_index": 5,
+      "slot_index_start": 5,
+      "slot_index_end": 5,
+      "timeslots_ids": [
+        35
+      ],
+      "duration_slots": 1,
+      "time": "16:50-18:25",
+      "room_id": "К-460",
+      "venue_type": "room",
+      "needs_physical_room": true,
+      "requirements": [],
+      "instance_id": "c100_c100_i1_L0",
+      "week_pattern": {
+        "type": "all"
+      },
+      "weeks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "time_wishes": [
+        {
+          "type": "forbid_slots",
+          "strength": "hard",
+          "timeslots_ids": [
+            4
+          ]
+        }
+      ],
+      "time_wish_raw": "не ставить 4 пару в понедельник; 2 пару в среду и четверг полный день;",
+      "subgroup_index": 1,
+      "subgroup_count": 1
+    },
+    {
+      "course_id": "c101",
+      "course_name": "Диаграммы состояния многокомпонентных систем (практика), подгруппа 1/2",
+      "teacher_id": "UNKNOWN:c101",
+      "teacher_ids": [
+        "UNKNOWN:c101"
+      ],
+      "teacher_missing": false,
+      "teacher_is_placeholder": true,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "practice_subgroup",
+      "students_needed": 30,
+      "group_ids": [
+        "МЕН-432401"
+      ],
+      "day": "Понедельник",
+      "slot_index": 3,
+      "slot_index_start": 3,
+      "slot_index_end": 3,
+      "timeslots_ids": [
+        3
+      ],
+      "duration_slots": 1,
+      "time": "13:10-14:45",
+      "room_id": "Т-612",
+      "venue_type": "room",
+      "needs_physical_room": true,
+      "requirements": [],
+      "instance_id": "c101_c101_i1_L0",
+      "week_pattern": {
+        "type": "odd"
+      },
+      "weeks": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+      ],
+      "time_wishes": [
+        {
+          "type": "forbid_slots",
+          "strength": "hard",
+          "timeslots_ids": [
+            4
+          ]
+        }
+      ],
+      "time_wish_raw": "не ставить 4 пару в понедельник; 2 пару в среду и четверг полный день;",
+      "subgroup_index": 1,
+      "subgroup_count": 2
+    },
+    {
+      "course_id": "c111",
+      "course_name": "Электрохимические методы исследования оксидных систем (лекция)",
+      "teacher_id": "Буянова Е.С.",
+      "teacher_ids": [
+        "Буянова Е.С."
+      ],
+      "teacher_missing": false,
+      "teacher_is_placeholder": false,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "lecture_stream",
+      "students_needed": 60,
+      "group_ids": [
+        "МЕН-432401",
+        "МЕН-432402"
+      ],
+      "day": "Суббота",
+      "slot_index": 3,
+      "slot_index_start": 3,
+      "slot_index_end": 3,
+      "timeslots_ids": [
+        33
+      ],
+      "duration_slots": 1,
+      "time": "13:10-14:45",
+      "room_id": "К-204",
+      "venue_type": "room",
+      "needs_physical_room": true,
+      "requirements": [
+        "multimedia_board"
+      ],
+      "instance_id": "c111_c111_i1_L0",
+      "week_pattern": {
+        "type": "all"
+      },
+      "weeks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "subgroup_index": 1,
+      "subgroup_count": 1
+    },
+    {
+      "course_id": "c112",
+      "course_name": "Электрохимические методы исследования оксидных систем (практика), подгруппа 1/2",
+      "teacher_id": "Буянова Е.С.",
+      "teacher_ids": [
+        "Буянова Е.С."
+      ],
+      "teacher_missing": false,
+      "teacher_is_placeholder": false,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "practice_subgroup",
+      "students_needed": 30,
+      "group_ids": [
+        "МЕН-432401"
+      ],
+      "day": "Вторник",
+      "slot_index": 4,
+      "slot_index_start": 4,
+      "slot_index_end": 4,
+      "timeslots_ids": [
+        10
+      ],
+      "duration_slots": 1,
+      "time": "15:00-16:35",
+      "room_id": "К-503",
+      "venue_type": "room",
+      "needs_physical_room": true,
+      "requirements": [
+        "chalkboard",
+        "screen"
+      ],
+      "instance_id": "c112_c112_i1_L0",
+      "week_pattern": {
+        "type": "all"
+      },
+      "weeks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "subgroup_index": 1,
+      "subgroup_count": 2
+    },
+    {
+      "course_id": "c113",
+      "course_name": "Методы разделения и концентрирования (лекция)",
+      "teacher_id": "Лакиза Н.В.",
+      "teacher_ids": [
+        "Лакиза Н.В."
+      ],
+      "teacher_missing": false,
+      "teacher_is_placeholder": false,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "lecture_stream",
+      "students_needed": 60,
+      "group_ids": [
+        "МЕН-432401",
+        "МЕН-432402"
+      ],
+      "day": "Вторник",
+      "slot_index": 6,
+      "slot_index_start": 6,
+      "slot_index_end": 6,
+      "timeslots_ids": [
+        12
+      ],
+      "duration_slots": 1,
+      "time": "18:40-20:15",
+      "room_id": "К-700",
+      "venue_type": "unspecified",
+      "needs_physical_room": true,
+      "requirements": [
+        "multimedia_board"
+      ],
+      "instance_id": "c113_c113_i1_L0",
+      "week_pattern": {
+        "type": "all"
+      },
+      "weeks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "time_wishes": [
+        {
+          "type": "no_slot_after",
+          "strength": "soft",
+          "slot_index": 3
+        }
+      ],
+      "time_wish_raw": "Лекции - утро, лабораторные - не позже 13.10.",
+      "subgroup_index": 1,
+      "subgroup_count": 1
+    },
+    {
+      "course_id": "c113",
+      "course_name": "Методы разделения и концентрирования (лекция)",
+      "teacher_id": "Лакиза Н.В.",
+      "teacher_ids": [
+        "Лакиза Н.В."
+      ],
+      "teacher_missing": false,
+      "teacher_is_placeholder": false,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "lecture_stream",
+      "students_needed": 60,
+      "group_ids": [
+        "МЕН-432401",
+        "МЕН-432402"
+      ],
+      "day": "Вторник",
+      "slot_index": 1,
+      "slot_index_start": 1,
+      "slot_index_end": 1,
+      "timeslots_ids": [
+        7
+      ],
+      "duration_slots": 1,
+      "time": "09:00-10:35",
+      "room_id": "К-304",
+      "venue_type": "unspecified",
+      "needs_physical_room": true,
+      "requirements": [
+        "multimedia_board"
+      ],
+      "instance_id": "c113_c113_i1_L1",
+      "week_pattern": {
+        "type": "all"
+      },
+      "weeks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "time_wishes": [
+        {
+          "type": "no_slot_after",
+          "strength": "soft",
+          "slot_index": 3
+        }
+      ],
+      "time_wish_raw": "Лекции - утро, лабораторные - не позже 13.10.",
+      "subgroup_index": 1,
+      "subgroup_count": 1
+    },
+    {
+      "course_id": "c114",
+      "course_name": "Методы разделения и концентрирования (лабораторная), подгруппа 1/2",
+      "teacher_id": "Лакиза Н.В.",
+      "teacher_ids": [
+        "Лакиза Н.В."
+      ],
+      "teacher_missing": false,
+      "teacher_is_placeholder": false,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "practice_subgroup",
+      "students_needed": 30,
+      "group_ids": [
+        "МЕН-432401"
+      ],
+      "day": "Четверг",
+      "slot_index": 3,
+      "slot_index_start": 3,
+      "slot_index_end": 5,
+      "timeslots_ids": [
+        21,
+        22,
+        23
+      ],
+      "duration_slots": 3,
+      "time": "13:10-18:25",
+      "room_id": "К-432",
+      "venue_type": "unspecified",
+      "needs_physical_room": true,
+      "requirements": [
+        "board"
+      ],
+      "instance_id": "c114_c114_i1_L1",
+      "week_pattern": {
+        "type": "all"
+      },
+      "weeks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "time_wishes": [
+        {
+          "type": "no_slot_after",
+          "strength": "soft",
+          "slot_index": 3
+        }
+      ],
+      "time_wish_raw": "Лекции - утро, лабораторные - не позже 13.10.",
+      "subgroup_index": 1,
+      "subgroup_count": 2
+    },
+    {
+      "course_id": "c115",
+      "course_name": "Пробоотбор и пробоподготовка (лекция)",
+      "teacher_id": "Штин С.А.",
+      "teacher_ids": [
+        "Штин С.А."
+      ],
+      "teacher_missing": false,
+      "teacher_is_placeholder": false,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "lecture_stream",
+      "students_needed": 60,
+      "group_ids": [
+        "МЕН-432401",
+        "МЕН-432402"
+      ],
+      "day": "Среда",
+      "slot_index": 4,
+      "slot_index_start": 4,
+      "slot_index_end": 4,
+      "timeslots_ids": [
+        16
+      ],
+      "duration_slots": 1,
+      "time": "15:00-16:35",
+      "room_id": "Т-532",
+      "venue_type": "room",
+      "needs_physical_room": true,
+      "requirements": [],
+      "instance_id": "c115_c115_i1_L0",
+      "week_pattern": {
+        "type": "all"
+      },
+      "weeks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "time_wish_raw": "Лекции и практика в одной аудитории подряд. В понедельник и среду занятия должны заканчиваться до 14:00 (ученый совет и профсоюз)",
+      "subgroup_index": 1,
+      "subgroup_count": 1
+    },
+    {
+      "course_id": "c116",
+      "course_name": "Пробоотбор и пробоподготовка (практика), подгруппа 1/2",
+      "teacher_id": "Штин С.А.",
+      "teacher_ids": [
+        "Штин С.А."
+      ],
+      "teacher_missing": false,
+      "teacher_is_placeholder": false,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "practice_subgroup",
+      "students_needed": 30,
+      "group_ids": [
+        "МЕН-432401"
+      ],
+      "day": "Среда",
+      "slot_index": 1,
+      "slot_index_start": 1,
+      "slot_index_end": 1,
+      "timeslots_ids": [
+        13
+      ],
+      "duration_slots": 1,
+      "time": "09:00-10:35",
+      "room_id": "Т-513",
+      "venue_type": "room",
+      "needs_physical_room": true,
+      "requirements": [
+        "chalkboard"
+      ],
+      "instance_id": "c116_c116_i1_L0",
+      "week_pattern": {
+        "type": "odd"
+      },
+      "weeks": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+      ],
+      "time_wish_raw": "Лекции и практика в одной аудитории подряд. В понедельник и среду занятия должны заканчиваться до 14:00 (ученый совет и профсоюз)",
+      "subgroup_index": 1,
+      "subgroup_count": 2
+    },
+    {
+      "course_id": "c117",
+      "course_name": "Химия окружающей среды и химический мониторинг (лекция)",
+      "teacher_id": "Штин С.А.",
+      "teacher_ids": [
+        "Штин С.А."
+      ],
+      "teacher_missing": false,
+      "teacher_is_placeholder": false,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "lecture_stream",
+      "students_needed": 60,
+      "group_ids": [
+        "МЕН-432401",
+        "МЕН-432402"
+      ],
+      "day": "Понедельник",
+      "slot_index": 5,
+      "slot_index_start": 5,
+      "slot_index_end": 5,
+      "timeslots_ids": [
+        5
+      ],
+      "duration_slots": 1,
+      "time": "16:50-18:25",
+      "room_id": "К-460",
+      "venue_type": "room",
+      "needs_physical_room": true,
+      "requirements": [
+        "multimedia_board"
+      ],
+      "instance_id": "c117_c117_i1_L0",
+      "week_pattern": {
+        "type": "all"
+      },
+      "weeks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "time_wish_raw": "Лекции и практика в одной аудитории подряд. В понедельник и среду занятия должны заканчиваться до 14:00 (ученый совет и профсоюз)",
+      "subgroup_index": 1,
+      "subgroup_count": 1
+    },
+    {
+      "course_id": "c118",
+      "course_name": "Химия окружающей среды и химический мониторинг (практика), подгруппа 1/2",
+      "teacher_id": "Штин С.А.",
+      "teacher_ids": [
+        "Штин С.А."
+      ],
+      "teacher_missing": false,
+      "teacher_is_placeholder": false,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "practice_subgroup",
+      "students_needed": 30,
+      "group_ids": [
+        "МЕН-432401"
+      ],
+      "day": "Пятница",
+      "slot_index": 1,
+      "slot_index_start": 1,
+      "slot_index_end": 1,
+      "timeslots_ids": [
+        25
+      ],
+      "duration_slots": 1,
+      "time": "09:00-10:35",
+      "room_id": "Т-601",
+      "venue_type": "room",
+      "needs_physical_room": true,
+      "requirements": [
+        "board",
+        "screen"
+      ],
+      "instance_id": "c118_c118_i1_L0",
+      "week_pattern": {
+        "type": "even"
+      },
+      "weeks": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16
+      ],
+      "time_wish_raw": "Лекции и практика в одной аудитории подряд. В понедельник и среду занятия должны заканчиваться до 14:00 (ученый совет и профсоюз)",
+      "subgroup_index": 1,
+      "subgroup_count": 2
+    },
+    {
+      "course_id": "c119",
+      "course_name": "Анализ органических соединений (лекция)",
+      "teacher_id": "Усачев С.А.",
+      "teacher_ids": [
+        "Усачев С.А."
+      ],
+      "teacher_missing": false,
+      "teacher_is_placeholder": false,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "lecture_stream",
+      "students_needed": 60,
+      "group_ids": [
+        "МЕН-432401",
+        "МЕН-432402"
+      ],
+      "day": "Среда",
+      "slot_index": 5,
+      "slot_index_start": 5,
+      "slot_index_end": 5,
+      "timeslots_ids": [
+        17
+      ],
+      "duration_slots": 1,
+      "time": "16:50-18:25",
+      "room_id": "К-460",
+      "venue_type": "room",
+      "needs_physical_room": true,
+      "requirements": [],
+      "instance_id": "c119_c119_i1_L0",
+      "week_pattern": {
+        "type": "all"
+      },
+      "weeks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "subgroup_index": 1,
+      "subgroup_count": 1
+    },
+    {
+      "course_id": "c120",
+      "course_name": "Анализ органических соединений (лабораторная), подгруппа 1/2",
+      "teacher_id": "Усачев С.А.",
+      "teacher_ids": [
+        "Усачев С.А."
+      ],
+      "teacher_missing": false,
+      "teacher_is_placeholder": false,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "practice_subgroup",
+      "students_needed": 30,
+      "group_ids": [
+        "МЕН-432401"
+      ],
+      "day": "Пятница",
+      "slot_index": 2,
+      "slot_index_start": 2,
+      "slot_index_end": 2,
+      "timeslots_ids": [
+        26
+      ],
+      "duration_slots": 1,
+      "time": "10:50-12:25",
+      "room_id": "К-504",
+      "venue_type": "room",
+      "needs_physical_room": true,
+      "requirements": [],
+      "instance_id": "c120_c120_i1_L0",
+      "week_pattern": {
+        "type": "all"
+      },
+      "weeks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "subgroup_index": 1,
+      "subgroup_count": 2
+    },
+    {
+      "course_id": "c121",
+      "course_name": "Промышленные органические вещества (лекция)",
+      "teacher_id": "Пестов А.В.",
+      "teacher_ids": [
+        "Пестов А.В."
+      ],
+      "teacher_missing": false,
+      "teacher_is_placeholder": false,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "lecture_stream",
+      "students_needed": 60,
+      "group_ids": [
+        "МЕН-432401",
+        "МЕН-432402"
+      ],
+      "day": "Среда",
+      "slot_index": 6,
+      "slot_index_start": 6,
+      "slot_index_end": 6,
+      "timeslots_ids": [
+        18
+      ],
+      "duration_slots": 1,
+      "time": "18:40-20:15",
+      "room_id": "К-460",
+      "venue_type": "room",
+      "needs_physical_room": true,
+      "requirements": [],
+      "instance_id": "c121_c121_i1_L0",
+      "week_pattern": {
+        "type": "all"
+      },
+      "weeks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "subgroup_index": 1,
+      "subgroup_count": 1
+    },
+    {
+      "course_id": "c122",
+      "course_name": "Промышленные органические вещества (практика), подгруппа 1/2",
+      "teacher_id": "Пестов А.В.",
+      "teacher_ids": [
+        "Пестов А.В."
+      ],
+      "teacher_missing": false,
+      "teacher_is_placeholder": false,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "practice_subgroup",
+      "students_needed": 30,
+      "group_ids": [
+        "МЕН-432401"
+      ],
+      "day": "Вторник",
+      "slot_index": 2,
+      "slot_index_start": 2,
+      "slot_index_end": 2,
+      "timeslots_ids": [
+        8
+      ],
+      "duration_slots": 1,
+      "time": "10:50-12:25",
+      "room_id": "К-313",
+      "venue_type": "room",
+      "needs_physical_room": true,
+      "requirements": [],
+      "instance_id": "c122_c122_i1_L0",
+      "week_pattern": {
+        "type": "odd"
+      },
+      "weeks": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+      ],
+      "subgroup_index": 1,
+      "subgroup_count": 2
+    },
+    {
+      "course_id": "c126",
+      "course_name": "Технология полимеров и полимерных плёнок (лекция)",
+      "teacher_id": "Галяс А.Г.",
+      "teacher_ids": [
+        "Галяс А.Г."
+      ],
+      "teacher_missing": false,
+      "teacher_is_placeholder": false,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "lecture_stream",
+      "students_needed": 60,
+      "group_ids": [
+        "МЕН-432401",
+        "МЕН-432402"
+      ],
+      "day": "Суббота",
+      "slot_index": 6,
+      "slot_index_start": 6,
+      "slot_index_end": 6,
+      "timeslots_ids": [
+        36
+      ],
+      "duration_slots": 1,
+      "time": "18:40-20:15",
+      "room_id": "Т-621",
+      "venue_type": "room",
+      "needs_physical_room": true,
+      "requirements": [
+        "multimedia_board"
+      ],
+      "instance_id": "c126_c126_i1_L0",
+      "week_pattern": {
+        "type": "all"
+      },
+      "weeks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "time_wish_raw": "По одной паре в день. Две пары в неделю.",
+      "subgroup_index": 1,
+      "subgroup_count": 1
+    },
+    {
+      "course_id": "c126",
+      "course_name": "Технология полимеров и полимерных плёнок (лекция)",
+      "teacher_id": "Галяс А.Г.",
+      "teacher_ids": [
+        "Галяс А.Г."
+      ],
+      "teacher_missing": false,
+      "teacher_is_placeholder": false,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "lecture_stream",
+      "students_needed": 60,
+      "group_ids": [
+        "МЕН-432401",
+        "МЕН-432402"
+      ],
+      "day": "Суббота",
+      "slot_index": 1,
+      "slot_index_start": 1,
+      "slot_index_end": 1,
+      "timeslots_ids": [
+        31
+      ],
+      "duration_slots": 1,
+      "time": "09:00-10:35",
+      "room_id": "К-430",
+      "venue_type": "room",
+      "needs_physical_room": true,
+      "requirements": [
+        "multimedia_board"
+      ],
+      "instance_id": "c126_c126_i1_L1",
+      "week_pattern": {
+        "type": "all"
+      },
+      "weeks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "time_wish_raw": "По одной паре в день. Две пары в неделю.",
+      "subgroup_index": 1,
+      "subgroup_count": 1
+    },
+    {
+      "course_id": "c127",
+      "course_name": "Физикохимия растворов полимеров (лекция)",
+      "teacher_id": "Русинова Е.В.",
+      "teacher_ids": [
+        "Русинова Е.В."
+      ],
+      "teacher_missing": false,
+      "teacher_is_placeholder": false,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "lecture_stream",
+      "students_needed": 60,
+      "group_ids": [
+        "МЕН-432401",
+        "МЕН-432402"
+      ],
+      "day": "Суббота",
+      "slot_index": 4,
+      "slot_index_start": 4,
+      "slot_index_end": 4,
+      "timeslots_ids": [
+        34
+      ],
+      "duration_slots": 1,
+      "time": "15:00-16:35",
+      "room_id": "Т-513",
+      "venue_type": "room",
+      "needs_physical_room": true,
+      "requirements": [],
+      "instance_id": "c127_c127_i1_L0",
+      "week_pattern": {
+        "type": "all"
+      },
+      "weeks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "time_wishes": [
+        {
+          "type": "no_slot_after",
+          "strength": "soft",
+          "slot_index": 3
+        }
+      ],
+      "time_wish_raw": "вторник. среда. четверг, утром одно занятие в неделю длительностью три академических часа.",
+      "subgroup_index": 1,
+      "subgroup_count": 1
+    },
+    {
+      "course_id": "c127",
+      "course_name": "Физикохимия растворов полимеров (лекция)",
+      "teacher_id": "Русинова Е.В.",
+      "teacher_ids": [
+        "Русинова Е.В."
+      ],
+      "teacher_missing": false,
+      "teacher_is_placeholder": false,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "lecture_stream",
+      "students_needed": 60,
+      "group_ids": [
+        "МЕН-432401",
+        "МЕН-432402"
+      ],
+      "day": "Суббота",
+      "slot_index": 2,
+      "slot_index_start": 2,
+      "slot_index_end": 2,
+      "timeslots_ids": [
+        32
+      ],
+      "duration_slots": 1,
+      "time": "10:50-12:25",
+      "room_id": "Т-621",
+      "venue_type": "room",
+      "needs_physical_room": true,
+      "requirements": [],
+      "instance_id": "c127_c127_i1_L1",
+      "week_pattern": {
+        "type": "all"
+      },
+      "weeks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "time_wishes": [
+        {
+          "type": "no_slot_after",
+          "strength": "soft",
+          "slot_index": 3
+        }
+      ],
+      "time_wish_raw": "вторник. среда. четверг, утром одно занятие в неделю длительностью три академических часа.",
+      "subgroup_index": 1,
+      "subgroup_count": 1
+    },
+    {
+      "course_id": "c128",
+      "course_name": "Физикохимия растворов полимеров (лабораторная), подгруппа 1/2",
+      "teacher_id": "UNKNOWN:c128",
+      "teacher_ids": [
+        "UNKNOWN:c128"
+      ],
+      "teacher_missing": false,
+      "teacher_is_placeholder": true,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "practice_subgroup",
+      "students_needed": 30,
+      "group_ids": [
+        "МЕН-432401",
+        "МЕН-432402"
+      ],
+      "day": "Вторник",
+      "slot_index": 5,
+      "slot_index_start": 5,
+      "slot_index_end": 5,
+      "timeslots_ids": [
+        11
+      ],
+      "duration_slots": 1,
+      "time": "16:50-18:25",
+      "room_id": "К-503",
+      "venue_type": "room",
+      "needs_physical_room": true,
+      "requirements": [
+        "chalkboard"
+      ],
+      "instance_id": "c128_c128_i1_L0",
+      "week_pattern": {
+        "type": "all"
+      },
+      "weeks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "time_wishes": [
+        {
+          "type": "no_slot_after",
+          "strength": "soft",
+          "slot_index": 3
+        }
+      ],
+      "time_wish_raw": "вторник. среда. четверг, утром одно занятие в неделю длительностью три академических часа.",
+      "subgroup_index": 1,
+      "subgroup_count": 2
+    },
+    {
+      "course_id": "c128",
+      "course_name": "Физикохимия растворов полимеров (лабораторная), подгруппа 2/2",
+      "teacher_id": "UNKNOWN:c128",
+      "teacher_ids": [
+        "UNKNOWN:c128"
+      ],
+      "teacher_missing": false,
+      "teacher_is_placeholder": true,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "practice_subgroup",
+      "students_needed": 30,
+      "group_ids": [
+        "МЕН-432401",
+        "МЕН-432402"
+      ],
+      "day": "Понедельник",
+      "slot_index": 1,
+      "slot_index_start": 1,
+      "slot_index_end": 1,
+      "timeslots_ids": [
+        1
+      ],
+      "duration_slots": 1,
+      "time": "09:00-10:35",
+      "room_id": "Т-509",
+      "venue_type": "room",
+      "needs_physical_room": true,
+      "requirements": [
+        "chalkboard"
+      ],
+      "instance_id": "c128_c128_i2_L0",
+      "week_pattern": {
+        "type": "all"
+      },
+      "weeks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "time_wishes": [
+        {
+          "type": "no_slot_after",
+          "strength": "soft",
+          "slot_index": 3
+        }
+      ],
+      "time_wish_raw": "вторник. среда. четверг, утром одно занятие в неделю длительностью три академических часа.",
+      "subgroup_index": 2,
+      "subgroup_count": 2
+    },
+    {
+      "course_id": "c129",
+      "course_name": "Методы исследования транспортных свойств неорганических материалов (лекция)",
+      "teacher_id": "Шарафутдинов А.Р.",
+      "teacher_ids": [
+        "Шарафутдинов А.Р."
+      ],
+      "teacher_missing": false,
+      "teacher_is_placeholder": false,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "lecture_stream",
+      "students_needed": 60,
+      "group_ids": [
+        "МЕН-432401",
+        "МЕН-432402"
+      ],
+      "day": "Пятница",
+      "slot_index": 6,
+      "slot_index_start": 6,
+      "slot_index_end": 6,
+      "timeslots_ids": [
+        30
+      ],
+      "duration_slots": 1,
+      "time": "18:40-20:15",
+      "room_id": "Т-509",
+      "venue_type": "room",
+      "needs_physical_room": true,
+      "requirements": [
+        "multimedia_board",
+        "chalkboard"
+      ],
+      "instance_id": "c129_c129_i1_L0",
+      "week_pattern": {
+        "type": "all"
+      },
+      "weeks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "time_wishes": [
+        {
+          "type": "no_day",
+          "strength": "soft",
+          "day": "понедельник"
+        },
+        {
+          "type": "forbid_slots",
+          "strength": "soft",
+          "timeslots_ids": [
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24
+          ]
+        }
+      ],
+      "time_wish_raw": "нельзя ставить во вторник и в четверг с 9:00, желательно не ставить в понедельник (но если надо, то в понедельник можно)",
+      "subgroup_index": 1,
+      "subgroup_count": 1
+    },
+    {
+      "course_id": "c269",
+      "course_name": "Основы военной подготовки и безопасность жизнедеятельности (практика), подгруппа 1/12",
+      "teacher_id": "UNKNOWN:c269:sg1",
+      "teacher_ids": [
+        "UNKNOWN:c269:sg1"
+      ],
+      "teacher_missing": true,
+      "teacher_is_placeholder": true,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "practice_subgroup",
+      "students_needed": 28,
+      "group_ids": [
+        "МЕН-160409",
+        "МЕН-162401",
+        "МЕН-162402",
+        "МЕН-162403",
+        "МЕН-164401",
+        "МЕН-162701",
+        "МЕН-162901",
+        "МЕН-160601",
+        "МЕН-163001",
+        "МЕН-163009",
+        "МЕН-163105"
+      ],
+      "day": "Понедельник",
+      "slot_index": 3,
+      "slot_index_start": 3,
+      "slot_index_end": 3,
+      "timeslots_ids": [
+        3
+      ],
+      "duration_slots": 1,
+      "time": "13:10-14:45",
+      "room_id": "__ONLINE__:c269",
+      "venue_type": "online",
+      "needs_physical_room": false,
+      "requirements": [],
+      "instance_id": "c269_c269_i1_L0",
+      "week_pattern": {
+        "type": "odd"
+      },
+      "weeks": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+      ],
+      "subgroup_index": 1,
+      "subgroup_count": 12
+    },
+    {
+      "course_id": "c269",
+      "course_name": "Основы военной подготовки и безопасность жизнедеятельности (практика), подгруппа 2/12",
+      "teacher_id": "UNKNOWN:c269:sg2",
+      "teacher_ids": [
+        "UNKNOWN:c269:sg2"
+      ],
+      "teacher_missing": true,
+      "teacher_is_placeholder": true,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "practice_subgroup",
+      "students_needed": 28,
+      "group_ids": [
+        "МЕН-160409",
+        "МЕН-162401",
+        "МЕН-162402",
+        "МЕН-162403",
+        "МЕН-164401",
+        "МЕН-162701",
+        "МЕН-162901",
+        "МЕН-160601",
+        "МЕН-163001",
+        "МЕН-163009",
+        "МЕН-163105"
+      ],
+      "day": "Понедельник",
+      "slot_index": 3,
+      "slot_index_start": 3,
+      "slot_index_end": 3,
+      "timeslots_ids": [
+        3
+      ],
+      "duration_slots": 1,
+      "time": "13:10-14:45",
+      "room_id": "__ONLINE__:c269",
+      "venue_type": "online",
+      "needs_physical_room": false,
+      "requirements": [],
+      "instance_id": "c269_c269_i2_L0",
+      "week_pattern": {
+        "type": "odd"
+      },
+      "weeks": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+      ],
+      "subgroup_index": 2,
+      "subgroup_count": 12
+    },
+    {
+      "course_id": "c269",
+      "course_name": "Основы военной подготовки и безопасность жизнедеятельности (практика), подгруппа 3/12",
+      "teacher_id": "UNKNOWN:c269:sg3",
+      "teacher_ids": [
+        "UNKNOWN:c269:sg3"
+      ],
+      "teacher_missing": true,
+      "teacher_is_placeholder": true,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "practice_subgroup",
+      "students_needed": 28,
+      "group_ids": [
+        "МЕН-160409",
+        "МЕН-162401",
+        "МЕН-162402",
+        "МЕН-162403",
+        "МЕН-164401",
+        "МЕН-162701",
+        "МЕН-162901",
+        "МЕН-160601",
+        "МЕН-163001",
+        "МЕН-163009",
+        "МЕН-163105"
+      ],
+      "day": "Понедельник",
+      "slot_index": 3,
+      "slot_index_start": 3,
+      "slot_index_end": 3,
+      "timeslots_ids": [
+        3
+      ],
+      "duration_slots": 1,
+      "time": "13:10-14:45",
+      "room_id": "__ONLINE__:c269",
+      "venue_type": "online",
+      "needs_physical_room": false,
+      "requirements": [],
+      "instance_id": "c269_c269_i3_L0",
+      "week_pattern": {
+        "type": "odd"
+      },
+      "weeks": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+      ],
+      "subgroup_index": 3,
+      "subgroup_count": 12
+    },
+    {
+      "course_id": "c269",
+      "course_name": "Основы военной подготовки и безопасность жизнедеятельности (практика), подгруппа 4/12",
+      "teacher_id": "UNKNOWN:c269:sg4",
+      "teacher_ids": [
+        "UNKNOWN:c269:sg4"
+      ],
+      "teacher_missing": true,
+      "teacher_is_placeholder": true,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "practice_subgroup",
+      "students_needed": 28,
+      "group_ids": [
+        "МЕН-160409",
+        "МЕН-162401",
+        "МЕН-162402",
+        "МЕН-162403",
+        "МЕН-164401",
+        "МЕН-162701",
+        "МЕН-162901",
+        "МЕН-160601",
+        "МЕН-163001",
+        "МЕН-163009",
+        "МЕН-163105"
+      ],
+      "day": "Понедельник",
+      "slot_index": 3,
+      "slot_index_start": 3,
+      "slot_index_end": 3,
+      "timeslots_ids": [
+        3
+      ],
+      "duration_slots": 1,
+      "time": "13:10-14:45",
+      "room_id": "__ONLINE__:c269",
+      "venue_type": "online",
+      "needs_physical_room": false,
+      "requirements": [],
+      "instance_id": "c269_c269_i4_L0",
+      "week_pattern": {
+        "type": "odd"
+      },
+      "weeks": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+      ],
+      "subgroup_index": 4,
+      "subgroup_count": 12
+    },
+    {
+      "course_id": "c269",
+      "course_name": "Основы военной подготовки и безопасность жизнедеятельности (практика), подгруппа 5/12",
+      "teacher_id": "UNKNOWN:c269:sg5",
+      "teacher_ids": [
+        "UNKNOWN:c269:sg5"
+      ],
+      "teacher_missing": true,
+      "teacher_is_placeholder": true,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "practice_subgroup",
+      "students_needed": 28,
+      "group_ids": [
+        "МЕН-160409",
+        "МЕН-162401",
+        "МЕН-162402",
+        "МЕН-162403",
+        "МЕН-164401",
+        "МЕН-162701",
+        "МЕН-162901",
+        "МЕН-160601",
+        "МЕН-163001",
+        "МЕН-163009",
+        "МЕН-163105"
+      ],
+      "day": "Понедельник",
+      "slot_index": 3,
+      "slot_index_start": 3,
+      "slot_index_end": 3,
+      "timeslots_ids": [
+        3
+      ],
+      "duration_slots": 1,
+      "time": "13:10-14:45",
+      "room_id": "__ONLINE__:c269",
+      "venue_type": "online",
+      "needs_physical_room": false,
+      "requirements": [],
+      "instance_id": "c269_c269_i5_L0",
+      "week_pattern": {
+        "type": "odd"
+      },
+      "weeks": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+      ],
+      "subgroup_index": 5,
+      "subgroup_count": 12
+    },
+    {
+      "course_id": "c269",
+      "course_name": "Основы военной подготовки и безопасность жизнедеятельности (практика), подгруппа 6/12",
+      "teacher_id": "UNKNOWN:c269:sg6",
+      "teacher_ids": [
+        "UNKNOWN:c269:sg6"
+      ],
+      "teacher_missing": true,
+      "teacher_is_placeholder": true,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "practice_subgroup",
+      "students_needed": 28,
+      "group_ids": [
+        "МЕН-160409",
+        "МЕН-162401",
+        "МЕН-162402",
+        "МЕН-162403",
+        "МЕН-164401",
+        "МЕН-162701",
+        "МЕН-162901",
+        "МЕН-160601",
+        "МЕН-163001",
+        "МЕН-163009",
+        "МЕН-163105"
+      ],
+      "day": "Понедельник",
+      "slot_index": 3,
+      "slot_index_start": 3,
+      "slot_index_end": 3,
+      "timeslots_ids": [
+        3
+      ],
+      "duration_slots": 1,
+      "time": "13:10-14:45",
+      "room_id": "__ONLINE__:c269",
+      "venue_type": "online",
+      "needs_physical_room": false,
+      "requirements": [],
+      "instance_id": "c269_c269_i6_L0",
+      "week_pattern": {
+        "type": "odd"
+      },
+      "weeks": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+      ],
+      "subgroup_index": 6,
+      "subgroup_count": 12
+    },
+    {
+      "course_id": "c269",
+      "course_name": "Основы военной подготовки и безопасность жизнедеятельности (практика), подгруппа 7/12",
+      "teacher_id": "UNKNOWN:c269:sg7",
+      "teacher_ids": [
+        "UNKNOWN:c269:sg7"
+      ],
+      "teacher_missing": true,
+      "teacher_is_placeholder": true,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "practice_subgroup",
+      "students_needed": 28,
+      "group_ids": [
+        "МЕН-160409",
+        "МЕН-162401",
+        "МЕН-162402",
+        "МЕН-162403",
+        "МЕН-164401",
+        "МЕН-162701",
+        "МЕН-162901",
+        "МЕН-160601",
+        "МЕН-163001",
+        "МЕН-163009",
+        "МЕН-163105"
+      ],
+      "day": "Понедельник",
+      "slot_index": 3,
+      "slot_index_start": 3,
+      "slot_index_end": 3,
+      "timeslots_ids": [
+        3
+      ],
+      "duration_slots": 1,
+      "time": "13:10-14:45",
+      "room_id": "__ONLINE__:c269",
+      "venue_type": "online",
+      "needs_physical_room": false,
+      "requirements": [],
+      "instance_id": "c269_c269_i7_L0",
+      "week_pattern": {
+        "type": "odd"
+      },
+      "weeks": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+      ],
+      "subgroup_index": 7,
+      "subgroup_count": 12
+    },
+    {
+      "course_id": "c269",
+      "course_name": "Основы военной подготовки и безопасность жизнедеятельности (практика), подгруппа 8/12",
+      "teacher_id": "UNKNOWN:c269:sg8",
+      "teacher_ids": [
+        "UNKNOWN:c269:sg8"
+      ],
+      "teacher_missing": true,
+      "teacher_is_placeholder": true,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "practice_subgroup",
+      "students_needed": 28,
+      "group_ids": [
+        "МЕН-160409",
+        "МЕН-162401",
+        "МЕН-162402",
+        "МЕН-162403",
+        "МЕН-164401",
+        "МЕН-162701",
+        "МЕН-162901",
+        "МЕН-160601",
+        "МЕН-163001",
+        "МЕН-163009",
+        "МЕН-163105"
+      ],
+      "day": "Понедельник",
+      "slot_index": 3,
+      "slot_index_start": 3,
+      "slot_index_end": 3,
+      "timeslots_ids": [
+        3
+      ],
+      "duration_slots": 1,
+      "time": "13:10-14:45",
+      "room_id": "__ONLINE__:c269",
+      "venue_type": "online",
+      "needs_physical_room": false,
+      "requirements": [],
+      "instance_id": "c269_c269_i8_L0",
+      "week_pattern": {
+        "type": "odd"
+      },
+      "weeks": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+      ],
+      "subgroup_index": 8,
+      "subgroup_count": 12
+    },
+    {
+      "course_id": "c269",
+      "course_name": "Основы военной подготовки и безопасность жизнедеятельности (практика), подгруппа 9/12",
+      "teacher_id": "UNKNOWN:c269:sg9",
+      "teacher_ids": [
+        "UNKNOWN:c269:sg9"
+      ],
+      "teacher_missing": true,
+      "teacher_is_placeholder": true,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "practice_subgroup",
+      "students_needed": 28,
+      "group_ids": [
+        "МЕН-160409",
+        "МЕН-162401",
+        "МЕН-162402",
+        "МЕН-162403",
+        "МЕН-164401",
+        "МЕН-162701",
+        "МЕН-162901",
+        "МЕН-160601",
+        "МЕН-163001",
+        "МЕН-163009",
+        "МЕН-163105"
+      ],
+      "day": "Понедельник",
+      "slot_index": 3,
+      "slot_index_start": 3,
+      "slot_index_end": 3,
+      "timeslots_ids": [
+        3
+      ],
+      "duration_slots": 1,
+      "time": "13:10-14:45",
+      "room_id": "__ONLINE__:c269",
+      "venue_type": "online",
+      "needs_physical_room": false,
+      "requirements": [],
+      "instance_id": "c269_c269_i9_L0",
+      "week_pattern": {
+        "type": "odd"
+      },
+      "weeks": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+      ],
+      "subgroup_index": 9,
+      "subgroup_count": 12
+    },
+    {
+      "course_id": "c269",
+      "course_name": "Основы военной подготовки и безопасность жизнедеятельности (практика), подгруппа 10/12",
+      "teacher_id": "UNKNOWN:c269:sg10",
+      "teacher_ids": [
+        "UNKNOWN:c269:sg10"
+      ],
+      "teacher_missing": true,
+      "teacher_is_placeholder": true,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "practice_subgroup",
+      "students_needed": 28,
+      "group_ids": [
+        "МЕН-160409",
+        "МЕН-162401",
+        "МЕН-162402",
+        "МЕН-162403",
+        "МЕН-164401",
+        "МЕН-162701",
+        "МЕН-162901",
+        "МЕН-160601",
+        "МЕН-163001",
+        "МЕН-163009",
+        "МЕН-163105"
+      ],
+      "day": "Понедельник",
+      "slot_index": 3,
+      "slot_index_start": 3,
+      "slot_index_end": 3,
+      "timeslots_ids": [
+        3
+      ],
+      "duration_slots": 1,
+      "time": "13:10-14:45",
+      "room_id": "__ONLINE__:c269",
+      "venue_type": "online",
+      "needs_physical_room": false,
+      "requirements": [],
+      "instance_id": "c269_c269_i10_L0",
+      "week_pattern": {
+        "type": "odd"
+      },
+      "weeks": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+      ],
+      "subgroup_index": 10,
+      "subgroup_count": 12
+    },
+    {
+      "course_id": "c269",
+      "course_name": "Основы военной подготовки и безопасность жизнедеятельности (практика), подгруппа 11/12",
+      "teacher_id": "UNKNOWN:c269:sg11",
+      "teacher_ids": [
+        "UNKNOWN:c269:sg11"
+      ],
+      "teacher_missing": true,
+      "teacher_is_placeholder": true,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "practice_subgroup",
+      "students_needed": 28,
+      "group_ids": [
+        "МЕН-160409",
+        "МЕН-162401",
+        "МЕН-162402",
+        "МЕН-162403",
+        "МЕН-164401",
+        "МЕН-162701",
+        "МЕН-162901",
+        "МЕН-160601",
+        "МЕН-163001",
+        "МЕН-163009",
+        "МЕН-163105"
+      ],
+      "day": "Понедельник",
+      "slot_index": 3,
+      "slot_index_start": 3,
+      "slot_index_end": 3,
+      "timeslots_ids": [
+        3
+      ],
+      "duration_slots": 1,
+      "time": "13:10-14:45",
+      "room_id": "__ONLINE__:c269",
+      "venue_type": "online",
+      "needs_physical_room": false,
+      "requirements": [],
+      "instance_id": "c269_c269_i11_L0",
+      "week_pattern": {
+        "type": "odd"
+      },
+      "weeks": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+      ],
+      "subgroup_index": 11,
+      "subgroup_count": 12
+    },
+    {
+      "course_id": "c269",
+      "course_name": "Основы военной подготовки и безопасность жизнедеятельности (практика), подгруппа 12/12",
+      "teacher_id": "UNKNOWN:c269:sg12",
+      "teacher_ids": [
+        "UNKNOWN:c269:sg12"
+      ],
+      "teacher_missing": true,
+      "teacher_is_placeholder": true,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "practice_subgroup",
+      "students_needed": 28,
+      "group_ids": [
+        "МЕН-160409",
+        "МЕН-162401",
+        "МЕН-162402",
+        "МЕН-162403",
+        "МЕН-164401",
+        "МЕН-162701",
+        "МЕН-162901",
+        "МЕН-160601",
+        "МЕН-163001",
+        "МЕН-163009",
+        "МЕН-163105"
+      ],
+      "day": "Понедельник",
+      "slot_index": 3,
+      "slot_index_start": 3,
+      "slot_index_end": 3,
+      "timeslots_ids": [
+        3
+      ],
+      "duration_slots": 1,
+      "time": "13:10-14:45",
+      "room_id": "__ONLINE__:c269",
+      "venue_type": "online",
+      "needs_physical_room": false,
+      "requirements": [],
+      "instance_id": "c269_c269_i12_L0",
+      "week_pattern": {
+        "type": "odd"
+      },
+      "weeks": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+      ],
+      "subgroup_index": 12,
+      "subgroup_count": 12
+    },
+    {
+      "course_id": "c274",
+      "course_name": "Грамотность в области искусственного интеллекта (лабораторная), подгруппа 20/20",
+      "teacher_id": "UNKNOWN:c274",
+      "teacher_ids": [
+        "UNKNOWN:c274"
+      ],
+      "teacher_missing": false,
+      "teacher_is_placeholder": true,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "practice_subgroup",
+      "students_needed": 17,
+      "group_ids": [
+        "МЕН-160409",
+        "МЕН-162401",
+        "МЕН-162402",
+        "МЕН-162403",
+        "МЕН-164401",
+        "МЕН-162701",
+        "МЕН-162901",
+        "МЕН-160601",
+        "МЕН-163001",
+        "МЕН-163009",
+        "МЕН-163105"
+      ],
+      "day": "Четверг",
+      "slot_index": 6,
+      "slot_index_start": 6,
+      "slot_index_end": 6,
+      "timeslots_ids": [
+        24
+      ],
+      "duration_slots": 1,
+      "time": "18:40-20:15",
+      "room_id": "К-371",
+      "venue_type": "room",
+      "needs_physical_room": true,
+      "requirements": [],
+      "instance_id": "c274_c274_i20_L0",
+      "week_pattern": {
+        "type": "even"
+      },
+      "weeks": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16
+      ],
+      "subgroup_index": 20,
+      "subgroup_count": 20
+    },
+    {
+      "course_id": "c654",
+      "course_name": "Основы военной подготовки и безопасность жизнедеятельности (практика), подгруппа 1/12",
+      "teacher_id": "UNKNOWN:c654:sg1",
+      "teacher_ids": [
+        "UNKNOWN:c654:sg1"
+      ],
+      "teacher_missing": true,
+      "teacher_is_placeholder": true,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "practice_subgroup",
+      "students_needed": 28,
+      "group_ids": [
+        "МЕН-160409",
+        "МЕН-162401",
+        "МЕН-162402",
+        "МЕН-162403",
+        "МЕН-164401",
+        "МЕН-162701",
+        "МЕН-162901",
+        "МЕН-160601",
+        "МЕН-163001",
+        "МЕН-163009",
+        "МЕН-163105"
+      ],
+      "day": "Среда",
+      "slot_index": 6,
+      "slot_index_start": 6,
+      "slot_index_end": 6,
+      "timeslots_ids": [
+        18
+      ],
+      "duration_slots": 1,
+      "time": "18:40-20:15",
+      "room_id": "__ONLINE__:c654",
+      "venue_type": "online",
+      "needs_physical_room": false,
+      "requirements": [],
+      "instance_id": "c654_c654_i1_L0",
+      "week_pattern": {
+        "type": "odd"
+      },
+      "weeks": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+      ],
+      "subgroup_index": 1,
+      "subgroup_count": 12
+    },
+    {
+      "course_id": "c654",
+      "course_name": "Основы военной подготовки и безопасность жизнедеятельности (практика), подгруппа 2/12",
+      "teacher_id": "UNKNOWN:c654:sg2",
+      "teacher_ids": [
+        "UNKNOWN:c654:sg2"
+      ],
+      "teacher_missing": true,
+      "teacher_is_placeholder": true,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "practice_subgroup",
+      "students_needed": 28,
+      "group_ids": [
+        "МЕН-160409",
+        "МЕН-162401",
+        "МЕН-162402",
+        "МЕН-162403",
+        "МЕН-164401",
+        "МЕН-162701",
+        "МЕН-162901",
+        "МЕН-160601",
+        "МЕН-163001",
+        "МЕН-163009",
+        "МЕН-163105"
+      ],
+      "day": "Среда",
+      "slot_index": 6,
+      "slot_index_start": 6,
+      "slot_index_end": 6,
+      "timeslots_ids": [
+        18
+      ],
+      "duration_slots": 1,
+      "time": "18:40-20:15",
+      "room_id": "__ONLINE__:c654",
+      "venue_type": "online",
+      "needs_physical_room": false,
+      "requirements": [],
+      "instance_id": "c654_c654_i2_L0",
+      "week_pattern": {
+        "type": "odd"
+      },
+      "weeks": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+      ],
+      "subgroup_index": 2,
+      "subgroup_count": 12
+    },
+    {
+      "course_id": "c654",
+      "course_name": "Основы военной подготовки и безопасность жизнедеятельности (практика), подгруппа 3/12",
+      "teacher_id": "UNKNOWN:c654:sg3",
+      "teacher_ids": [
+        "UNKNOWN:c654:sg3"
+      ],
+      "teacher_missing": true,
+      "teacher_is_placeholder": true,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "practice_subgroup",
+      "students_needed": 28,
+      "group_ids": [
+        "МЕН-160409",
+        "МЕН-162401",
+        "МЕН-162402",
+        "МЕН-162403",
+        "МЕН-164401",
+        "МЕН-162701",
+        "МЕН-162901",
+        "МЕН-160601",
+        "МЕН-163001",
+        "МЕН-163009",
+        "МЕН-163105"
+      ],
+      "day": "Четверг",
+      "slot_index": 3,
+      "slot_index_start": 3,
+      "slot_index_end": 3,
+      "timeslots_ids": [
+        21
+      ],
+      "duration_slots": 1,
+      "time": "13:10-14:45",
+      "room_id": "__ONLINE__:c654",
+      "venue_type": "online",
+      "needs_physical_room": false,
+      "requirements": [],
+      "instance_id": "c654_c654_i3_L0",
+      "week_pattern": {
+        "type": "odd"
+      },
+      "weeks": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+      ],
+      "subgroup_index": 3,
+      "subgroup_count": 12
+    },
+    {
+      "course_id": "c654",
+      "course_name": "Основы военной подготовки и безопасность жизнедеятельности (практика), подгруппа 4/12",
+      "teacher_id": "UNKNOWN:c654:sg4",
+      "teacher_ids": [
+        "UNKNOWN:c654:sg4"
+      ],
+      "teacher_missing": true,
+      "teacher_is_placeholder": true,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "practice_subgroup",
+      "students_needed": 28,
+      "group_ids": [
+        "МЕН-160409",
+        "МЕН-162401",
+        "МЕН-162402",
+        "МЕН-162403",
+        "МЕН-164401",
+        "МЕН-162701",
+        "МЕН-162901",
+        "МЕН-160601",
+        "МЕН-163001",
+        "МЕН-163009",
+        "МЕН-163105"
+      ],
+      "day": "Среда",
+      "slot_index": 6,
+      "slot_index_start": 6,
+      "slot_index_end": 6,
+      "timeslots_ids": [
+        18
+      ],
+      "duration_slots": 1,
+      "time": "18:40-20:15",
+      "room_id": "__ONLINE__:c654",
+      "venue_type": "online",
+      "needs_physical_room": false,
+      "requirements": [],
+      "instance_id": "c654_c654_i4_L0",
+      "week_pattern": {
+        "type": "odd"
+      },
+      "weeks": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+      ],
+      "subgroup_index": 4,
+      "subgroup_count": 12
+    },
+    {
+      "course_id": "c654",
+      "course_name": "Основы военной подготовки и безопасность жизнедеятельности (практика), подгруппа 5/12",
+      "teacher_id": "UNKNOWN:c654:sg5",
+      "teacher_ids": [
+        "UNKNOWN:c654:sg5"
+      ],
+      "teacher_missing": true,
+      "teacher_is_placeholder": true,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "practice_subgroup",
+      "students_needed": 28,
+      "group_ids": [
+        "МЕН-160409",
+        "МЕН-162401",
+        "МЕН-162402",
+        "МЕН-162403",
+        "МЕН-164401",
+        "МЕН-162701",
+        "МЕН-162901",
+        "МЕН-160601",
+        "МЕН-163001",
+        "МЕН-163009",
+        "МЕН-163105"
+      ],
+      "day": "Среда",
+      "slot_index": 6,
+      "slot_index_start": 6,
+      "slot_index_end": 6,
+      "timeslots_ids": [
+        18
+      ],
+      "duration_slots": 1,
+      "time": "18:40-20:15",
+      "room_id": "__ONLINE__:c654",
+      "venue_type": "online",
+      "needs_physical_room": false,
+      "requirements": [],
+      "instance_id": "c654_c654_i5_L0",
+      "week_pattern": {
+        "type": "odd"
+      },
+      "weeks": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+      ],
+      "subgroup_index": 5,
+      "subgroup_count": 12
+    },
+    {
+      "course_id": "c654",
+      "course_name": "Основы военной подготовки и безопасность жизнедеятельности (практика), подгруппа 6/12",
+      "teacher_id": "UNKNOWN:c654:sg6",
+      "teacher_ids": [
+        "UNKNOWN:c654:sg6"
+      ],
+      "teacher_missing": true,
+      "teacher_is_placeholder": true,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "practice_subgroup",
+      "students_needed": 28,
+      "group_ids": [
+        "МЕН-160409",
+        "МЕН-162401",
+        "МЕН-162402",
+        "МЕН-162403",
+        "МЕН-164401",
+        "МЕН-162701",
+        "МЕН-162901",
+        "МЕН-160601",
+        "МЕН-163001",
+        "МЕН-163009",
+        "МЕН-163105"
+      ],
+      "day": "Четверг",
+      "slot_index": 3,
+      "slot_index_start": 3,
+      "slot_index_end": 3,
+      "timeslots_ids": [
+        21
+      ],
+      "duration_slots": 1,
+      "time": "13:10-14:45",
+      "room_id": "__ONLINE__:c654",
+      "venue_type": "online",
+      "needs_physical_room": false,
+      "requirements": [],
+      "instance_id": "c654_c654_i6_L0",
+      "week_pattern": {
+        "type": "odd"
+      },
+      "weeks": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+      ],
+      "subgroup_index": 6,
+      "subgroup_count": 12
+    },
+    {
+      "course_id": "c654",
+      "course_name": "Основы военной подготовки и безопасность жизнедеятельности (практика), подгруппа 7/12",
+      "teacher_id": "UNKNOWN:c654:sg7",
+      "teacher_ids": [
+        "UNKNOWN:c654:sg7"
+      ],
+      "teacher_missing": true,
+      "teacher_is_placeholder": true,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "practice_subgroup",
+      "students_needed": 28,
+      "group_ids": [
+        "МЕН-160409",
+        "МЕН-162401",
+        "МЕН-162402",
+        "МЕН-162403",
+        "МЕН-164401",
+        "МЕН-162701",
+        "МЕН-162901",
+        "МЕН-160601",
+        "МЕН-163001",
+        "МЕН-163009",
+        "МЕН-163105"
+      ],
+      "day": "Среда",
+      "slot_index": 6,
+      "slot_index_start": 6,
+      "slot_index_end": 6,
+      "timeslots_ids": [
+        18
+      ],
+      "duration_slots": 1,
+      "time": "18:40-20:15",
+      "room_id": "__ONLINE__:c654",
+      "venue_type": "online",
+      "needs_physical_room": false,
+      "requirements": [],
+      "instance_id": "c654_c654_i7_L0",
+      "week_pattern": {
+        "type": "odd"
+      },
+      "weeks": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+      ],
+      "subgroup_index": 7,
+      "subgroup_count": 12
+    },
+    {
+      "course_id": "c654",
+      "course_name": "Основы военной подготовки и безопасность жизнедеятельности (практика), подгруппа 8/12",
+      "teacher_id": "UNKNOWN:c654:sg8",
+      "teacher_ids": [
+        "UNKNOWN:c654:sg8"
+      ],
+      "teacher_missing": true,
+      "teacher_is_placeholder": true,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "practice_subgroup",
+      "students_needed": 28,
+      "group_ids": [
+        "МЕН-160409",
+        "МЕН-162401",
+        "МЕН-162402",
+        "МЕН-162403",
+        "МЕН-164401",
+        "МЕН-162701",
+        "МЕН-162901",
+        "МЕН-160601",
+        "МЕН-163001",
+        "МЕН-163009",
+        "МЕН-163105"
+      ],
+      "day": "Четверг",
+      "slot_index": 3,
+      "slot_index_start": 3,
+      "slot_index_end": 3,
+      "timeslots_ids": [
+        21
+      ],
+      "duration_slots": 1,
+      "time": "13:10-14:45",
+      "room_id": "__ONLINE__:c654",
+      "venue_type": "online",
+      "needs_physical_room": false,
+      "requirements": [],
+      "instance_id": "c654_c654_i8_L0",
+      "week_pattern": {
+        "type": "odd"
+      },
+      "weeks": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+      ],
+      "subgroup_index": 8,
+      "subgroup_count": 12
+    },
+    {
+      "course_id": "c654",
+      "course_name": "Основы военной подготовки и безопасность жизнедеятельности (практика), подгруппа 9/12",
+      "teacher_id": "UNKNOWN:c654:sg9",
+      "teacher_ids": [
+        "UNKNOWN:c654:sg9"
+      ],
+      "teacher_missing": true,
+      "teacher_is_placeholder": true,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "practice_subgroup",
+      "students_needed": 28,
+      "group_ids": [
+        "МЕН-160409",
+        "МЕН-162401",
+        "МЕН-162402",
+        "МЕН-162403",
+        "МЕН-164401",
+        "МЕН-162701",
+        "МЕН-162901",
+        "МЕН-160601",
+        "МЕН-163001",
+        "МЕН-163009",
+        "МЕН-163105"
+      ],
+      "day": "Четверг",
+      "slot_index": 3,
+      "slot_index_start": 3,
+      "slot_index_end": 3,
+      "timeslots_ids": [
+        21
+      ],
+      "duration_slots": 1,
+      "time": "13:10-14:45",
+      "room_id": "__ONLINE__:c654",
+      "venue_type": "online",
+      "needs_physical_room": false,
+      "requirements": [],
+      "instance_id": "c654_c654_i9_L0",
+      "week_pattern": {
+        "type": "odd"
+      },
+      "weeks": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+      ],
+      "subgroup_index": 9,
+      "subgroup_count": 12
+    },
+    {
+      "course_id": "c654",
+      "course_name": "Основы военной подготовки и безопасность жизнедеятельности (практика), подгруппа 10/12",
+      "teacher_id": "UNKNOWN:c654:sg10",
+      "teacher_ids": [
+        "UNKNOWN:c654:sg10"
+      ],
+      "teacher_missing": true,
+      "teacher_is_placeholder": true,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "practice_subgroup",
+      "students_needed": 28,
+      "group_ids": [
+        "МЕН-160409",
+        "МЕН-162401",
+        "МЕН-162402",
+        "МЕН-162403",
+        "МЕН-164401",
+        "МЕН-162701",
+        "МЕН-162901",
+        "МЕН-160601",
+        "МЕН-163001",
+        "МЕН-163009",
+        "МЕН-163105"
+      ],
+      "day": "Четверг",
+      "slot_index": 3,
+      "slot_index_start": 3,
+      "slot_index_end": 3,
+      "timeslots_ids": [
+        21
+      ],
+      "duration_slots": 1,
+      "time": "13:10-14:45",
+      "room_id": "__ONLINE__:c654",
+      "venue_type": "online",
+      "needs_physical_room": false,
+      "requirements": [],
+      "instance_id": "c654_c654_i10_L0",
+      "week_pattern": {
+        "type": "odd"
+      },
+      "weeks": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+      ],
+      "subgroup_index": 10,
+      "subgroup_count": 12
+    },
+    {
+      "course_id": "c654",
+      "course_name": "Основы военной подготовки и безопасность жизнедеятельности (практика), подгруппа 11/12",
+      "teacher_id": "UNKNOWN:c654:sg11",
+      "teacher_ids": [
+        "UNKNOWN:c654:sg11"
+      ],
+      "teacher_missing": true,
+      "teacher_is_placeholder": true,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "practice_subgroup",
+      "students_needed": 28,
+      "group_ids": [
+        "МЕН-160409",
+        "МЕН-162401",
+        "МЕН-162402",
+        "МЕН-162403",
+        "МЕН-164401",
+        "МЕН-162701",
+        "МЕН-162901",
+        "МЕН-160601",
+        "МЕН-163001",
+        "МЕН-163009",
+        "МЕН-163105"
+      ],
+      "day": "Четверг",
+      "slot_index": 3,
+      "slot_index_start": 3,
+      "slot_index_end": 3,
+      "timeslots_ids": [
+        21
+      ],
+      "duration_slots": 1,
+      "time": "13:10-14:45",
+      "room_id": "__ONLINE__:c654",
+      "venue_type": "online",
+      "needs_physical_room": false,
+      "requirements": [],
+      "instance_id": "c654_c654_i11_L0",
+      "week_pattern": {
+        "type": "odd"
+      },
+      "weeks": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+      ],
+      "subgroup_index": 11,
+      "subgroup_count": 12
+    },
+    {
+      "course_id": "c654",
+      "course_name": "Основы военной подготовки и безопасность жизнедеятельности (практика), подгруппа 12/12",
+      "teacher_id": "UNKNOWN:c654:sg12",
+      "teacher_ids": [
+        "UNKNOWN:c654:sg12"
+      ],
+      "teacher_missing": true,
+      "teacher_is_placeholder": true,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "practice_subgroup",
+      "students_needed": 28,
+      "group_ids": [
+        "МЕН-160409",
+        "МЕН-162401",
+        "МЕН-162402",
+        "МЕН-162403",
+        "МЕН-164401",
+        "МЕН-162701",
+        "МЕН-162901",
+        "МЕН-160601",
+        "МЕН-163001",
+        "МЕН-163009",
+        "МЕН-163105"
+      ],
+      "day": "Четверг",
+      "slot_index": 3,
+      "slot_index_start": 3,
+      "slot_index_end": 3,
+      "timeslots_ids": [
+        21
+      ],
+      "duration_slots": 1,
+      "time": "13:10-14:45",
+      "room_id": "__ONLINE__:c654",
+      "venue_type": "online",
+      "needs_physical_room": false,
+      "requirements": [],
+      "instance_id": "c654_c654_i12_L0",
+      "week_pattern": {
+        "type": "odd"
+      },
+      "weeks": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+      ],
+      "subgroup_index": 12,
+      "subgroup_count": 12
+    },
+    {
+      "course_id": "c656",
+      "course_name": "Русский язык (практика), подгруппа 2/12",
+      "teacher_id": "UNKNOWN:c656",
+      "teacher_ids": [
+        "UNKNOWN:c656"
+      ],
+      "teacher_missing": false,
+      "teacher_is_placeholder": true,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "practice_subgroup",
+      "students_needed": 28,
+      "group_ids": [
+        "МЕН-160409",
+        "МЕН-162401",
+        "МЕН-162402",
+        "МЕН-162403",
+        "МЕН-164401",
+        "МЕН-162701",
+        "МЕН-162901",
+        "МЕН-160601",
+        "МЕН-163001",
+        "МЕН-163009",
+        "МЕН-163105"
+      ],
+      "day": "Четверг",
+      "slot_index": 6,
+      "slot_index_start": 6,
+      "slot_index_end": 6,
+      "timeslots_ids": [
+        24
+      ],
+      "duration_slots": 1,
+      "time": "18:40-20:15",
+      "room_id": "К-317",
+      "venue_type": "room",
+      "needs_physical_room": true,
+      "requirements": [],
+      "instance_id": "c656_c656_i2_L0",
+      "week_pattern": {
+        "type": "odd"
+      },
+      "weeks": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+      ],
+      "subgroup_index": 2,
+      "subgroup_count": 12
+    },
+    {
+      "course_id": "c656",
+      "course_name": "Русский язык (практика), подгруппа 9/12",
+      "teacher_id": "UNKNOWN:c656",
+      "teacher_ids": [
+        "UNKNOWN:c656"
+      ],
+      "teacher_missing": false,
+      "teacher_is_placeholder": true,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "practice_subgroup",
+      "students_needed": 28,
+      "group_ids": [
+        "МЕН-160409",
+        "МЕН-162401",
+        "МЕН-162402",
+        "МЕН-162403",
+        "МЕН-164401",
+        "МЕН-162701",
+        "МЕН-162901",
+        "МЕН-160601",
+        "МЕН-163001",
+        "МЕН-163009",
+        "МЕН-163105"
+      ],
+      "day": "Вторник",
+      "slot_index": 2,
+      "slot_index_start": 2,
+      "slot_index_end": 2,
+      "timeslots_ids": [
+        8
+      ],
+      "duration_slots": 1,
+      "time": "10:50-12:25",
+      "room_id": "К-240",
+      "venue_type": "room",
+      "needs_physical_room": true,
+      "requirements": [],
+      "instance_id": "c656_c656_i9_L0",
+      "week_pattern": {
+        "type": "odd"
+      },
+      "weeks": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+      ],
+      "subgroup_index": 9,
+      "subgroup_count": 12
+    },
+    {
+      "course_id": "c658",
+      "course_name": "Грамотность в области искусственного интеллекта (практика), подгруппа 3/12",
+      "teacher_id": "UNKNOWN:c658",
+      "teacher_ids": [
+        "UNKNOWN:c658"
+      ],
+      "teacher_missing": false,
+      "teacher_is_placeholder": true,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "practice_subgroup",
+      "students_needed": 28,
+      "group_ids": [
+        "МЕН-160409",
+        "МЕН-162401",
+        "МЕН-162402",
+        "МЕН-162403",
+        "МЕН-164401",
+        "МЕН-162701",
+        "МЕН-162901",
+        "МЕН-160601",
+        "МЕН-163001",
+        "МЕН-163009",
+        "МЕН-163105"
+      ],
+      "day": "Четверг",
+      "slot_index": 5,
+      "slot_index_start": 5,
+      "slot_index_end": 5,
+      "timeslots_ids": [
+        23
+      ],
+      "duration_slots": 1,
+      "time": "16:50-18:25",
+      "room_id": "К-313",
+      "venue_type": "room",
+      "needs_physical_room": true,
+      "requirements": [],
+      "instance_id": "c658_c658_i3_L0",
+      "week_pattern": {
+        "type": "odd"
+      },
+      "weeks": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+      ],
+      "subgroup_index": 3,
+      "subgroup_count": 12
+    },
+    {
+      "course_id": "c658",
+      "course_name": "Грамотность в области искусственного интеллекта (практика), подгруппа 6/12",
+      "teacher_id": "UNKNOWN:c658",
+      "teacher_ids": [
+        "UNKNOWN:c658"
+      ],
+      "teacher_missing": false,
+      "teacher_is_placeholder": true,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "practice_subgroup",
+      "students_needed": 28,
+      "group_ids": [
+        "МЕН-160409",
+        "МЕН-162401",
+        "МЕН-162402",
+        "МЕН-162403",
+        "МЕН-164401",
+        "МЕН-162701",
+        "МЕН-162901",
+        "МЕН-160601",
+        "МЕН-163001",
+        "МЕН-163009",
+        "МЕН-163105"
+      ],
+      "day": "Пятница",
+      "slot_index": 3,
+      "slot_index_start": 3,
+      "slot_index_end": 3,
+      "timeslots_ids": [
+        27
+      ],
+      "duration_slots": 1,
+      "time": "13:10-14:45",
+      "room_id": "К-802",
+      "venue_type": "room",
+      "needs_physical_room": true,
+      "requirements": [],
+      "instance_id": "c658_c658_i6_L0",
+      "week_pattern": {
+        "type": "odd"
+      },
+      "weeks": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+      ],
+      "subgroup_index": 6,
+      "subgroup_count": 12
+    },
+    {
+      "course_id": "c658",
+      "course_name": "Грамотность в области искусственного интеллекта (практика), подгруппа 7/12",
+      "teacher_id": "UNKNOWN:c658",
+      "teacher_ids": [
+        "UNKNOWN:c658"
+      ],
+      "teacher_missing": false,
+      "teacher_is_placeholder": true,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "practice_subgroup",
+      "students_needed": 28,
+      "group_ids": [
+        "МЕН-160409",
+        "МЕН-162401",
+        "МЕН-162402",
+        "МЕН-162403",
+        "МЕН-164401",
+        "МЕН-162701",
+        "МЕН-162901",
+        "МЕН-160601",
+        "МЕН-163001",
+        "МЕН-163009",
+        "МЕН-163105"
+      ],
+      "day": "Пятница",
+      "slot_index": 4,
+      "slot_index_start": 4,
+      "slot_index_end": 4,
+      "timeslots_ids": [
+        28
+      ],
+      "duration_slots": 1,
+      "time": "15:00-16:35",
+      "room_id": "К-802",
+      "venue_type": "room",
+      "needs_physical_room": true,
+      "requirements": [],
+      "instance_id": "c658_c658_i7_L0",
+      "week_pattern": {
+        "type": "odd"
+      },
+      "weeks": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+      ],
+      "subgroup_index": 7,
+      "subgroup_count": 12
+    },
+    {
+      "course_id": "c658",
+      "course_name": "Грамотность в области искусственного интеллекта (практика), подгруппа 8/12",
+      "teacher_id": "UNKNOWN:c658",
+      "teacher_ids": [
+        "UNKNOWN:c658"
+      ],
+      "teacher_missing": false,
+      "teacher_is_placeholder": true,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "practice_subgroup",
+      "students_needed": 28,
+      "group_ids": [
+        "МЕН-160409",
+        "МЕН-162401",
+        "МЕН-162402",
+        "МЕН-162403",
+        "МЕН-164401",
+        "МЕН-162701",
+        "МЕН-162901",
+        "МЕН-160601",
+        "МЕН-163001",
+        "МЕН-163009",
+        "МЕН-163105"
+      ],
+      "day": "Вторник",
+      "slot_index": 6,
+      "slot_index_start": 6,
+      "slot_index_end": 6,
+      "timeslots_ids": [
+        12
+      ],
+      "duration_slots": 1,
+      "time": "18:40-20:15",
+      "room_id": "К-240",
+      "venue_type": "room",
+      "needs_physical_room": true,
+      "requirements": [],
+      "instance_id": "c658_c658_i8_L0",
+      "week_pattern": {
+        "type": "odd"
+      },
+      "weeks": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+      ],
+      "subgroup_index": 8,
+      "subgroup_count": 12
+    },
+    {
+      "course_id": "c658",
+      "course_name": "Грамотность в области искусственного интеллекта (практика), подгруппа 9/12",
+      "teacher_id": "UNKNOWN:c658",
+      "teacher_ids": [
+        "UNKNOWN:c658"
+      ],
+      "teacher_missing": false,
+      "teacher_is_placeholder": true,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "practice_subgroup",
+      "students_needed": 28,
+      "group_ids": [
+        "МЕН-160409",
+        "МЕН-162401",
+        "МЕН-162402",
+        "МЕН-162403",
+        "МЕН-164401",
+        "МЕН-162701",
+        "МЕН-162901",
+        "МЕН-160601",
+        "МЕН-163001",
+        "МЕН-163009",
+        "МЕН-163105"
+      ],
+      "day": "Среда",
+      "slot_index": 5,
+      "slot_index_start": 5,
+      "slot_index_end": 5,
+      "timeslots_ids": [
+        17
+      ],
+      "duration_slots": 1,
+      "time": "16:50-18:25",
+      "room_id": "К-317",
+      "venue_type": "room",
+      "needs_physical_room": true,
+      "requirements": [],
+      "instance_id": "c658_c658_i9_L0",
+      "week_pattern": {
+        "type": "odd"
+      },
+      "weeks": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+      ],
+      "subgroup_index": 9,
+      "subgroup_count": 12
+    },
+    {
+      "course_id": "c658",
+      "course_name": "Грамотность в области искусственного интеллекта (практика), подгруппа 10/12",
+      "teacher_id": "UNKNOWN:c658",
+      "teacher_ids": [
+        "UNKNOWN:c658"
+      ],
+      "teacher_missing": false,
+      "teacher_is_placeholder": true,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "practice_subgroup",
+      "students_needed": 28,
+      "group_ids": [
+        "МЕН-160409",
+        "МЕН-162401",
+        "МЕН-162402",
+        "МЕН-162403",
+        "МЕН-164401",
+        "МЕН-162701",
+        "МЕН-162901",
+        "МЕН-160601",
+        "МЕН-163001",
+        "МЕН-163009",
+        "МЕН-163105"
+      ],
+      "day": "Суббота",
+      "slot_index": 2,
+      "slot_index_start": 2,
+      "slot_index_end": 2,
+      "timeslots_ids": [
+        32
+      ],
+      "duration_slots": 1,
+      "time": "10:50-12:25",
+      "room_id": "К-317",
+      "venue_type": "room",
+      "needs_physical_room": true,
+      "requirements": [],
+      "instance_id": "c658_c658_i10_L0",
+      "week_pattern": {
+        "type": "odd"
+      },
+      "weeks": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+      ],
+      "subgroup_index": 10,
+      "subgroup_count": 12
+    },
+    {
+      "course_id": "c658",
+      "course_name": "Грамотность в области искусственного интеллекта (практика), подгруппа 11/12",
+      "teacher_id": "UNKNOWN:c658",
+      "teacher_ids": [
+        "UNKNOWN:c658"
+      ],
+      "teacher_missing": false,
+      "teacher_is_placeholder": true,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "practice_subgroup",
+      "students_needed": 28,
+      "group_ids": [
+        "МЕН-160409",
+        "МЕН-162401",
+        "МЕН-162402",
+        "МЕН-162403",
+        "МЕН-164401",
+        "МЕН-162701",
+        "МЕН-162901",
+        "МЕН-160601",
+        "МЕН-163001",
+        "МЕН-163009",
+        "МЕН-163105"
+      ],
+      "day": "Среда",
+      "slot_index": 2,
+      "slot_index_start": 2,
+      "slot_index_end": 2,
+      "timeslots_ids": [
+        14
+      ],
+      "duration_slots": 1,
+      "time": "10:50-12:25",
+      "room_id": "К-240",
+      "venue_type": "room",
+      "needs_physical_room": true,
+      "requirements": [],
+      "instance_id": "c658_c658_i11_L0",
+      "week_pattern": {
+        "type": "odd"
+      },
+      "weeks": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+      ],
+      "subgroup_index": 11,
+      "subgroup_count": 12
+    },
+    {
+      "course_id": "c658",
+      "course_name": "Грамотность в области искусственного интеллекта (практика), подгруппа 12/12",
+      "teacher_id": "UNKNOWN:c658",
+      "teacher_ids": [
+        "UNKNOWN:c658"
+      ],
+      "teacher_missing": false,
+      "teacher_is_placeholder": true,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "practice_subgroup",
+      "students_needed": 28,
+      "group_ids": [
+        "МЕН-160409",
+        "МЕН-162401",
+        "МЕН-162402",
+        "МЕН-162403",
+        "МЕН-164401",
+        "МЕН-162701",
+        "МЕН-162901",
+        "МЕН-160601",
+        "МЕН-163001",
+        "МЕН-163009",
+        "МЕН-163105"
+      ],
+      "day": "Пятница",
+      "slot_index": 5,
+      "slot_index_start": 5,
+      "slot_index_end": 5,
+      "timeslots_ids": [
+        29
+      ],
+      "duration_slots": 1,
+      "time": "16:50-18:25",
+      "room_id": "К-112",
+      "venue_type": "room",
+      "needs_physical_room": true,
+      "requirements": [],
+      "instance_id": "c658_c658_i12_L0",
+      "week_pattern": {
+        "type": "odd"
+      },
+      "weeks": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+      ],
+      "subgroup_index": 12,
+      "subgroup_count": 12
+    },
+    {
+      "course_id": "c659",
+      "course_name": "Грамотность в области искусственного интеллекта (лабораторная), подгруппа 7/20",
+      "teacher_id": "UNKNOWN:c659",
+      "teacher_ids": [
+        "UNKNOWN:c659"
+      ],
+      "teacher_missing": false,
+      "teacher_is_placeholder": true,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "practice_subgroup",
+      "students_needed": 17,
+      "group_ids": [
+        "МЕН-160409",
+        "МЕН-162401",
+        "МЕН-162402",
+        "МЕН-162403",
+        "МЕН-164401",
+        "МЕН-162701",
+        "МЕН-162901",
+        "МЕН-160601",
+        "МЕН-163001",
+        "МЕН-163009",
+        "МЕН-163105"
+      ],
+      "day": "Четверг",
+      "slot_index": 3,
+      "slot_index_start": 3,
+      "slot_index_end": 3,
+      "timeslots_ids": [
+        21
+      ],
+      "duration_slots": 1,
+      "time": "13:10-14:45",
+      "room_id": "К-371",
+      "venue_type": "room",
+      "needs_physical_room": true,
+      "requirements": [],
+      "instance_id": "c659_c659_i7_L0",
+      "week_pattern": {
+        "type": "even"
+      },
+      "weeks": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16
+      ],
+      "subgroup_index": 7,
+      "subgroup_count": 20
+    },
+    {
+      "course_id": "c659",
+      "course_name": "Грамотность в области искусственного интеллекта (лабораторная), подгруппа 9/20",
+      "teacher_id": "UNKNOWN:c659",
+      "teacher_ids": [
+        "UNKNOWN:c659"
+      ],
+      "teacher_missing": false,
+      "teacher_is_placeholder": true,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "practice_subgroup",
+      "students_needed": 17,
+      "group_ids": [
+        "МЕН-160409",
+        "МЕН-162401",
+        "МЕН-162402",
+        "МЕН-162403",
+        "МЕН-164401",
+        "МЕН-162701",
+        "МЕН-162901",
+        "МЕН-160601",
+        "МЕН-163001",
+        "МЕН-163009",
+        "МЕН-163105"
+      ],
+      "day": "Суббота",
+      "slot_index": 4,
+      "slot_index_start": 4,
+      "slot_index_end": 4,
+      "timeslots_ids": [
+        34
+      ],
+      "duration_slots": 1,
+      "time": "15:00-16:35",
+      "room_id": "К-371",
+      "venue_type": "room",
+      "needs_physical_room": true,
+      "requirements": [],
+      "instance_id": "c659_c659_i9_L0",
+      "week_pattern": {
+        "type": "even"
+      },
+      "weeks": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16
+      ],
+      "subgroup_index": 9,
+      "subgroup_count": 20
+    },
+    {
+      "course_id": "c659",
+      "course_name": "Грамотность в области искусственного интеллекта (лабораторная), подгруппа 11/20",
+      "teacher_id": "UNKNOWN:c659",
+      "teacher_ids": [
+        "UNKNOWN:c659"
+      ],
+      "teacher_missing": false,
+      "teacher_is_placeholder": true,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "practice_subgroup",
+      "students_needed": 17,
+      "group_ids": [
+        "МЕН-160409",
+        "МЕН-162401",
+        "МЕН-162402",
+        "МЕН-162403",
+        "МЕН-164401",
+        "МЕН-162701",
+        "МЕН-162901",
+        "МЕН-160601",
+        "МЕН-163001",
+        "МЕН-163009",
+        "МЕН-163105"
+      ],
+      "day": "Вторник",
+      "slot_index": 2,
+      "slot_index_start": 2,
+      "slot_index_end": 2,
+      "timeslots_ids": [
+        8
+      ],
+      "duration_slots": 1,
+      "time": "10:50-12:25",
+      "room_id": "К-101",
+      "venue_type": "room",
+      "needs_physical_room": true,
+      "requirements": [],
+      "instance_id": "c659_c659_i11_L0",
+      "week_pattern": {
+        "type": "even"
+      },
+      "weeks": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16
+      ],
+      "subgroup_index": 11,
+      "subgroup_count": 20
+    },
+    {
+      "course_id": "c659",
+      "course_name": "Грамотность в области искусственного интеллекта (лабораторная), подгруппа 12/20",
+      "teacher_id": "UNKNOWN:c659",
+      "teacher_ids": [
+        "UNKNOWN:c659"
+      ],
+      "teacher_missing": false,
+      "teacher_is_placeholder": true,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "practice_subgroup",
+      "students_needed": 17,
+      "group_ids": [
+        "МЕН-160409",
+        "МЕН-162401",
+        "МЕН-162402",
+        "МЕН-162403",
+        "МЕН-164401",
+        "МЕН-162701",
+        "МЕН-162901",
+        "МЕН-160601",
+        "МЕН-163001",
+        "МЕН-163009",
+        "МЕН-163105"
+      ],
+      "day": "Четверг",
+      "slot_index": 5,
+      "slot_index_start": 5,
+      "slot_index_end": 5,
+      "timeslots_ids": [
+        23
+      ],
+      "duration_slots": 1,
+      "time": "16:50-18:25",
+      "room_id": "К-312",
+      "venue_type": "room",
+      "needs_physical_room": true,
+      "requirements": [],
+      "instance_id": "c659_c659_i12_L0",
+      "week_pattern": {
+        "type": "even"
+      },
+      "weeks": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16
+      ],
+      "subgroup_index": 12,
+      "subgroup_count": 20
+    },
+    {
+      "course_id": "c659",
+      "course_name": "Грамотность в области искусственного интеллекта (лабораторная), подгруппа 13/20",
+      "teacher_id": "UNKNOWN:c659",
+      "teacher_ids": [
+        "UNKNOWN:c659"
+      ],
+      "teacher_missing": false,
+      "teacher_is_placeholder": true,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "practice_subgroup",
+      "students_needed": 17,
+      "group_ids": [
+        "МЕН-160409",
+        "МЕН-162401",
+        "МЕН-162402",
+        "МЕН-162403",
+        "МЕН-164401",
+        "МЕН-162701",
+        "МЕН-162901",
+        "МЕН-160601",
+        "МЕН-163001",
+        "МЕН-163009",
+        "МЕН-163105"
+      ],
+      "day": "Понедельник",
+      "slot_index": 3,
+      "slot_index_start": 3,
+      "slot_index_end": 3,
+      "timeslots_ids": [
+        3
+      ],
+      "duration_slots": 1,
+      "time": "13:10-14:45",
+      "room_id": "К-371",
+      "venue_type": "room",
+      "needs_physical_room": true,
+      "requirements": [],
+      "instance_id": "c659_c659_i13_L0",
+      "week_pattern": {
+        "type": "even"
+      },
+      "weeks": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16
+      ],
+      "subgroup_index": 13,
+      "subgroup_count": 20
+    },
+    {
+      "course_id": "c659",
+      "course_name": "Грамотность в области искусственного интеллекта (лабораторная), подгруппа 14/20",
+      "teacher_id": "UNKNOWN:c659",
+      "teacher_ids": [
+        "UNKNOWN:c659"
+      ],
+      "teacher_missing": false,
+      "teacher_is_placeholder": true,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "practice_subgroup",
+      "students_needed": 17,
+      "group_ids": [
+        "МЕН-160409",
+        "МЕН-162401",
+        "МЕН-162402",
+        "МЕН-162403",
+        "МЕН-164401",
+        "МЕН-162701",
+        "МЕН-162901",
+        "МЕН-160601",
+        "МЕН-163001",
+        "МЕН-163009",
+        "МЕН-163105"
+      ],
+      "day": "Пятница",
+      "slot_index": 3,
+      "slot_index_start": 3,
+      "slot_index_end": 3,
+      "timeslots_ids": [
+        27
+      ],
+      "duration_slots": 1,
+      "time": "13:10-14:45",
+      "room_id": "К-371",
+      "venue_type": "room",
+      "needs_physical_room": true,
+      "requirements": [],
+      "instance_id": "c659_c659_i14_L0",
+      "week_pattern": {
+        "type": "even"
+      },
+      "weeks": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16
+      ],
+      "subgroup_index": 14,
+      "subgroup_count": 20
+    },
+    {
+      "course_id": "c659",
+      "course_name": "Грамотность в области искусственного интеллекта (лабораторная), подгруппа 15/20",
+      "teacher_id": "UNKNOWN:c659",
+      "teacher_ids": [
+        "UNKNOWN:c659"
+      ],
+      "teacher_missing": false,
+      "teacher_is_placeholder": true,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "practice_subgroup",
+      "students_needed": 17,
+      "group_ids": [
+        "МЕН-160409",
+        "МЕН-162401",
+        "МЕН-162402",
+        "МЕН-162403",
+        "МЕН-164401",
+        "МЕН-162701",
+        "МЕН-162901",
+        "МЕН-160601",
+        "МЕН-163001",
+        "МЕН-163009",
+        "МЕН-163105"
+      ],
+      "day": "Среда",
+      "slot_index": 6,
+      "slot_index_start": 6,
+      "slot_index_end": 6,
+      "timeslots_ids": [
+        18
+      ],
+      "duration_slots": 1,
+      "time": "18:40-20:15",
+      "room_id": "К-371",
+      "venue_type": "room",
+      "needs_physical_room": true,
+      "requirements": [],
+      "instance_id": "c659_c659_i15_L0",
+      "week_pattern": {
+        "type": "even"
+      },
+      "weeks": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16
+      ],
+      "subgroup_index": 15,
+      "subgroup_count": 20
+    },
+    {
+      "course_id": "c659",
+      "course_name": "Грамотность в области искусственного интеллекта (лабораторная), подгруппа 16/20",
+      "teacher_id": "UNKNOWN:c659",
+      "teacher_ids": [
+        "UNKNOWN:c659"
+      ],
+      "teacher_missing": false,
+      "teacher_is_placeholder": true,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "practice_subgroup",
+      "students_needed": 17,
+      "group_ids": [
+        "МЕН-160409",
+        "МЕН-162401",
+        "МЕН-162402",
+        "МЕН-162403",
+        "МЕН-164401",
+        "МЕН-162701",
+        "МЕН-162901",
+        "МЕН-160601",
+        "МЕН-163001",
+        "МЕН-163009",
+        "МЕН-163105"
+      ],
+      "day": "Вторник",
+      "slot_index": 6,
+      "slot_index_start": 6,
+      "slot_index_end": 6,
+      "timeslots_ids": [
+        12
+      ],
+      "duration_slots": 1,
+      "time": "18:40-20:15",
+      "room_id": "К-371",
+      "venue_type": "room",
+      "needs_physical_room": true,
+      "requirements": [],
+      "instance_id": "c659_c659_i16_L0",
+      "week_pattern": {
+        "type": "even"
+      },
+      "weeks": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16
+      ],
+      "subgroup_index": 16,
+      "subgroup_count": 20
+    },
+    {
+      "course_id": "c659",
+      "course_name": "Грамотность в области искусственного интеллекта (лабораторная), подгруппа 17/20",
+      "teacher_id": "UNKNOWN:c659",
+      "teacher_ids": [
+        "UNKNOWN:c659"
+      ],
+      "teacher_missing": false,
+      "teacher_is_placeholder": true,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "practice_subgroup",
+      "students_needed": 17,
+      "group_ids": [
+        "МЕН-160409",
+        "МЕН-162401",
+        "МЕН-162402",
+        "МЕН-162403",
+        "МЕН-164401",
+        "МЕН-162701",
+        "МЕН-162901",
+        "МЕН-160601",
+        "МЕН-163001",
+        "МЕН-163009",
+        "МЕН-163105"
+      ],
+      "day": "Суббота",
+      "slot_index": 2,
+      "slot_index_start": 2,
+      "slot_index_end": 2,
+      "timeslots_ids": [
+        32
+      ],
+      "duration_slots": 1,
+      "time": "10:50-12:25",
+      "room_id": "К-101",
+      "venue_type": "room",
+      "needs_physical_room": true,
+      "requirements": [],
+      "instance_id": "c659_c659_i17_L0",
+      "week_pattern": {
+        "type": "even"
+      },
+      "weeks": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16
+      ],
+      "subgroup_index": 17,
+      "subgroup_count": 20
+    },
+    {
+      "course_id": "c659",
+      "course_name": "Грамотность в области искусственного интеллекта (лабораторная), подгруппа 18/20",
+      "teacher_id": "UNKNOWN:c659",
+      "teacher_ids": [
+        "UNKNOWN:c659"
+      ],
+      "teacher_missing": false,
+      "teacher_is_placeholder": true,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "practice_subgroup",
+      "students_needed": 17,
+      "group_ids": [
+        "МЕН-160409",
+        "МЕН-162401",
+        "МЕН-162402",
+        "МЕН-162403",
+        "МЕН-164401",
+        "МЕН-162701",
+        "МЕН-162901",
+        "МЕН-160601",
+        "МЕН-163001",
+        "МЕН-163009",
+        "МЕН-163105"
+      ],
+      "day": "Среда",
+      "slot_index": 2,
+      "slot_index_start": 2,
+      "slot_index_end": 2,
+      "timeslots_ids": [
+        14
+      ],
+      "duration_slots": 1,
+      "time": "10:50-12:25",
+      "room_id": "К-371",
+      "venue_type": "room",
+      "needs_physical_room": true,
+      "requirements": [],
+      "instance_id": "c659_c659_i18_L0",
+      "week_pattern": {
+        "type": "even"
+      },
+      "weeks": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16
+      ],
+      "subgroup_index": 18,
+      "subgroup_count": 20
+    },
+    {
+      "course_id": "c659",
+      "course_name": "Грамотность в области искусственного интеллекта (лабораторная), подгруппа 19/20",
+      "teacher_id": "UNKNOWN:c659",
+      "teacher_ids": [
+        "UNKNOWN:c659"
+      ],
+      "teacher_missing": false,
+      "teacher_is_placeholder": true,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "practice_subgroup",
+      "students_needed": 17,
+      "group_ids": [
+        "МЕН-160409",
+        "МЕН-162401",
+        "МЕН-162402",
+        "МЕН-162403",
+        "МЕН-164401",
+        "МЕН-162701",
+        "МЕН-162901",
+        "МЕН-160601",
+        "МЕН-163001",
+        "МЕН-163009",
+        "МЕН-163105"
+      ],
+      "day": "Понедельник",
+      "slot_index": 4,
+      "slot_index_start": 4,
+      "slot_index_end": 4,
+      "timeslots_ids": [
+        4
+      ],
+      "duration_slots": 1,
+      "time": "15:00-16:35",
+      "room_id": "К-266/2",
+      "venue_type": "room",
+      "needs_physical_room": true,
+      "requirements": [],
+      "instance_id": "c659_c659_i19_L0",
+      "week_pattern": {
+        "type": "even"
+      },
+      "weeks": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16
+      ],
+      "subgroup_index": 19,
+      "subgroup_count": 20
+    },
+    {
+      "course_id": "c659",
+      "course_name": "Грамотность в области искусственного интеллекта (лабораторная), подгруппа 20/20",
+      "teacher_id": "UNKNOWN:c659",
+      "teacher_ids": [
+        "UNKNOWN:c659"
+      ],
+      "teacher_missing": false,
+      "teacher_is_placeholder": true,
+      "teaching_mode": "subgroup",
+      "lesson_kind": "practice_subgroup",
+      "students_needed": 17,
+      "group_ids": [
+        "МЕН-160409",
+        "МЕН-162401",
+        "МЕН-162402",
+        "МЕН-162403",
+        "МЕН-164401",
+        "МЕН-162701",
+        "МЕН-162901",
+        "МЕН-160601",
+        "МЕН-163001",
+        "МЕН-163009",
+        "МЕН-163105"
+      ],
+      "day": "Вторник",
+      "slot_index": 1,
+      "slot_index_start": 1,
+      "slot_index_end": 1,
+      "timeslots_ids": [
+        7
+      ],
+      "duration_slots": 1,
+      "time": "09:00-10:35",
+      "room_id": "К-371",
+      "venue_type": "room",
+      "needs_physical_room": true,
+      "requirements": [],
+      "instance_id": "c659_c659_i20_L0",
+      "week_pattern": {
+        "type": "even"
+      },
+      "weeks": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16
+      ],
+      "subgroup_index": 20,
+      "subgroup_count": 20
+    }
+  ],
+  "unplaced": [
+    {
+      "code": "UNPLACEABLE_INSTANCE_DROPPED",
+      "message": "Нет подходящей аудитории для курса 'Русский язык (лекция)' (нужно студентов: 330, требования: —; нет аудиторий, удовлетворяющих всем hard-требованиям) (unplaceable_instance_policy=warn)",
+      "course_id": "c6",
+      "entity_ids": [
+        "c6_c6_i1_L0"
+      ],
+      "name": "Русский язык (лекция)",
+      "group_ids": [
+        "МЕН-160409",
+        "МЕН-162401",
+        "МЕН-162402",
+        "МЕН-162403",
+        "МЕН-164401",
+        "МЕН-162701",
+        "МЕН-162901",
+        "МЕН-160601",
+        "МЕН-163001",
+        "МЕН-163009",
+        "МЕН-163105"
+      ],
+      "students_needed": 330,
+      "requirements": [],
+      "cause_code": "NO_FEASIBLE_ROOM"
+    },
+    {
+      "code": "UNPLACEABLE_INSTANCE_DROPPED",
+      "message": "Занятие 'Иностранный язык (практика), подгруппа 1/25' не удалось поставить при текущих ограничениях группы, преподавателя, времени и аудиторий",
+      "course_id": "c647",
+      "entity_ids": [
+        "c647_c647_i1_L0"
+      ],
+      "instance_id": "c647_c647_i1_L0",
+      "name": "Иностранный язык (практика), подгруппа 1/25",
+      "group_ids": [
+        "МЕН-161101",
+        "ИНГ-162101",
+        "МЕН-160501",
+        "МЕН-160301",
+        "МЕН-160302",
+        "МЕН-160304",
+        "МЕН-162501",
+        "МЕН-162701",
+        "МЕН-162901",
+        "МЕН-160601",
+        "МЕН-163001",
+        "МЕН-163009",
+        "МЕН-163105",
+        "МЕН-160409",
+        "МЕН-162401",
+        "МЕН-162402",
+        "МЕН-162403",
+        "МЕН-164401"
+      ],
+      "elective_group": null,
+      "cause_code": "NO_FEASIBLE_SLOT_OR_ROOM"
+    },
+    {
+      "code": "UNPLACEABLE_INSTANCE_DROPPED",
+      "message": "Нет подходящей аудитории для курса 'Грамотность в области искусственного интеллекта (лекция)' (нужно студентов: 330, требования: —; нет аудиторий, удовлетворяющих всем hard-требованиям) (unplaceable_instance_policy=warn)",
+      "course_id": "c8",
+      "entity_ids": [
+        "c8_c8_i1_L0"
+      ],
+      "name": "Грамотность в области искусственного интеллекта (лекция)",
+      "group_ids": [
+        "МЕН-160409",
+        "МЕН-162401",
+        "МЕН-162402",
+        "МЕН-162403",
+        "МЕН-164401",
+        "МЕН-162701",
+        "МЕН-162901",
+        "МЕН-160601",
+        "МЕН-163001",
+        "МЕН-163009",
+        "МЕН-163105"
+      ],
+      "students_needed": 330,
+      "requirements": [],
+      "cause_code": "NO_FEASIBLE_ROOM"
+    },
+    {
+      "code": "UNPLACEABLE_INSTANCE_DROPPED",
+      "message": "Нет подходящей аудитории для курса 'Субъектность и саморегуляция (лекция)' (нужно студентов: 330, требования: —; нет аудиторий, удовлетворяющих всем hard-требованиям) (unplaceable_instance_policy=warn)",
+      "course_id": "c11",
+      "entity_ids": [
+        "c11_c11_i1_L0"
+      ],
+      "name": "Субъектность и саморегуляция (лекция)",
+      "group_ids": [
+        "МЕН-160409",
+        "МЕН-162401",
+        "МЕН-162402",
+        "МЕН-162403",
+        "МЕН-164401",
+        "МЕН-162701",
+        "МЕН-162901",
+        "МЕН-160601",
+        "МЕН-163001",
+        "МЕН-163009",
+        "МЕН-163105"
+      ],
+      "students_needed": 330,
+      "requirements": [],
+      "cause_code": "NO_FEASIBLE_ROOM"
+    },
+    {
+      "code": "UNPLACEABLE_INSTANCE_DROPPED",
+      "message": "Нет подходящей аудитории для курса 'Избранные главы математики (лекция)' (нужно студентов: 150, требования: ['multimedia_board']; нет аудиторий, удовлетворяющих всем hard-требованиям) (unplaceable_instance_policy=warn)",
+      "course_id": "c13",
+      "entity_ids": [
+        "c13_c13_i1_L0"
+      ],
+      "name": "Избранные главы математики (лекция)",
+      "group_ids": [
+        "МЕН-160409",
+        "МЕН-162401",
+        "МЕН-162402",
+        "МЕН-162403",
+        "МЕН-164401"
+      ],
+      "students_needed": 150,
+      "requirements": [
+        "multimedia_board"
+      ],
+      "cause_code": "NO_FEASIBLE_ROOM"
+    },
+    {
+      "code": "UNPLACEABLE_INSTANCE_DROPPED",
+      "message": "Нет подходящей аудитории для курса 'Избранные главы математики (лекция)' (нужно студентов: 150, требования: ['multimedia_board']; нет аудиторий, удовлетворяющих всем hard-требованиям) (unplaceable_instance_policy=warn)",
+      "course_id": "c13",
+      "entity_ids": [
+        "c13_c13_i1_L1"
+      ],
+      "name": "Избранные главы математики (лекция)",
+      "group_ids": [
+        "МЕН-160409",
+        "МЕН-162401",
+        "МЕН-162402",
+        "МЕН-162403",
+        "МЕН-164401"
+      ],
+      "students_needed": 150,
+      "requirements": [
+        "multimedia_board"
+      ],
+      "cause_code": "NO_FEASIBLE_ROOM"
+    },
+    {
+      "code": "UNPLACEABLE_INSTANCE_DROPPED",
+      "message": "Нет подходящей аудитории для курса 'Избранные главы математики (практика), подгруппа 1/5' (нужно студентов: 30, требования: ['board', 'screen', 'software']; по вместимости подходят, но не по оснащению: К-460 (не хватает: ПО), Т-632 (не хватает: ПО), Т-621 (не хватает: ПО), К-288 (не хватает: ПО), Т-509 (не хватает: ПО)) (unplaceable_instance_policy=warn)",
+      "course_id": "c14",
+      "entity_ids": [
+        "c14_c14_i1_L0"
+      ],
+      "name": "Избранные главы математики (практика), подгруппа 1/5",
+      "group_ids": [
+        "МЕН-160409",
+        "МЕН-162401",
+        "МЕН-162402",
+        "МЕН-162403",
+        "МЕН-164401"
+      ],
+      "students_needed": 30,
+      "requirements": [
+        "board",
+        "screen",
+        "software"
+      ],
+      "cause_code": "NO_FEASIBLE_ROOM"
+    },
+    {
+      "code": "UNPLACEABLE_INSTANCE_DROPPED",
+      "message": "Нет подходящей аудитории для курса 'Избранные главы математики (практика), подгруппа 1/5' (нужно студентов: 30, требования: ['board', 'screen', 'software']; по вместимости подходят, но не по оснащению: К-460 (не хватает: ПО), Т-632 (не хватает: ПО), Т-621 (не хватает: ПО), К-288 (не хватает: ПО), Т-509 (не хватает: ПО)) (unplaceable_instance_policy=warn)",
+      "course_id": "c14",
+      "entity_ids": [
+        "c14_c14_i1_L1"
+      ],
+      "name": "Избранные главы математики (практика), подгруппа 1/5",
+      "group_ids": [
+        "МЕН-160409",
+        "МЕН-162401",
+        "МЕН-162402",
+        "МЕН-162403",
+        "МЕН-164401"
+      ],
+      "students_needed": 30,
+      "requirements": [
+        "board",
+        "screen",
+        "software"
+      ],
+      "cause_code": "NO_FEASIBLE_ROOM"
+    },
+    {
+      "code": "UNPLACEABLE_INSTANCE_DROPPED",
+      "message": "Нет подходящей аудитории для курса 'Избранные главы математики (практика), подгруппа 2/5' (нужно студентов: 30, требования: ['board', 'screen', 'software']; по вместимости подходят, но не по оснащению: К-460 (не хватает: ПО), Т-632 (не хватает: ПО), Т-621 (не хватает: ПО), К-288 (не хватает: ПО), Т-509 (не хватает: ПО)) (unplaceable_instance_policy=warn)",
+      "course_id": "c14",
+      "entity_ids": [
+        "c14_c14_i2_L0"
+      ],
+      "name": "Избранные главы математики (практика), подгруппа 2/5",
+      "group_ids": [
+        "МЕН-160409",
+        "МЕН-162401",
+        "МЕН-162402",
+        "МЕН-162403",
+        "МЕН-164401"
+      ],
+      "students_needed": 30,
+      "requirements": [
+        "board",
+        "screen",
+        "software"
+      ],
+      "cause_code": "NO_FEASIBLE_ROOM"
+    },
+    {
+      "code": "UNPLACEABLE_INSTANCE_DROPPED",
+      "message": "Нет подходящей аудитории для курса 'Избранные главы математики (практика), подгруппа 2/5' (нужно студентов: 30, требования: ['board', 'screen', 'software']; по вместимости подходят, но не по оснащению: К-460 (не хватает: ПО), Т-632 (не хватает: ПО), Т-621 (не хватает: ПО), К-288 (не хватает: ПО), Т-509 (не хватает: ПО)) (unplaceable_instance_policy=warn)",
+      "course_id": "c14",
+      "entity_ids": [
+        "c14_c14_i2_L1"
+      ],
+      "name": "Избранные главы математики (практика), подгруппа 2/5",
+      "group_ids": [
+        "МЕН-160409",
+        "МЕН-162401",
+        "МЕН-162402",
+        "МЕН-162403",
+        "МЕН-164401"
+      ],
+      "students_needed": 30,
+      "requirements": [
+        "board",
+        "screen",
+        "software"
+      ],
+      "cause_code": "NO_FEASIBLE_ROOM"
+    },
+    {
+      "code": "UNPLACEABLE_INSTANCE_DROPPED",
+      "message": "Нет подходящей аудитории для курса 'Избранные главы математики (практика), подгруппа 3/5' (нужно студентов: 30, требования: ['board', 'screen', 'software']; по вместимости подходят, но не по оснащению: К-460 (не хватает: ПО), Т-632 (не хватает: ПО), Т-621 (не хватает: ПО), К-288 (не хватает: ПО), Т-509 (не хватает: ПО)) (unplaceable_instance_policy=warn)",
+      "course_id": "c14",
+      "entity_ids": [
+        "c14_c14_i3_L0"
+      ],
+      "name": "Избранные главы математики (практика), подгруппа 3/5",
+      "group_ids": [
+        "МЕН-160409",
+        "МЕН-162401",
+        "МЕН-162402",
+        "МЕН-162403",
+        "МЕН-164401"
+      ],
+      "students_needed": 30,
+      "requirements": [
+        "board",
+        "screen",
+        "software"
+      ],
+      "cause_code": "NO_FEASIBLE_ROOM"
+    },
+    {
+      "code": "UNPLACEABLE_INSTANCE_DROPPED",
+      "message": "Нет подходящей аудитории для курса 'Избранные главы математики (практика), подгруппа 3/5' (нужно студентов: 30, требования: ['board', 'screen', 'software']; по вместимости подходят, но не по оснащению: К-460 (не хватает: ПО), Т-632 (не хватает: ПО), Т-621 (не хватает: ПО), К-288 (не хватает: ПО), Т-509 (не хватает: ПО)) (unplaceable_instance_policy=warn)",
+      "course_id": "c14",
+      "entity_ids": [
+        "c14_c14_i3_L1"
+      ],
+      "name": "Избранные главы математики (практика), подгруппа 3/5",
+      "group_ids": [
+        "МЕН-160409",
+        "МЕН-162401",
+        "МЕН-162402",
+        "МЕН-162403",
+        "МЕН-164401"
+      ],
+      "students_needed": 30,
+      "requirements": [
+        "board",
+        "screen",
+        "software"
+      ],
+      "cause_code": "NO_FEASIBLE_ROOM"
+    },
+    {
+      "code": "UNPLACEABLE_INSTANCE_DROPPED",
+      "message": "Нет подходящей аудитории для курса 'Избранные главы математики (практика), подгруппа 4/5' (нужно студентов: 30, требования: ['board', 'screen', 'software']; по вместимости подходят, но не по оснащению: К-460 (не хватает: ПО), Т-632 (не хватает: ПО), Т-621 (не хватает: ПО), К-288 (не хватает: ПО), Т-509 (не хватает: ПО)) (unplaceable_instance_policy=warn)",
+      "course_id": "c14",
+      "entity_ids": [
+        "c14_c14_i4_L0"
+      ],
+      "name": "Избранные главы математики (практика), подгруппа 4/5",
+      "group_ids": [
+        "МЕН-160409",
+        "МЕН-162401",
+        "МЕН-162402",
+        "МЕН-162403",
+        "МЕН-164401"
+      ],
+      "students_needed": 30,
+      "requirements": [
+        "board",
+        "screen",
+        "software"
+      ],
+      "cause_code": "NO_FEASIBLE_ROOM"
+    },
+    {
+      "code": "UNPLACEABLE_INSTANCE_DROPPED",
+      "message": "Нет подходящей аудитории для курса 'Избранные главы математики (практика), подгруппа 4/5' (нужно студентов: 30, требования: ['board', 'screen', 'software']; по вместимости подходят, но не по оснащению: К-460 (не хватает: ПО), Т-632 (не хватает: ПО), Т-621 (не хватает: ПО), К-288 (не хватает: ПО), Т-509 (не хватает: ПО)) (unplaceable_instance_policy=warn)",
+      "course_id": "c14",
+      "entity_ids": [
+        "c14_c14_i4_L1"
+      ],
+      "name": "Избранные главы математики (практика), подгруппа 4/5",
+      "group_ids": [
+        "МЕН-160409",
+        "МЕН-162401",
+        "МЕН-162402",
+        "МЕН-162403",
+        "МЕН-164401"
+      ],
+      "students_needed": 30,
+      "requirements": [
+        "board",
+        "screen",
+        "software"
+      ],
+      "cause_code": "NO_FEASIBLE_ROOM"
+    },
+    {
+      "code": "UNPLACEABLE_INSTANCE_DROPPED",
+      "message": "Нет подходящей аудитории для курса 'Избранные главы математики (практика), подгруппа 5/5' (нужно студентов: 30, требования: ['board', 'screen', 'software']; по вместимости подходят, но не по оснащению: К-460 (не хватает: ПО), Т-632 (не хватает: ПО), Т-621 (не хватает: ПО), К-288 (не хватает: ПО), Т-509 (не хватает: ПО)) (unplaceable_instance_policy=warn)",
+      "course_id": "c14",
+      "entity_ids": [
+        "c14_c14_i5_L0"
+      ],
+      "name": "Избранные главы математики (практика), подгруппа 5/5",
+      "group_ids": [
+        "МЕН-160409",
+        "МЕН-162401",
+        "МЕН-162402",
+        "МЕН-162403",
+        "МЕН-164401"
+      ],
+      "students_needed": 30,
+      "requirements": [
+        "board",
+        "screen",
+        "software"
+      ],
+      "cause_code": "NO_FEASIBLE_ROOM"
+    },
+    {
+      "code": "UNPLACEABLE_INSTANCE_DROPPED",
+      "message": "Нет подходящей аудитории для курса 'Избранные главы математики (практика), подгруппа 5/5' (нужно студентов: 30, требования: ['board', 'screen', 'software']; по вместимости подходят, но не по оснащению: К-460 (не хватает: ПО), Т-632 (не хватает: ПО), Т-621 (не хватает: ПО), К-288 (не хватает: ПО), Т-509 (не хватает: ПО)) (unplaceable_instance_policy=warn)",
+      "course_id": "c14",
+      "entity_ids": [
+        "c14_c14_i5_L1"
+      ],
+      "name": "Избранные главы математики (практика), подгруппа 5/5",
+      "group_ids": [
+        "МЕН-160409",
+        "МЕН-162401",
+        "МЕН-162402",
+        "МЕН-162403",
+        "МЕН-164401"
+      ],
+      "students_needed": 30,
+      "requirements": [
+        "board",
+        "screen",
+        "software"
+      ],
+      "cause_code": "NO_FEASIBLE_ROOM"
+    },
+    {
+      "code": "UNPLACEABLE_INSTANCE_DROPPED",
+      "message": "Нет подходящей аудитории для курса 'Методы полнопрофильного анализа кристаллической структуры (лекция)' (нужно студентов: 60, требования: —; нет аудиторий, удовлетворяющих всем hard-требованиям) (unplaceable_instance_policy=warn)",
+      "course_id": "c102",
+      "entity_ids": [
+        "c102_c102_i1_L0"
+      ],
+      "name": "Методы полнопрофильного анализа кристаллической структуры (лекция)",
+      "group_ids": [
+        "МЕН-432401",
+        "МЕН-432402"
+      ],
+      "students_needed": 60,
+      "requirements": [],
+      "cause_code": "NO_FEASIBLE_ROOM"
+    },
+    {
+      "code": "UNPLACEABLE_INSTANCE_DROPPED",
+      "message": "Нет подходящей аудитории для курса 'Методы полнопрофильного анализа кристаллической структуры (практика), подгруппа 1/2' (нужно студентов: 30, требования: —; нет аудиторий, удовлетворяющих всем hard-требованиям) (unplaceable_instance_policy=warn)",
+      "course_id": "c103",
+      "entity_ids": [
+        "c103_c103_i1_L0"
+      ],
+      "name": "Методы полнопрофильного анализа кристаллической структуры (практика), подгруппа 1/2",
+      "group_ids": [
+        "МЕН-432401"
+      ],
+      "students_needed": 30,
+      "requirements": [],
+      "cause_code": "NO_FEASIBLE_ROOM"
+    }
+  ],
+  "reserved_events": [
+    {
+      "course_id": "c2",
+      "course_name": "Прикладная физическая культура (практика)",
+      "lesson_type": "практика",
+      "teacher_ids": [],
+      "group_ids": [
+        "МЕН-160409",
+        "МЕН-162401",
+        "МЕН-162402",
+        "МЕН-162403",
+        "МЕН-164401",
+        "МЕН-162701",
+        "МЕН-162901",
+        "МЕН-160601",
+        "МЕН-163001",
+        "МЕН-163009",
+        "МЕН-163105"
+      ],
+      "timeslots_ids": [
+        11
+      ],
+      "weeks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "duration_slots": 1,
+      "venue_type": "sport",
+      "room_id": "Спортзал",
+      "is_preassigned": true
+    },
+    {
+      "course_id": "c2",
+      "course_name": "Прикладная физическая культура (практика)",
+      "lesson_type": "практика",
+      "teacher_ids": [],
+      "group_ids": [
+        "МЕН-160409",
+        "МЕН-162401",
+        "МЕН-162402",
+        "МЕН-162403",
+        "МЕН-164401",
+        "МЕН-162701",
+        "МЕН-162901",
+        "МЕН-160601",
+        "МЕН-163001",
+        "МЕН-163009",
+        "МЕН-163105"
+      ],
+      "timeslots_ids": [
+        19
+      ],
+      "weeks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "duration_slots": 1,
+      "venue_type": "sport",
+      "room_id": "Спортзал",
+      "is_preassigned": true
+    },
+    {
+      "course_id": "c648",
+      "course_name": "Прикладная физическая культура (практика)",
+      "lesson_type": "практика",
+      "teacher_ids": [],
+      "group_ids": [
+        "МЕН-161101",
+        "ИНГ-162101",
+        "МЕН-160501",
+        "МЕН-160301",
+        "МЕН-160302",
+        "МЕН-160304",
+        "МЕН-162501",
+        "МЕН-162701",
+        "МЕН-162901",
+        "МЕН-160601",
+        "МЕН-163001",
+        "МЕН-163009",
+        "МЕН-163105",
+        "МЕН-160409",
+        "МЕН-162401",
+        "МЕН-162402",
+        "МЕН-162403",
+        "МЕН-164401"
+      ],
+      "timeslots_ids": [
+        11
+      ],
+      "weeks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "duration_slots": 1,
+      "venue_type": "sport",
+      "room_id": "Спортзал",
+      "is_preassigned": true
+    },
+    {
+      "course_id": "c648",
+      "course_name": "Прикладная физическая культура (практика)",
+      "lesson_type": "практика",
+      "teacher_ids": [],
+      "group_ids": [
+        "МЕН-161101",
+        "ИНГ-162101",
+        "МЕН-160501",
+        "МЕН-160301",
+        "МЕН-160302",
+        "МЕН-160304",
+        "МЕН-162501",
+        "МЕН-162701",
+        "МЕН-162901",
+        "МЕН-160601",
+        "МЕН-163001",
+        "МЕН-163009",
+        "МЕН-163105",
+        "МЕН-160409",
+        "МЕН-162401",
+        "МЕН-162402",
+        "МЕН-162403",
+        "МЕН-164401"
+      ],
+      "timeslots_ids": [
+        19
+      ],
+      "weeks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "duration_slots": 1,
+      "venue_type": "sport",
+      "room_id": "Спортзал",
+      "is_preassigned": true
+    }
+  ],
+  "meta": {
+    "lessons_count": 110,
+    "unplaced_instances": 558,
+    "unplaced_warning_count": 18,
+    "solver_status": "OPTIMAL",
+    "source": "seed-data/semester-2026-27/baseline-runs/latest/result.json",
+    "note": "Учебный срез реального результата солвера для макета сетки."
+  }
+}
