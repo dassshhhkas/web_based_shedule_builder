@@ -51,6 +51,7 @@ def run_pipeline(
     max_time: float = 900.0,
     strategy: str = "two_phase",
     parse_room_occupancy: bool = False,
+    schedule_relpath: str = "schedule.xlsx",
     run_dir: Path | None = None,
     on_status: StatusCb | None = None,
 ) -> dict[str, Any]:
@@ -71,7 +72,10 @@ def run_pipeline(
     pe_path = save_upload(inputs / pe_name, pe_data)
 
     data_path = run_path / "data.json"
-    schedule_path = run_path / "schedule.xlsx"
+    schedule_path = (run_path / schedule_relpath).resolve()
+    if run_path.resolve() not in schedule_path.parents:
+        raise ValueError("schedule_relpath must stay inside the run directory")
+    schedule_path.parent.mkdir(parents=True, exist_ok=True)
     result_path = run_path / "result.json"
     meta_path = run_path / "meta.json"
     config_path = ROOT / "parser" / "config.json"

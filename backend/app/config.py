@@ -23,6 +23,7 @@ class Settings:
         "DATABASE_URL",
         f"sqlite:///{(ROOT / 'runs' / 'web_mvp.sqlite3').as_posix()}",
     )
+    redis_url: str = os.getenv("REDIS_URL", "redis://127.0.0.1:6379/0")
     storage_dir: Path = _env_path("STORAGE_DIR", ROOT / "runs" / "web_storage")
     cors_origins: list[str] = None  # type: ignore[assignment]
 
