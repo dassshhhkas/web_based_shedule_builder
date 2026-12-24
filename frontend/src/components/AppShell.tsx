@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { USE_MOCK_API } from "../api";
 
-export type AppPage = "upload" | "board";
+export type AppPage = "upload" | "teachers" | "board";
 
 interface AppShellProps {
   page: AppPage;
@@ -21,6 +21,9 @@ export function AppShell({ page, crumb, children }: AppShellProps) {
         <nav className="nav-list" aria-label="Разделы">
           <a className={`nav-item ${page === "upload" ? "active" : ""}`} href="#upload">
             <span className="nav-icon">▦</span>Собрать расписание
+          </a>
+          <a className={`nav-item ${page === "teachers" ? "active" : ""}`} href="#teachers">
+            <span className="nav-icon">✎</span>Анкеты преподавателей
           </a>
           <a className={`nav-item ${page === "board" ? "active" : ""}`} href="#board">
             <span className="nav-icon">▤</span>Сетка расписания

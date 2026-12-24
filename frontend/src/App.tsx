@@ -1,10 +1,13 @@
 import { useEffect, useState } from "react";
 import type { AppPage } from "./components/AppShell";
 import { BoardPage } from "./pages/BoardPage";
+import { TeachersPage } from "./pages/TeachersPage";
 import { UploadPage } from "./pages/UploadPage";
 
 function pageFromHash(): AppPage {
-  return window.location.hash.startsWith("#board") ? "board" : "upload";
+  if (window.location.hash.startsWith("#teachers")) return "teachers";
+  if (window.location.hash.startsWith("#board")) return "board";
+  return "upload";
 }
 
 export default function App() {
@@ -17,5 +20,7 @@ export default function App() {
     return () => window.removeEventListener("hashchange", sync);
   }, []);
 
-  return page === "board" ? <BoardPage /> : <UploadPage />;
+  if (page === "board") return <BoardPage />;
+  if (page === "teachers") return <TeachersPage />;
+  return <UploadPage />;
 }
