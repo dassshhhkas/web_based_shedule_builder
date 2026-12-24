@@ -30,6 +30,45 @@ export interface ApiResult<T> {
   source: "api" | "mock";
 }
 
+export interface CatalogTeacher {
+  teacher: string;
+  disciplines: string[];
+}
+
+export interface CatalogResponse {
+  semester_id: string;
+  teachers: CatalogTeacher[];
+  lesson_types: string[];
+  room_types: string[];
+  equipment_options: string[];
+}
+
+export interface WishEntry {
+  id: string;
+  semester_id: string;
+  teacher: string;
+  discipline: string;
+  lesson_type: string;
+  groups: string[];
+  fixed_room?: string | null;
+  room_campus?: string | null;
+  room_type?: string | null;
+  capacity?: number | null;
+  equipment: string[];
+  grid: Record<string, Record<string, string>>;
+  branch: string;
+  cannot_reason?: string;
+  notes?: string;
+  source: string;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface WishListResponse {
+  items: WishEntry[];
+  total: number;
+}
+
 export type WeekPatternType = "all" | "odd" | "even" | string;
 
 export interface WeekPattern {

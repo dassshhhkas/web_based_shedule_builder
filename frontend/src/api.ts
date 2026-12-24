@@ -1,6 +1,6 @@
 import type { ApiResult, RunCreated, RunUpload, Semester, SemesterListResponse } from "./types";
 
-const API_BASE = (import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000/api").replace(/\/$/, "");
+export const API_BASE = (import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000/api").replace(/\/$/, "");
 export const USE_MOCK_API = import.meta.env.VITE_USE_MOCK_API === "true";
 
 const demoSemesters: Semester[] = [
@@ -12,7 +12,7 @@ const demoSemesters: Semester[] = [
   },
 ];
 
-async function readError(response: Response): Promise<string> {
+export async function readError(response: Response): Promise<string> {
   try {
     const body = (await response.json()) as { detail?: unknown };
     if (typeof body.detail === "string" && body.detail) return body.detail;
