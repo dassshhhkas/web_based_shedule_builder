@@ -128,6 +128,17 @@ def _reserved_lessons(
     return lessons
 
 
+def _with_unplaced_id(item: dict[str, Any]) -> dict[str, Any]:
+    payload = dict(item)
+    entity_ids = [str(eid) for eid in (payload.get("entity_ids") or []) if eid]
+    instance_id = str(payload.get("instance_id") or (entity_ids[0] if entity_ids else "") or "")
+    if instance_id:
+        payload["instance_id"] = instance_id
+        if instance_id not in entity_ids:
+            payload["entity_ids"] = [instance_id, *entity_ids]
+    return payload
+
+
 def _board_data(run: Run) -> tuple[dict[str, Any], list[dict[str, Any]], list[dict[str, Any]], dict[str, Any]]:
     from app.schedule_board import resolve_time_slots
 
@@ -136,11 +147,14 @@ def _board_data(run: Run) -> tuple[dict[str, Any], list[dict[str, Any]], list[di
     schedule = list(result.get("schedule") or [])
     time_slots = resolve_time_slots(source_data, schedule)
     lessons = schedule + _reserved_lessons(result, time_slots)
-    unplaced = list(
-        result.get("unplaced")
-        or (result.get("warning_groups") or {}).get("unplaced")
-        or []
-    )
+    unplaced = [
+        _with_unplaced_id(item)
+        for item in (
+            result.get("unplaced")
+            or (result.get("warning_groups") or {}).get("unplaced")
+            or []
+        )
+    ]
     meta = dict(result.get("meta") or {})
     meta.setdefault("status", result.get("status"))
     meta.setdefault("lessons_count", len(lessons))

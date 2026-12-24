@@ -62,7 +62,10 @@ Windows (PowerShell):
 | Excel-экспорт | `test_exporter.py` | 1 | `exporter.py` |
 | Анкеты преподавателей | `test_wishes.py` | 11 | `app/wishes_catalog.py`, `app/wishes_store.py`, `app/wishes_export.py`, `parser/importer.py` |
 | Smoke солвера | `test_solver_smoke.py` | 7 | `solve_schedule`, нормализация week/duration |
-| **Итого** | | **44** | |
+| API прогонов | `test_runs_api.py` | 5 | `backend/app/api/runs.py`, `backend/app/worker.py` |
+| API анкет и каталога | `test_wishes_api.py` | 3 | `backend/app/api/catalog.py`, `backend/app/api/wishes.py`, `backend/app/wishes_import.py` |
+| API доски | `test_board_api.py` | 1 | `backend/app/api/board.py`, `app/schedule_board.py` |
+| **Итого** | | **53** | |
 
 ### 3.2. Солвер — ограничения и адаптер
 
@@ -118,6 +121,9 @@ tests/
   test_solver_smoke.py
   test_wishes.py
   test_rooms_inventory.py
+  test_runs_api.py
+  test_wishes_api.py
+  test_board_api.py
 ```
 
 ### Фикстуры (`conftest.py`)

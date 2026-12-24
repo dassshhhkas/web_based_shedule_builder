@@ -10,14 +10,15 @@ from .db import Base, SessionLocal, engine
 from . import models  # noqa: F401  (register models with Base.metadata)
 from .models import Semester
 from .schemas import HealthOut
+from .wishes_import import bootstrap_spring_wishes
 
 
 app = FastAPI(
     title=settings.app_name,
     version="0.1.0",
     description=(
-        "Web MVP API contract for the IENIM schedule builder. "
-        "B1 owns foundation/storage/semesters; B2/B3/B4 endpoints are stubbed in the contract."
+        "Web MVP API for the IENIM schedule builder. "
+        "Week 1 covers catalog, wish import/read, background runs and board read endpoints."
     ),
 )
 
@@ -48,6 +49,11 @@ def on_startup() -> None:
     # Alembic can be added later when schema migrations are needed.
     Base.metadata.create_all(bind=engine)
     ensure_default_semester()
+    db = SessionLocal()
+    try:
+        bootstrap_spring_wishes(db)
+    finally:
+        db.close()
 
 
 @app.get("/health", response_model=HealthOut, tags=["health"])

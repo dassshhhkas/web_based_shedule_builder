@@ -12,6 +12,7 @@ from sqlalchemy.orm import Session
 from ..db import get_db
 from ..models import Semester, WishEntry
 from ..schemas import WishEntryCreate, WishEntryOut, WishEntryUpdate, WishListOut
+from ..wishes_import import import_wish_entries
 
 router = APIRouter(prefix="/wishes", tags=["wishes"])
 
@@ -45,14 +46,6 @@ def _to_out(entry: WishEntry) -> WishEntryOut:
         source=entry.source,
         created_at=entry.created_at,
         updated_at=entry.updated_at,
-    )
-
-
-def _entry_key(teacher: str, discipline: str, lesson_type: str) -> tuple[str, str, str]:
-    return (
-        (teacher or "").strip().casefold(),
-        (discipline or "").strip().casefold(),
-        (lesson_type or "").strip().casefold(),
     )
 
 
@@ -125,49 +118,8 @@ async def import_wishes_excel(
         except OSError:
             pass
 
-    existing = db.scalars(select(WishEntry).where(WishEntry.semester_id == semester_id)).all()
-    by_key = {
-        _entry_key(row.teacher, row.discipline, row.lesson_type): row for row in existing
-    }
-    imported_keys: set[tuple[str, str, str]] = set()
-    for item in entries:
-        key = _entry_key(item["teacher"], item["discipline"], item["lesson_type"])
-        row = by_key.get(key)
-        if row is None:
-            row = WishEntry(
-                semester_id=semester_id,
-                teacher=item["teacher"],
-                discipline=item["discipline"],
-                lesson_type=item["lesson_type"],
-            )
-            db.add(row)
-            by_key[key] = row
-        row.groups_json = json.dumps(item.get("groups") or [], ensure_ascii=False)
-        row.fixed_room = item.get("fixed_room")
-        row.room_campus = item.get("room_campus")
-        row.room_type = item.get("room_type")
-        capacity = item.get("capacity")
-        try:
-            row.capacity = int(capacity) if capacity not in (None, "") else None
-        except (TypeError, ValueError):
-            row.capacity = None
-        row.equipment_json = json.dumps(item.get("equipment") or [], ensure_ascii=False)
-        row.grid_json = json.dumps(item.get("grid") or {}, ensure_ascii=False)
-        row.branch = item.get("branch") or row.branch or "Сокол"
-        row.cannot_reason = item.get("cannot_reason") or ""
-        row.notes = item.get("notes") or ""
-        row.source = "import"
-        imported_keys.add(key)
-    db.commit()
-
-    rows = db.scalars(select(WishEntry).where(WishEntry.semester_id == semester_id)).all()
-    out = [
-        _to_out(row)
-        for row in rows
-        if _entry_key(row.teacher, row.discipline, row.lesson_type) in imported_keys
-    ]
-    out.sort(key=lambda entry: (entry.teacher.casefold(), entry.discipline.casefold(), entry.lesson_type))
-    return WishListOut(items=out, total=len(out))
+    imported = import_wish_entries(db, semester_id, entries)
+    return WishListOut(items=[_to_out(row) for row in imported], total=len(imported))
 
 
 @router.get("/export.xlsx")

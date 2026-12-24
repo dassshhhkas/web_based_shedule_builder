@@ -34,14 +34,20 @@ def get_catalog(
                 disciplines.add(discipline)
 
     rows = db.scalars(select(WishEntry).where(WishEntry.semester_id == semester_id)).all()
+    wish_disciplines: dict[str, set[str]] = {}
     for row in rows:
-        if row.teacher:
-            by_teacher.setdefault(row.teacher, set()).add(row.discipline)
+        if not row.teacher:
+            continue
+        by_teacher.setdefault(row.teacher, set())
+        if row.discipline:
+            wish_disciplines.setdefault(row.teacher, set()).add(row.discipline)
 
     teachers = [
         CatalogTeacherOut(
             teacher=name,
-            disciplines=sorted(disciplines, key=str.casefold),
+            # Imported questionnaires keep the parser identity (often a course code).
+            # Prefer those values so the page can open the matching questionnaire.
+            disciplines=sorted(wish_disciplines.get(name) or disciplines, key=str.casefold),
         )
         for name, disciplines in sorted(by_teacher.items(), key=lambda item: item[0].casefold())
     ]

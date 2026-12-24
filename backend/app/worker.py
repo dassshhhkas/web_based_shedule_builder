@@ -130,4 +130,7 @@ class WorkerSettings:
     functions = [run_schedule_job]
     redis_settings = RedisSettings.from_dsn(settings.redis_url)
     max_tries = 1
+    # Full institute Excel parse plus a 15-minute solve exceeds ARQ's 300s default.
+    job_timeout = 3600
+    max_jobs = 1
 
