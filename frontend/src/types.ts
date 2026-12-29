@@ -171,3 +171,32 @@ export interface BoardViewModel {
   filters: BoardFilterOptions;
   meta: BoardMockResult["meta"];
 }
+export type RunStatus = "queued" | "running" | "done" | "failed";
+
+export interface ScheduleRun {
+  id: string;
+  semester_id: string;
+  status: RunStatus;
+  strategy: string;
+  max_time_sec: number;
+  courses_name?: string | null;
+  rooms_name?: string | null;
+  desires_name?: string | null;
+  pe_name?: string | null;
+  progress_message?: string | null;
+  error_message?: string | null;
+  lessons_count?: number | null;
+  unplaced_count?: number | null;
+  warnings_count?: number | null;
+  errors_count?: number | null;
+  solve_time_sec?: number | null;
+  is_partial: boolean;
+  created_at: string;
+  started_at?: string | null;
+  finished_at?: string | null;
+}
+
+export interface RunListResponse {
+  items: ScheduleRun[];
+  total: number;
+}

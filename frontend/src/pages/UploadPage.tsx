@@ -109,7 +109,8 @@ export function UploadPage() {
         wishesFile: files.wishes,
         peFile: files.pe,
       });
-      setNotice({ kind: "success", text: `Файлы отправлены на сервер. Прогон ${run.run_id} создан со статусом «${run.status}».` });
+      setNotice({ kind: "success", text: `Файлы отправлены. Прогон ${run.run_id} создан.` });
+      window.location.hash = `runs?id=${encodeURIComponent(run.run_id)}`;
     } catch (error) {
       setNotice({ kind: "error", text: error instanceof Error ? error.message : "Не удалось отправить файлы на сервер." });
     } finally {

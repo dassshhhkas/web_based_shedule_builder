@@ -61,3 +61,19 @@ export async function createRun(input: RunUpload): Promise<RunCreated> {
   if (!response.ok) throw new Error(await readError(response));
   return (await response.json()) as RunCreated;
 }
+export async function listRuns(semesterId: string, offset = 0): Promise<import("./types").RunListResponse> {
+  const params = new URLSearchParams({ semester_id: semesterId, limit: "50", offset: String(offset) });
+  const response = await fetch(`${API_BASE}/runs?${params}`);
+  if (!response.ok) throw new Error(await readError(response));
+  return response.json();
+}
+
+export async function getRun(id: string, signal?: AbortSignal): Promise<import("./types").ScheduleRun> {
+  const response = await fetch(`${API_BASE}/runs/${encodeURIComponent(id)}/status`, { signal });
+  if (!response.ok) throw new Error(await readError(response));
+  return response.json();
+}
+
+export function artifactUrl(id: string, name: "schedule.xlsx" | "result.json"): string {
+  return `${API_BASE}/runs/${encodeURIComponent(id)}/artifacts/${name}`;
+}
