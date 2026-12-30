@@ -64,6 +64,22 @@ export interface WishEntry {
   updated_at: string;
 }
 
+export interface WishPayload {
+  teacher: string;
+  discipline: string;
+  lesson_type: string;
+  groups: string[];
+  fixed_room: string | null;
+  room_campus: string | null;
+  room_type: string | null;
+  capacity: number | null;
+  equipment: string[];
+  grid: Record<string, Record<string, string>>;
+  branch: string;
+  cannot_reason: string;
+  notes: string;
+}
+
 export interface WishListResponse {
   items: WishEntry[];
   total: number;

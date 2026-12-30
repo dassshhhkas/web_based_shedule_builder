@@ -18,6 +18,18 @@ import {
   type TeacherSelection,
   type TeacherWorkspace,
 } from "../teachers/model";
+import { QuestionnaireEditor } from "../teachers/QuestionnaireEditor";
+import {
+  buildEquipmentOptions,
+  buildWishPayload,
+  countBlockedSlots,
+  createDraftFromWish,
+  createEmptyDraft,
+  draftSignature,
+  validateDraft,
+  type WishDraft,
+  type WishFieldErrors,
+} from "../teachers/wishModel";
 
 type Notice = { kind: "success" | "error" | "info"; text: string } | null;
 type SaveStatus = "idle" | "saving" | "saved" | "error";
@@ -30,6 +42,11 @@ export function TeachersPage() {
   const [reloadKey, setReloadKey] = useState(0);
   const [notice, setNotice] = useState<Notice>(null);
   const [saveStatus, setSaveStatus] = useState<SaveStatus>("idle");
+  const [draft, setDraft] = useState<WishDraft | null>(null);
+  const [baseSignature, setBaseSignature] = useState("");
+  const [createMode, setCreateMode] = useState(false);
+  const [errors, setErrors] = useState<WishFieldErrors>({});
+  const [pendingSelection, setPendingSelection] = useState<TeacherSelection | null>(null);
 
   useEffect(() => {
     let mounted = true;
@@ -37,6 +54,11 @@ export function TeachersPage() {
     setLoadError("");
     setNotice(null);
     setSaveStatus("idle");
+    setDraft(null);
+    setBaseSignature("");
+    setCreateMode(false);
+    setErrors({});
+    setPendingSelection(null);
     setWorkspace(null);
     setSelection(null);
 
@@ -46,7 +68,14 @@ export function TeachersPage() {
         setWorkspace(loaded);
         const directory = buildDirectory(loaded.catalog, loaded.wishes);
         const preferred = parseSelectionFromHash(window.location.hash);
-        setSelection(pickSelection(directory, loaded.catalog, loaded.wishes, preferred));
+        const nextSelection = pickSelection(directory, loaded.catalog, loaded.wishes, preferred);
+        setSelection(nextSelection);
+        const nextWish = nextSelection ? findWish(loaded.wishes, nextSelection) : null;
+        if (nextWish) {
+          const nextDraft = createDraftFromWish(nextWish);
+          setDraft(nextDraft);
+          setBaseSignature(draftSignature(nextDraft));
+        }
       })
       .catch((error: unknown) => {
         if (!mounted) return;
@@ -95,54 +124,182 @@ export function TeachersPage() {
   );
   const currentKey = selection ? entryKey(selection.teacher, selection.discipline, selection.lessonType) : "";
   const saving = saveStatus === "saving";
+  const editingNew = createMode && !currentWish;
+  const dirty = Boolean(draft) && draftSignature(draft as WishDraft) !== baseSignature;
+  const equipmentOptions = useMemo(
+    () => buildEquipmentOptions(workspace?.catalog.equipment_options ?? [], draft?.equipment ?? []),
+    [workspace?.catalog.equipment_options, draft?.equipment],
+  );
 
   useEffect(() => {
     if (!workspace) return;
-    const loadedWorkspace = workspace;
-    function syncFromHash() {
-      if (!window.location.hash.startsWith("#teachers") || saveStatus === "saving") return;
-      const next = pickSelection(
-        directory,
-        loadedWorkspace.catalog,
-        loadedWorkspace.wishes,
-        parseSelectionFromHash(window.location.hash),
-      );
-      if (!next) return;
-      setSelection(next);
-      setNotice(null);
-      setSaveStatus("idle");
+    if (currentWish) {
+      const nextDraft = createDraftFromWish(currentWish);
+      setDraft(nextDraft);
+      setBaseSignature(draftSignature(nextDraft));
+      setErrors({});
+      setCreateMode(false);
+    } else {
+      setDraft(null);
+      setBaseSignature("");
+      setErrors({});
     }
-    window.addEventListener("hashchange", syncFromHash);
-    return () => window.removeEventListener("hashchange", syncFromHash);
-  }, [directory, saveStatus, workspace]);
+  }, [workspace, currentWish, currentKey]);
+
+  useEffect(() => {
+    if (!dirty) return;
+    function handleBeforeUnload(event: BeforeUnloadEvent) {
+      event.preventDefault();
+      event.returnValue = "";
+    }
+    window.addEventListener("beforeunload", handleBeforeUnload);
+    return () => window.removeEventListener("beforeunload", handleBeforeUnload);
+  }, [dirty]);
+
+  function commitSelection(next: TeacherSelection) {
+    const nextWish = workspace ? findWish(workspace.wishes, next) : null;
+    setSelection(next);
+    if (nextWish) {
+      const nextDraft = createDraftFromWish(nextWish);
+      setDraft(nextDraft);
+      setBaseSignature(draftSignature(nextDraft));
+    } else {
+      setDraft(null);
+      setBaseSignature("");
+    }
+    setNotice(null);
+    setSaveStatus("idle");
+    setErrors({});
+    setPendingSelection(null);
+    setCreateMode(false);
+  }
 
   function applySelection(preferred: Partial<TeacherSelection>) {
     if (!workspace || saving) return;
     const next = pickSelection(directory, workspace.catalog, workspace.wishes, preferred);
     if (!next) return;
-    setSelection(next);
+    if (selection && entryKey(next.teacher, next.discipline, next.lessonType) === currentKey) {
+      setPendingSelection(null);
+      return;
+    }
+    if (dirty) {
+      setPendingSelection(next);
+      return;
+    }
+    commitSelection(next);
+  }
+
+  useEffect(() => {
+    if (!workspace) return;
+    function syncFromHash() {
+      if (!window.location.hash.startsWith("#teachers") || saveStatus === "saving") return;
+      const next = pickSelection(
+        directory,
+        workspace!.catalog,
+        workspace!.wishes,
+        parseSelectionFromHash(window.location.hash),
+      );
+      if (!next) return;
+      if (selection && entryKey(next.teacher, next.discipline, next.lessonType) === currentKey) return;
+      if (dirty) {
+        setPendingSelection(next);
+        if (selection) window.history.replaceState(null, "", selectionToHash(selection));
+        return;
+      }
+      commitSelection(next);
+    }
+    window.addEventListener("hashchange", syncFromHash);
+    return () => window.removeEventListener("hashchange", syncFromHash);
+  }, [directory, saveStatus, workspace, selection, currentKey, dirty]);
+
+  function handleCreate() {
+    if (!selection || saving) return;
+    setCreateMode(true);
+    setDraft(createEmptyDraft());
+    setBaseSignature("");
+    setErrors({});
+    setNotice(null);
+    setSaveStatus("idle");
+    setPendingSelection(null);
+  }
+
+  function handleCancelCreate() {
+    setCreateMode(false);
+    setDraft(null);
+    setBaseSignature("");
+    setErrors({});
     setNotice(null);
     setSaveStatus("idle");
   }
 
+  function handleReset() {
+    if (currentWish) {
+      const next = createDraftFromWish(currentWish);
+      setDraft(next);
+    } else if (editingNew) {
+      setDraft(createEmptyDraft());
+    }
+    setErrors({});
+    setNotice(null);
+    setSaveStatus("idle");
+  }
+
+  function handleBranchDropped(count: number) {
+    setNotice({
+      kind: "info",
+      text: `Сетка перестроена под новую площадку: сброшено отметок за 7-ю пару — ${count}.`,
+    });
+  }
+
   async function handleSave() {
-    if (!workspace || !currentWish || saving) return;
+    if (!workspace || !selection || !draft || saving) return;
+    const validation = validateDraft(draft, selection, editingNew);
+    if (Object.keys(validation).length > 0) {
+      setErrors(validation);
+      setSaveStatus("idle");
+      setNotice({
+        kind: "error",
+        text:
+          validation.cannotReason ??
+          validation.capacity ??
+          validation.identity ??
+          "Проверьте заполнение анкеты.",
+      });
+      window.requestAnimationFrame(() => {
+        const targetId = validation.cannotReason
+          ? "wish-cannot-reason"
+          : validation.capacity
+            ? "wish-capacity"
+            : "wish-branch";
+        document.getElementById(targetId)?.focus();
+      });
+      return;
+    }
+
+    setErrors({});
     setSaveStatus("saving");
     setNotice(null);
+    const payload = buildWishPayload(selection, draft);
     try {
-      const saved = await saveWish(currentWish);
-      setWorkspace((current) =>
-        current
-          ? {
-              ...current,
-              wishes: current.wishes.map((item) => (item.id === saved.id ? saved : item)),
-            }
-          : current,
-      );
+      const saved = await saveWish(currentWish?.id ?? null, payload, workspace.semesterId);
+      setWorkspace((current) => {
+        if (!current) return current;
+        const exists = current.wishes.some((item) => item.id === saved.id);
+        return {
+          ...current,
+          wishes: exists
+            ? current.wishes.map((item) => (item.id === saved.id ? saved : item))
+            : [...current.wishes, saved],
+        };
+      });
+      const savedDraft = createDraftFromWish(saved);
+      setDraft(savedDraft);
+      setBaseSignature(draftSignature(savedDraft));
+      setCreateMode(false);
       setSaveStatus("saved");
       setNotice({
         kind: "success",
-        text: "Анкета сохранена. Данные останутся при повторном открытии.",
+        text: "Анкета сохранена. Значения останутся при повторном открытии анкеты.",
       });
     } catch (error: unknown) {
       setSaveStatus("error");
@@ -205,6 +362,24 @@ export function TeachersPage() {
           >
             ×
           </button>
+        </div>
+      )}
+
+      {pendingSelection && (
+        <div className="notice info teacher-guard" role="alert">
+          <span className="notice-symbol">!</span>
+          <span>
+            В текущей анкете есть несохранённые изменения. Перейти к «{pendingSelection.discipline} ·{" "}
+            {displayLessonType(pendingSelection.lessonType)}»?
+          </span>
+          <div className="teacher-guard-actions">
+            <button type="button" className="notice-action" onClick={() => commitSelection(pendingSelection)}>
+              Перейти без сохранения
+            </button>
+            <button type="button" className="notice-action" onClick={() => setPendingSelection(null)}>
+              Остаться
+            </button>
+          </div>
         </div>
       )}
 
@@ -312,94 +487,56 @@ export function TeachersPage() {
           </section>
 
           <div className="teacher-workspace">
-            {currentWish ? (
+            {(currentWish || (editingNew && draft)) && draft ? (
               <section className="teacher-questionnaire-card" aria-label="Открытая анкета">
                 <div className="teacher-card-head">
                   <div>
-                    <h2>{currentWish.discipline}</h2>
-                    <p>
-                      {currentWish.teacher} · {displayLessonType(currentWish.lesson_type)}
-                    </p>
+                    <h2>{currentWish?.discipline ?? selection.discipline}</h2>
+                    <div className="teacher-head-meta">
+                      <span>
+                        <strong>Источник:</strong>{" "}
+                        {currentWish ? displaySource(currentWish.source) : "появится после сохранения"}
+                      </span>
+                      <span>
+                        <strong>Последнее сохранение:</strong>{" "}
+                        {currentWish ? formatTimestamp(currentWish.updated_at) : "—"}
+                      </span>
+                    </div>
                   </div>
-                  <span className="teacher-status-badge">Анкета найдена</span>
+                  <span className="teacher-status-badge">
+                    {editingNew ? "Новая анкета" : "Анкета найдена"}
+                  </span>
                 </div>
 
-                <dl className="teacher-meta-grid">
-                  <div className="teacher-meta-item">
-                    <dt>Группы</dt>
-                    <dd>{currentWish.groups.length ? currentWish.groups.join(", ") : "Не указаны"}</dd>
-                  </div>
-                  <div className="teacher-meta-item">
-                    <dt>Филиал</dt>
-                    <dd>{currentWish.branch || "Не указан"}</dd>
-                  </div>
-                  <div className="teacher-meta-item">
-                    <dt>Источник</dt>
-                    <dd>{displaySource(currentWish.source)}</dd>
-                  </div>
-                  <div className="teacher-meta-item">
-                    <dt>Последнее сохранение</dt>
-                    <dd>{formatTimestamp(currentWish.updated_at)}</dd>
-                  </div>
-                </dl>
-
-                {(currentWish.notes || currentWish.cannot_reason) && (
-                  <div className="teacher-preview-grid">
-                    {currentWish.cannot_reason && (
-                      <div className="teacher-preview-block">
-                        <span>Причина запрета времени</span>
-                        <p>{currentWish.cannot_reason}</p>
-                      </div>
-                    )}
-                    {currentWish.notes && (
-                      <div className="teacher-preview-block">
-                        <span>Заметки для составителя</span>
-                        <p>{currentWish.notes}</p>
-                      </div>
-                    )}
-                  </div>
-                )}
-
-                <div className="teacher-form-placeholder">
-                  Анкета открыта. Редактирование пожеланий по времени, аудитории, оснащению и заметкам появится на
-                  следующем этапе.
-                </div>
-
-                <div className="form-footer">
-                  <div className="readiness">
-                    <span className={`readiness-mark ${saveStatus === "saved" ? "ready" : ""}`}>
-                      {saveStatus === "saved" ? "✓" : "○"}
-                    </span>
-                    <span>
-                      <strong>
-                        {saveStatus === "saved"
-                          ? "Анкета сохранена"
-                          : saveStatus === "error"
-                            ? "Сохранение не удалось"
-                            : saveStatus === "saving"
-                              ? "Сохраняем анкету"
-                              : "Анкета открыта"}
-                      </strong>
-                    </span>
-                  </div>
-                  <button
-                    type="button"
-                    className="primary-button"
-                    disabled={saving}
-                    onClick={handleSave}
-                  >
-                    {saving ? (
-                      <>
-                        <span className="spinner" />
-                        Сохраняем…
-                      </>
-                    ) : (
-                      <>
-                        Сохранить анкету <span>→</span>
-                      </>
-                    )}
-                  </button>
-                </div>
+                <QuestionnaireEditor
+                  draft={draft}
+                  isNew={editingNew}
+                  disabled={saving}
+                  dirty={dirty}
+                  saveStatus={saveStatus}
+                  errors={errors}
+                  equipmentOptions={equipmentOptions}
+                  onChange={(next) => {
+                    setDraft(next);
+                    setErrors((current) => {
+                      if (!Object.keys(current).length) return current;
+                      const updated = { ...current };
+                      if (
+                        updated.cannotReason &&
+                        (countBlockedSlots(next) === 0 || next.cannotReason.trim())
+                      ) {
+                        delete updated.cannotReason;
+                      }
+                      if (updated.capacity && /^\d*$/.test(next.capacity.trim())) delete updated.capacity;
+                      return updated;
+                    });
+                    setSaveStatus((current) => (current === "saved" || current === "error" ? "idle" : current));
+                  }}
+                  onBranchDropped={handleBranchDropped}
+                  onReset={handleReset}
+                  onCancelCreate={handleCancelCreate}
+                  onSave={handleSave}
+                />
               </section>
             ) : (
               <section className="teacher-questionnaire-card" aria-live="polite">
@@ -410,7 +547,15 @@ export function TeachersPage() {
                     Для сочетания «{selection.teacher} · {selection.discipline} ·{" "}
                     {displayLessonType(selection.lessonType)}» в семестре «{workspace.semesterName}» ещё нет анкеты.
                   </p>
-                  <small>Выбери другую связку или создай анкету после подключения редактирования.</small>
+                  <small>Создайте новую анкету — она появится в списке после сохранения.</small>
+                  <button
+                    type="button"
+                    className="primary-button teacher-create-button"
+                    disabled={!selection.teacher || !selection.discipline || !selection.lessonType}
+                    onClick={handleCreate}
+                  >
+                    Создать анкету <span>+</span>
+                  </button>
                 </div>
               </section>
             )}

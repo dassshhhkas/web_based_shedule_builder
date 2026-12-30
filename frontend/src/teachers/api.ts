@@ -1,7 +1,8 @@
 import { API_BASE, getActiveSemester, getSemesters, readError, USE_MOCK_API } from "../api";
 import { mockCatalog, mockWishes } from "../mocks/teachersWeek1";
-import type { CatalogResponse, Semester, WishEntry, WishListResponse } from "../types";
+import type { CatalogResponse, Semester, WishEntry, WishListResponse, WishPayload } from "../types";
 import type { TeacherWorkspace } from "./model";
+import { normalizeWishEntry } from "./wishModel";
 
 const MOCK_STORAGE_KEY = "ienim.teacher-wishes.v1";
 const MOCK_DELAY_MS = 350;
@@ -72,13 +73,7 @@ async function fetchWishes(semesterId: string): Promise<{ data: WishEntry[]; sou
   const items = Array.isArray(body.items) ? body.items : [];
   return {
     source: "api",
-    data: items.map((item) => ({
-      ...item,
-      groups: Array.isArray(item.groups) ? item.groups : [],
-      equipment: Array.isArray(item.equipment) ? item.equipment : [],
-      grid: item.grid && typeof item.grid === "object" ? item.grid : {},
-      branch: item.branch || "",
-    })),
+    data: items.map((item) => normalizeWishEntry(item)),
   };
 }
 
@@ -115,37 +110,45 @@ export async function loadTeacherWorkspace(): Promise<TeacherWorkspace> {
   };
 }
 
-function wishPayload(entry: WishEntry) {
-  return {
-    teacher: entry.teacher,
-    discipline: entry.discipline,
-    lesson_type: entry.lesson_type,
-    groups: entry.groups,
-    fixed_room: entry.fixed_room ?? null,
-    room_campus: entry.room_campus ?? null,
-    room_type: entry.room_type ?? null,
-    capacity: entry.capacity ?? null,
-    equipment: entry.equipment,
-    grid: entry.grid,
-    branch: entry.branch,
-    cannot_reason: entry.cannot_reason ?? "",
-    notes: entry.notes ?? "",
-  };
+function saveErrorMessage(status: number, detail: string): string {
+  if (status === 404) {
+    return "Анкета или семестр не найдены на сервере. Обновите страницу и попробуйте снова.";
+  }
+  if (status === 409) {
+    return "Анкета для этой связки преподавателя, дисциплины и типа занятия уже существует.";
+  }
+  if (status === 422) {
+    return `Сервер отклонил данные анкеты: ${detail}`;
+  }
+  if (status === 400) {
+    return `Некорректный запрос: ${detail}`;
+  }
+  return detail || "Не удалось сохранить анкету.";
 }
 
-export async function saveWish(entry: WishEntry): Promise<WishEntry> {
+export async function saveWish(
+  entryId: string | null,
+  payload: WishPayload,
+  semesterId: string,
+): Promise<WishEntry> {
   if (USE_MOCK_API) {
     await delay(MOCK_DELAY_MS);
-    const saved: WishEntry = {
-      ...entry,
-      source: entry.source || "website",
-      updated_at: new Date().toISOString(),
-    };
+    const now = new Date().toISOString();
+    const stored = readMockWishes();
+    const existing = entryId ? stored.find((item) => item.id === entryId) : undefined;
+    const id = entryId ?? `wish-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+    const saved = normalizeWishEntry({
+      id,
+      semester_id: existing?.semester_id || semesterId,
+      ...payload,
+      source: "website",
+      created_at: existing?.created_at || now,
+      updated_at: now,
+    });
+    const next = existing
+      ? stored.map((item) => (item.id === saved.id ? saved : item))
+      : [...stored, saved];
     try {
-      const stored = readMockWishes();
-      const next = stored.some((item) => item.id === saved.id)
-        ? stored.map((item) => (item.id === saved.id ? saved : item))
-        : [...stored, saved];
       window.localStorage.setItem(MOCK_STORAGE_KEY, JSON.stringify(next));
     } catch {
       throw new Error("Не удалось сохранить анкету в локальном хранилище браузера.");
@@ -153,11 +156,16 @@ export async function saveWish(entry: WishEntry): Promise<WishEntry> {
     return saved;
   }
 
-  const response = await fetch(`${API_BASE}/wishes/${encodeURIComponent(entry.id)}`, {
-    method: "PUT",
+  const url = entryId
+    ? `${API_BASE}/wishes/${encodeURIComponent(entryId)}`
+    : `${API_BASE}/wishes`;
+  const response = await fetch(url, {
+    method: entryId ? "PUT" : "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ ...wishPayload(entry), semester_id: entry.semester_id }),
+    body: JSON.stringify({ ...payload, semester_id: semesterId }),
   });
-  if (!response.ok) throw new Error(await readError(response));
-  return (await response.json()) as WishEntry;
+  if (!response.ok) {
+    throw new Error(saveErrorMessage(response.status, await readError(response)));
+  }
+  return normalizeWishEntry((await response.json()) as WishEntry);
 }

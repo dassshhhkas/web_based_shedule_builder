@@ -90,4 +90,58 @@
 .teacher-nav-empty{border:1px dashed #dfe4ee;border-radius:9px;padding:11px;color:#8b94a6;font-size:10px;line-height:1.45}
 @media(max-width:1100px){.teacher-select-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.teacher-select-grid .teacher-field:first-child{grid-column:1/-1}}
 @media(max-width:980px){.teacher-workspace{grid-template-columns:1fr}.teacher-nav-list{max-height:none}}
-@media(max-width:700px){.teacher-select-grid{grid-template-columns:1fr}.teacher-select-grid .teacher-field:first-child{grid-column:auto}.teacher-questionnaire-card{padding:16px 13px}.teacher-card-head{flex-direction:column}.teacher-meta-grid{grid-template-columns:1fr}.teacher-type-button{flex:1}.teacher-picker-card .section-heading-row{flex-direction:column}.notice-action{margin-left:0}}
+@media(max-width:700px){.teacher-select-grid{grid-template-columns:1fr}.teacher-select-grid .teacher-field:first-child{grid-column:auto}.teacher-questionnaire-card{padding:16px 13px}.teacher-card-head{flex-direction:column}.teacher-meta-grid{grid-template-columns:1fr}.teacher-type-button{flex:1}.teacher-picker-card .section-heading-row{flex-direction:column}.notice-action{margin-left:0}}.teacher-create-button{margin-top:16px}
+.teacher-guard{flex-wrap:wrap}
+.teacher-guard-actions{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
+.wish-form{display:grid;gap:14px}
+.wish-section{border:1px solid #edf0f5;border-radius:11px;padding:16px;background:#fff;min-width:0}
+.wish-branch-section{background:#fafbff;border-color:#e3e9fb}
+.wish-section-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px}
+.wish-section-head h3{font:750 12px Manrope,sans-serif;color:#2d3548;margin:0 0 4px}
+.wish-section-head p{font-size:10px;color:#8b94a6;margin:0;line-height:1.45}
+.wish-branch-field{max-width:420px}
+.wish-legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin-bottom:10px}
+.wish-legend-item{display:inline-flex;align-items:center;gap:6px;font-size:9px;color:#657086;font-weight:700}
+.wish-legend-item i{width:19px;height:19px;border-radius:6px;display:grid;place-items:center;font-style:normal;font-size:10px;font-weight:800;border:1px solid transparent}
+.wish-legend-item.slot-можно i,.wish-slot.slot-можно{background:#e8f7f1;color:#16805f;border-color:#bfe7d6}
+.wish-legend-item.slot-нежелательно i,.wish-slot.slot-нежелательно{background:#fff6df;color:#9a6a18;border-color:#f0dca8}
+.wish-legend-item.slot-нельзя i,.wish-slot.slot-нельзя{background:#fff0f1;color:#b33a4d;border-color:#f0c7ce}
+.wish-grid-scroll{overflow:auto;max-width:100%;border:1px solid #edf0f5;border-radius:9px;background:#fbfcff}
+.wish-grid{border-collapse:separate;border-spacing:5px;width:max-content;min-width:100%}
+.wish-grid th{font-size:9px;color:#7d88a0;font-weight:700;text-align:center;white-space:nowrap;padding:2px 4px}
+.wish-grid thead th{padding-top:7px}
+.wish-grid tbody th{text-align:left;position:sticky;left:0;background:#fbfcff;z-index:1;padding:0 8px 0 8px;color:#455067;font-size:10px;min-width:112px}
+.wish-grid td{text-align:center;padding:0}
+.wish-slot{width:38px;height:32px;border-radius:8px;border:1px solid transparent;font-size:13px;font-weight:800;line-height:1;transition:transform .12s,filter .12s}
+.wish-slot:hover:not(:disabled){filter:brightness(.97);transform:translateY(-1px)}
+.wish-slot:focus-visible{outline:2px solid #4b61e4;outline-offset:2px}
+.wish-reason-field{margin-top:14px}
+.wish-input{width:100%;min-height:39px;border:1px solid #dfe4ed;border-radius:8px;background:#fff;padding:0 11px;color:#394359;font:inherit;font-size:11px;outline:none}
+textarea.wish-input{min-height:88px;padding:9px 11px;line-height:1.45;resize:vertical}
+.wish-input:focus{border-color:#7485ec;box-shadow:0 0 0 3px #eef0ff}
+.wish-input.has-error{border-color:#dc8f9b;background:#fffafb}
+.wish-input:disabled{background:#f8f9fb;color:#9aa2b2}
+.wish-field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.wish-field-grid .teacher-field .select-wrap{width:100%}
+.wish-readonly{display:flex;align-items:center;min-height:39px;border:1px solid #e4e8f0;border-radius:8px;background:#f7f8fb;padding:0 11px;color:#455067;font-size:11px;font-weight:600}
+.wish-equipment-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.wish-equipment-card{display:flex;align-items:center;gap:8px;border:1px solid #e6eaf1;border-radius:9px;background:#fff;padding:10px 11px;color:#4b5870;font-size:10px;font-weight:600;cursor:pointer;transition:border-color .15s,background .15s}
+.wish-equipment-card:hover{border-color:#cbd5f7}
+.wish-equipment-card.checked{border-color:#b9c5fb;background:#f2f4ff;color:#3f58dc}
+.wish-equipment-card:focus-within{outline:2px solid #4b61e4;outline-offset:2px}
+.wish-equipment-card input{width:14px;height:14px;margin:0;accent-color:#4b61e4;flex:none}
+.wish-saved-summary{border:1px solid #edf0f5;border-radius:9px;background:#fafbfe;padding:10px 12px;color:#7b8496;font-size:10px;line-height:1.5}
+.wish-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px}
+.wish-actions .ghost-button{height:38px;font-size:10px}
+@media(max-width:900px){.wish-equipment-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.wish-section{padding:12px}.wish-field-grid,.wish-equipment-grid{grid-template-columns:1fr}.wish-actions{width:100%;justify-content:flex-start}.wish-actions .primary-button{flex:1;min-width:190px}.teacher-guard-actions{margin-left:0}.wish-grid tbody th{min-width:96px}}
+.teacher-head-meta{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:5px;color:#80899b;font-size:10px;line-height:1.45}
+.teacher-head-meta strong{color:#59647a;font-weight:700}
+.wish-group-chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px}
+.wish-group-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid #cbd5f7;border-radius:999px;background:#f2f4ff;color:#3f58dc;padding:4px 6px 4px 10px;font-size:10px;font-weight:700}
+.wish-group-chip button{width:18px;height:18px;border:0;border-radius:50%;background:#dfe5ff;color:#4a5fb7;font-size:13px;line-height:1;display:grid;place-items:center;padding:0}
+.wish-group-chip button:hover:not(:disabled){background:#cbd5fb}
+.wish-group-add{display:flex;align-items:center;gap:8px}
+.wish-group-add .wish-input{flex:1;min-width:0}
+.wish-group-add-button{height:39px;flex:none}
+@media(max-width:700px){.wish-group-add{align-items:stretch;flex-direction:column}.wish-group-add-button{width:100%}}
