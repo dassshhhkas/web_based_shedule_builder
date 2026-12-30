@@ -18,7 +18,7 @@ app = FastAPI(
     version="0.1.0",
     description=(
         "Web MVP API for the IENIM schedule builder. "
-        "Week 1 covers catalog, wish import/read, background runs and board read endpoints."
+        "Semester questionnaires, background runs, downloads and manual schedule placement."
     ),
 )
 

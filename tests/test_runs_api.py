@@ -255,6 +255,7 @@ def test_solver_error_marks_run_failed_and_removes_artifacts(
         assert run.schedule_xlsx_path is None
         assert not Path(run.run_dir).exists()
 
+    assert client.get("/api/semesters/semester-1/files").json()["total"] == 0
     assert client.get(f"/api/runs/{run_id}/status").json()["status"] == "failed"
     assert client.get(f"/api/runs/{run_id}/artifacts/result.json").status_code == 404
     assert client.get(f"/api/runs/{run_id}/artifacts/schedule.xlsx").status_code == 404
@@ -360,6 +361,7 @@ def test_enqueue_failure_marks_run_failed_and_removes_directory(api_client, monk
         },
     )
     assert response.status_code == 503
+    assert client.get("/api/semesters/semester-1/files").json()["total"] == 0
     with sessions() as db:
         run = db.scalar(select(Run).order_by(Run.created_at.desc()))
         assert run is not None
@@ -402,3 +404,42 @@ def test_worker_failure_marks_failed_and_removes_directory(api_client, monkeypat
         assert run.result_json_path is None
         assert run.schedule_xlsx_path is None
         assert not run_dir.exists()
+
+
+def test_semester_snapshot_and_run_file_registry(api_client, monkeypatch):
+    from openpyxl import load_workbook
+
+    client, sessions = api_client
+
+    async def pool(_settings):
+        return InlineQueue()
+
+    monkeypatch.setattr("backend.app.api.runs.create_pool", pool)
+    monkeypatch.setattr("backend.app.worker.run_pipeline", _make_fake_pipeline())
+    data = {"semester_id": "semester-1", "use_semester_wishes": "true"}
+    files = _upload_files()
+    assert client.post("/api/runs", data=data, files=files).status_code == 422
+    del files["wishes_file"]
+    assert client.post("/api/runs", data=data, files=files).status_code == 422
+    with sessions() as db:
+        db.add(Semester(id="other", name="Other semester"))
+        db.commit()
+    for semester, teacher in (("other", "Другой А.А."), ("semester-1", "Тестов Б.Б.")):
+        response = client.post("/api/wishes", json={
+            "semester_id": semester, "teacher": teacher, "discipline": "Физика",
+            "lesson_type": "лекция", "notes": "Проверка экспорта",
+        })
+        assert response.status_code == 201, response.text
+    response = client.post("/api/runs", data=data, files=files)
+    assert response.status_code == 201, response.text
+    run_id = response.json()["run_id"]
+    rows = client.get("/api/semesters/semester-1/files", params={"run_id": run_id}).json()["items"]
+    by_kind = {item["kind"]: item for item in rows}
+    assert len(rows) == 6
+    assert set(by_kind) == {"courses", "rooms", "wishes", "data_json", "result_json", "schedule_xlsx"}
+    for row in rows:
+        assert row["size_bytes"] == Path(row["stored_path"]).stat().st_size
+    book = load_workbook(by_kind["wishes"]["stored_path"], read_only=True)
+    assert [r[0] for r in book["Анкета"].iter_rows(min_row=2, values_only=True)] == ["Тестов Б.Б."]
+    book.close()
+    assert client.get("/api/semesters/other/files").json()["total"] == 0

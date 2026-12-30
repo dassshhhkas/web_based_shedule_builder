@@ -10,12 +10,15 @@ from arq.connections import RedisSettings
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, UploadFile
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
+from starlette.concurrency import run_in_threadpool
 from starlette.responses import FileResponse
 
+from .. import storage
 from ..config import settings
 from ..db import get_db
 from ..models import Run, Semester
 from ..schemas import RunCreateOut, RunListOut, RunOut
+from .wishes import XLSX_MEDIA_TYPE, semester_wishes_xlsx
 
 router = APIRouter(prefix="/runs", tags=["runs"])
 
@@ -25,7 +28,8 @@ async def create_run(
     semester_id: str = Form(...),
     courses_file: UploadFile = File(..., description="courses.xlsx"),
     rooms_file: UploadFile = File(..., description="rooms.xlsx"),
-    wishes_file: UploadFile = File(..., description="teacher wishes xlsx/json"),
+    wishes_file: UploadFile | None = File(None, description="Teacher wishes Excel"),
+    use_semester_wishes: bool = Form(False),
     pe_file: UploadFile | None = File(None, description="physical-education.xlsx (optional)"),
     strategy: str = Form("two_phase"),
     max_time_sec: float = Form(900.0),
@@ -45,6 +49,11 @@ async def create_run(
     ):
         raise HTTPException(status_code=400, detail="schedule_path must stay inside the run directory")
 
+    if use_semester_wishes == (wishes_file is not None):
+        raise HTTPException(422, "Выберите один источник анкет — Excel или анкеты семестра.")
+    snapshot = None
+    if use_semester_wishes:
+        snapshot = await run_in_threadpool(semester_wishes_xlsx, db, semester_id, require_entries=True)
     run_id = uuid4().hex
     run_dir = settings.storage_dir / "runs" / run_id
     inputs_dir = run_dir / "inputs"
@@ -57,7 +66,7 @@ async def create_run(
         parse_room_occupancy=parse_room_occupancy,
         courses_name=courses_file.filename or "courses.xlsx",
         rooms_name=rooms_file.filename or "rooms.xlsx",
-        desires_name=wishes_file.filename or "wishes.xlsx",
+        desires_name=(wishes_file.filename or "wishes.xlsx") if wishes_file else "semester-wishes.xlsx",
         pe_name=(pe_file.filename if pe_file else None),
         run_dir=str(run_dir),
         schedule_xlsx_path=str(run_dir.joinpath(*relative_schedule_path.parts)),
@@ -65,15 +74,26 @@ async def create_run(
 
     try:
         inputs_dir.mkdir(parents=True, exist_ok=False)
-        for upload, filename in (
-            (courses_file, "courses.xlsx"),
-            (rooms_file, "rooms.xlsx"),
-            (wishes_file, "wishes.xlsx"),
-            (pe_file, "physical-education.xlsx"),
-        ):
-            if upload is not None:
-                (inputs_dir / filename).write_bytes(await upload.read())
         db.add(run)
+        db.flush()
+        for upload, kind, filename, original in (
+            (courses_file, storage.KIND_COURSES, "courses.xlsx", run.courses_name),
+            (rooms_file, storage.KIND_ROOMS, "rooms.xlsx", run.rooms_name),
+            (wishes_file, storage.KIND_WISHES, "wishes.xlsx", run.desires_name),
+            (pe_file, storage.KIND_PE, "physical-education.xlsx", run.pe_name),
+        ):
+            path = inputs_dir / filename
+            if upload is not None:
+                await run_in_threadpool(path.write_bytes, await upload.read())
+            elif kind == storage.KIND_WISHES and snapshot is not None:
+                await run_in_threadpool(path.write_bytes, snapshot)
+            else:
+                continue
+            storage.record_file(
+                db, semester_id=semester_id, run_id=run_id, kind=kind, stored_path=path,
+                original_name=original, content_type=upload.content_type if upload else XLSX_MEDIA_TYPE,
+                commit=False,
+            )
         db.commit()
         pool = await create_pool(RedisSettings.from_dsn(settings.redis_url))
         try:
@@ -88,6 +108,7 @@ async def create_run(
     except Exception as exc:
         db.rollback()
         shutil.rmtree(run_dir, ignore_errors=True)
+        storage.clear_run_files(db, run_id)
         existing = db.get(Run, run_id)
         if existing is None:
             run.status = "failed"

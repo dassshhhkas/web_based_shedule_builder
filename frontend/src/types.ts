@@ -21,7 +21,7 @@ export interface RunUpload {
   semesterId: string;
   coursesFile: File;
   roomsFile: File;
-  wishesFile: File;
+  wishesFile: File | null;
   peFile?: File | null;
 }
 

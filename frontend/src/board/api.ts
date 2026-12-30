@@ -147,8 +147,9 @@ export async function getBoard(runId: string): Promise<ApiResult<BoardViewModel>
   };
 }
 
-export async function checkPlacement(runId: string, payload: BoardCheckRequest): Promise<BoardCheckResponse> {
-  const response = await fetch(`${API_BASE}/board/${encodeURIComponent(runId)}/check`, {
+export async function requestPlacement(runId: string, payload: BoardCheckRequest, action: "check" | "place"): Promise<BoardCheckResponse> {
+  const path = action === "place" ? "place?save=true" : "check";
+  const response = await fetch(`${API_BASE}/board/${encodeURIComponent(runId)}/${path}`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload),

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { getActiveSemester, getSemesters, listRuns, USE_MOCK_API } from "../api";
-import { checkPlacement, getBoard, unplacedInstanceId } from "../board/api";
+import { requestPlacement, getBoard, unplacedInstanceId } from "../board/api";
 import {
   EMPTY_FILTERS,
   SLOT_TIMES,
@@ -43,6 +43,8 @@ export function BoardPage() {
   const [selectedUnplaced, setSelectedUnplaced] = useState<UnplacedLesson | null>(null);
   const [selectedSlot, setSelectedSlot] = useState<BoardSlotSelection | null>(null);
   const [roomId, setRoomId] = useState("");
+  const [placing, setPlacing] = useState(false);
+  const [placementNotice, setPlacementNotice] = useState("");
   const [checking, setChecking] = useState(false);
   const [checkError, setCheckError] = useState("");
   const [checkResult, setCheckResult] = useState<BoardCheckResponse | null>(null);
@@ -88,6 +90,7 @@ export function BoardPage() {
     setLoading(true);
     setError("");
     setBoard(null);
+    setPlacementNotice("");
     setSelectedUnplaced(null);
     setSelectedSlot(null);
     setRoomId("");
@@ -106,8 +109,9 @@ export function BoardPage() {
       .then(({ data }) => {
         if (!mounted) return;
         setBoard(data);
-        if (data.filters.groups[0]) {
-          setFilters((current) => ({ ...current, group_id: data.filters.groups[0] }));
+        const initialGroup = data.unplaced.find(item => item.group_ids.length)?.group_ids[0] ?? data.filters.groups[0];
+        if (initialGroup) {
+          setFilters((current) => ({ ...current, group_id: initialGroup }));
         }
       })
       .catch((reason: unknown) => {
@@ -132,20 +136,23 @@ export function BoardPage() {
   const rooms = board?.available_rooms?.length ? board.available_rooms : (board?.filters.rooms ?? []);
   const selectedInstanceId = selectedUnplaced ? unplacedInstanceId(selectedUnplaced) : "";
 
+  const target = useMemo(() => selectedInstanceId && selectedSlot && roomId ? {
+    instance_id: selectedInstanceId,
+    day: selectedSlot.day,
+    slot_index: selectedSlot.slot,
+    room_id: roomId,
+  } : null, [selectedInstanceId, selectedSlot, roomId]);
+
   useEffect(() => {
-    if (!board || USE_MOCK_API || !selectedInstanceId || !selectedSlot || !roomId) {
-      setCheckResult(null);
+    setCheckResult(null);
+    if (!board || USE_MOCK_API || !target) {
+      setChecking(false);
       return;
     }
     let mounted = true;
-    setChecking(true);
     setCheckError("");
-    checkPlacement(board.run_id, {
-      instance_id: selectedInstanceId,
-      day: selectedSlot.day,
-      slot_index: selectedSlot.slot,
-      room_id: roomId,
-    })
+    setChecking(true);
+    requestPlacement(board.run_id, target, "check")
       .then((result) => {
         if (mounted) setCheckResult(result);
       })
@@ -158,13 +165,50 @@ export function BoardPage() {
         if (mounted) setChecking(false);
       });
     return () => { mounted = false; };
-  }, [board, selectedInstanceId, selectedSlot, roomId]);
+  }, [board, target]);
+
+  async function confirmPlacement() {
+    if (!board || !target || !checkResult?.ok || checking || placing) return;
+    setPlacing(true);
+    setCheckError("");
+    try {
+      const result = await requestPlacement(board.run_id, target, "place");
+      if (!result.ok) {
+        setCheckResult(result);
+        return;
+      }
+      setSelectedUnplaced(null);
+      setSelectedSlot(null);
+      setRoomId("");
+      setPlacementNotice("Занятие размещено. Расписание и файлы обновлены.");
+      setFilters({ ...EMPTY_FILTERS, group_id: selectedSlot?.group_id || "" });
+      try {
+        const { data } = await getBoard(board.run_id);
+        setBoard(data);
+        setRuns(current => current.map(run => run.id === data.run_id
+          ? { ...run, lessons_count: data.lessons.filter(item => !item.is_preassigned).length }
+          : run));
+      } catch {
+        setBoard(null);
+        setError("Занятие сохранено. Обновите страницу для загрузки новой сетки.");
+      }
+    } catch (reason) {
+      setCheckError(reason instanceof Error ? reason.message : "Не удалось разместить занятие.");
+    } finally {
+      setPlacing(false);
+    }
+  }
 
   function updateFilter<K extends keyof BoardFilters>(key: K, value: BoardFilters[K]) {
+    setSelectedSlot(null);
+    setCheckError("");
+    if (key === "group_id") setSelectedUnplaced(null);
     setFilters((current) => ({ ...current, [key]: value }));
   }
 
   function selectUnplaced(item: UnplacedLesson) {
+    setPlacementNotice("");
+    setSelectedSlot(null);
     setSelectedUnplaced(item);
     setCheckResult(null);
     setCheckError("");
@@ -174,6 +218,11 @@ export function BoardPage() {
   }
 
   function selectSlot(selection: BoardSlotSelection) {
+    if (selectedUnplaced?.group_ids.length && !selectedUnplaced.group_ids.includes(selection.group_id)) {
+      setSelectedSlot(null);
+      setCheckError("Выберите ячейку группы этого занятия.");
+      return;
+    }
     setSelectedSlot(selection);
     setCheckResult(null);
     setCheckError("");
@@ -203,6 +252,7 @@ export function BoardPage() {
           <label>
             Прогон
             <select
+              disabled={placing}
               value={runId}
               onChange={(event) => { window.location.hash = boardHash(event.target.value); }}
             >
@@ -221,7 +271,8 @@ export function BoardPage() {
 
       {board && (
         <>
-          <section className="board-filters" aria-label="Фильтры сетки">
+          {placementNotice && <div className="notice success" role="status">{placementNotice}</div>}
+          <section className="board-filters" inert={placing} aria-label="Фильтры сетки">
             <label>
               Группа
               <select value={filters.group_id} onChange={(event) => updateFilter("group_id", event.target.value)}>
@@ -253,7 +304,12 @@ export function BoardPage() {
             <button
               type="button"
               className="ghost-button"
-              onClick={() => setFilters({ ...EMPTY_FILTERS, group_id: board.filters.groups[0] || "" })}
+              onClick={() => {
+                setSelectedSlot(null);
+                setSelectedUnplaced(null);
+                setCheckError("");
+                setFilters({ ...EMPTY_FILTERS, group_id: board.filters.groups[0] || "" });
+              }}
             >
               Сбросить
             </button>
@@ -266,7 +322,7 @@ export function BoardPage() {
             <span>{board.status}</span>
           </div>
 
-          <section className="placement-panel" aria-label="Проверка места для непоставленного занятия">
+          <section className="placement-panel" inert={placing} aria-label="Проверка места для непоставленного занятия">
             <div>
               <strong>Непоставленное занятие</strong>
               <p>{selectedUnplaced ? selectedUnplaced.name : "Выберите занятие в списке справа."}</p>
@@ -281,7 +337,7 @@ export function BoardPage() {
             </div>
             <label>
               Аудитория
-              <select value={roomId} onChange={(event) => { setRoomId(event.target.value); setCheckResult(null); }}>
+              <select value={roomId} onChange={(event) => { setRoomId(event.target.value); setCheckResult(null); setCheckError(""); }}>
                 <option value="">Выберите аудиторию</option>
                 {rooms.map((room) => <option key={room} value={room}>{displayRoom(room)}</option>)}
               </select>
@@ -310,10 +366,14 @@ export function BoardPage() {
                   </ul>
                 )}
               </div>
+              {checkResult.ok && <button type="button" className="primary-button"
+                disabled={checking || placing || !target} onClick={confirmPlacement}>
+                {placing ? "Сохраняем…" : "Разместить занятие"}
+              </button>}
             </div>
           )}
 
-          <div className="board-layout">
+          <div className="board-layout" inert={placing}>
             <section className="board-grid-card" aria-label="Сетка расписания">
               <div className="board-grid-scroll">
                 <ScheduleGrid

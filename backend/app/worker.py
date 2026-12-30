@@ -10,6 +10,7 @@ from arq.connections import RedisSettings
 
 from app.pipeline import run_pipeline
 
+from . import storage
 from .config import settings
 from .db import SessionLocal
 from .models import Run
@@ -26,6 +27,8 @@ def _update_run(run_id: str, **values: Any) -> bool:
         run = db.get(Run, run_id)
         if run is None:
             return False
+        if values.get("status") == "failed":
+            storage.clear_run_files(db, run_id)
         for key, value in values.items():
             setattr(run, key, value)
         db.commit()
@@ -87,9 +90,9 @@ def _prepare_run(run_id: str) -> tuple[Path, dict[str, Any]] | None:
             "strategy": run.strategy,
             "max_time": run.max_time_sec,
             "parse_room_occupancy": run.parse_room_occupancy,
-            "courses_name": run.courses_name or "courses.xlsx",
-            "rooms_name": run.rooms_name or "rooms.xlsx",
-            "desires_name": run.desires_name or "wishes.xlsx",
+            "courses_name": "courses.xlsx",
+            "rooms_name": "rooms.xlsx",
+            "desires_name": "wishes.xlsx",
             "schedule_relpath": str(
                 Path(run.schedule_xlsx_path or run_dir / "schedule.xlsx").resolve().relative_to(run_dir)
             ),
@@ -136,24 +139,17 @@ def _finish_run(run_id: str, run_dir: Path, result: dict[str, Any]) -> None:
         return
 
     result_path, schedule_path, data_path = _validate_artifacts(run_dir, result)
-    unplaced_count = int(meta.get("unplaced") or 0)
-    (run_dir / "success").write_text("", encoding="utf-8")
-    _update_run(
-        run_id,
-        status="done",
-        progress_message="Schedule calculation completed",
-        error_message=None,
-        lessons_count=int(meta.get("lessons") or 0),
-        warnings_count=int(meta.get("warnings") or 0),
-        unplaced_count=unplaced_count,
-        errors_count=int(meta.get("errors") or 0),
-        solve_time_sec=meta.get("solve_time_sec"),
-        is_partial=unplaced_count > 0,
-        data_json_path=str(data_path),
-        result_json_path=str(result_path),
-        schedule_xlsx_path=str(schedule_path),
-        finished_at=_utc_now(),
-    )
+    with SessionLocal() as db:
+        run = db.get(Run, run_id)
+        if run is None:
+            return
+        storage.apply_pipeline_result(db, run, {
+            "meta": meta, "run_dir": run_dir, "result_path": result_path,
+            "schedule_path": schedule_path, "data_path": data_path,
+        }, commit=False)
+        run.progress_message = "Schedule calculation completed"
+        (run_dir / "success").write_text("", encoding="utf-8")
+        db.commit()
 
 
 async def run_schedule_job(ctx: dict[str, Any], run_id: str) -> None:

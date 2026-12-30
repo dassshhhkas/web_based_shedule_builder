@@ -520,13 +520,16 @@ def _instance_lookup(source_data: dict[str, Any] | None) -> dict[str, dict[str, 
     for course in (source_data or {}).get("courses") or []:
         course_id = str(course.get("id") or "")
         for instance in course.get("instances") or []:
-            instance_id = str(instance.get("id") or "")
+            instance_id = str(instance.get("id") or instance.get("instance_id") or "")
             if not instance_id:
                 continue
             # solver uses expanded ids like c4_c4_i1_L0
-            lookup[instance_id] = {**instance, "course": course}
-            lookup[f"{course_id}_{instance_id}_L0"] = {**instance, "course": course}
-            lookup[f"{course_id}_{instance_id}"] = {**instance, "course": course}
+            source = {**instance, "course": course}
+            lookup[instance_id] = source
+            lookup[f"{course_id}_{instance_id}"] = source
+            count = int(instance.get("lessons_per_week") or course.get("lessons_per_week") or 1)
+            for index in range(count):
+                lookup[f"{course_id}_{instance_id}_L{index}"] = source
     return lookup
 
 
@@ -539,14 +542,18 @@ def build_lesson_from_unplaced(
     source_data: dict[str, Any] | None = None,
     time_slots: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
+    from mvp_1 import normalize_duration_slots
+
     entity_ids = [str(eid) for eid in (item.get("entity_ids") or []) if eid]
-    instance_id = entity_ids[0] if entity_ids else str(item.get("instance_id") or item.get("course_id") or "manual")
+    instance_id = str(
+        item.get("instance_id") or (entity_ids[0] if entity_ids else None) or item.get("course_id") or "manual"
+    )
     lookup = _instance_lookup(source_data)
     source = lookup.get(instance_id) or {}
     course = source.get("course") or {}
     semester_weeks = int(((source_data or {}).get("config") or {}).get("semester_weeks") or 16)
     week_pattern = source.get("week_pattern") or course.get("week_pattern") or {"type": "all"}
-    teachers = list(source.get("teacher_ids") or course.get("teacher_ids") or [])
+    teachers = list(source.get("teacher_ids") or course.get("teacher_ids") or item.get("teacher_ids") or [])
     if not teachers and item.get("teacher_id"):
         teachers = [item.get("teacher_id")]
     if not teachers:
@@ -562,7 +569,7 @@ def build_lesson_from_unplaced(
         "lesson_kind": source.get("lesson_kind") or source.get("lesson_type") or course.get("lesson_type"),
         "students_needed": item.get("students_needed") or source.get("students_needed") or course.get("students_needed"),
         "group_ids": list(item.get("group_ids") or source.get("group_ids") or course.get("group_ids") or []),
-        "duration_slots": int(float(source.get("duration_slots") or course.get("duration_slots") or 1)),
+        "duration_slots": normalize_duration_slots(source.get("duration_slots") or course.get("duration_slots")) or 1,
         "room_id": room_id,
         "venue_type": source.get("venue_type") or course.get("venue_type") or "room",
         "needs_physical_room": source.get("needs_physical_room", course.get("needs_physical_room", True)),
@@ -602,33 +609,40 @@ def place_unplaced(
     schedule.append(lesson)
     updated["schedule"] = schedule
 
-    entity_ids = {str(eid) for eid in (item.get("entity_ids") or []) if eid}
-    entity_ids.add(str(lesson["instance_id"]))
+    placed_id = str(lesson["instance_id"])
 
     def _keep(warning: dict[str, Any]) -> bool:
         warning_entities = {str(eid) for eid in (warning.get("entity_ids") or []) if eid}
-        if warning_entities & entity_ids:
+        if placed_id in warning_entities or str(warning.get("instance_id") or "") == placed_id:
             return False
         if str(warning.get("course_id") or "") == str(item.get("course_id") or "") and str(
             warning.get("code") or ""
         ) == "UNPLACEABLE_INSTANCE_DROPPED":
             # drop matching unplaced for same course+name when entity missing
-            if not warning_entities and str(warning.get("name") or "") == str(item.get("name") or ""):
+            if (not warning.get("instance_id") and not warning_entities
+                    and str(warning.get("name") or "") == str(item.get("name") or "")):
                 return False
         return True
 
     updated["unplaced"] = [row for row in (updated.get("unplaced") or []) if _keep(row)]
-    updated["warnings"] = [row for row in (updated.get("warnings") or []) if _keep(row)]
+    # Placement resolves only the unplaced warning, not other advice about this lesson.
+    unplaced = list(result.get("unplaced") or []) + list((result.get("warning_groups") or {}).get("unplaced") or [])
+    updated["warnings"] = [
+        row for row in (updated.get("warnings") or [])
+        if _keep(row) or (row.get("code") != "UNPLACEABLE_INSTANCE_DROPPED" and row not in unplaced)
+    ]
     groups = dict(updated.get("warning_groups") or {})
     if groups:
         groups["unplaced"] = [row for row in (groups.get("unplaced") or []) if _keep(row)]
-        groups["soft"] = [row for row in (groups.get("soft") or []) if _keep(row)]
-        groups["other"] = [row for row in (groups.get("other") or []) if _keep(row)]
         updated["warning_groups"] = groups
 
     meta = dict(updated.get("meta") or {})
     meta["lessons_count"] = len(schedule)
-    meta["unplaced_instances"] = len(updated.get("unplaced") or [])
+    meta["placed_instances"] = len(schedule)
+    meta["unplaced_instances"] = len(updated.get("unplaced") or groups.get("unplaced") or [])
+    meta["unplaced_warning_count"] = meta["unplaced_instances"]
+    if not updated["warnings"] and updated.get("status") == "SUCCESS_WITH_WARNINGS":
+        updated["status"] = "SUCCESS"
     updated["meta"] = meta
     return updated
 

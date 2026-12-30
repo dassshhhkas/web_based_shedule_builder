@@ -62,9 +62,11 @@ export function UploadPage() {
     () => semesters.find((semester) => semester.id === semesterId),
     [semesterId, semesters],
   );
-  const readyCount = Object.values(files).filter(Boolean).length;
-  const requiredCount = fileFields.filter((field) => field.required).length;
-  const validRequiredCount = fileFields.filter((field) => field.required && files[field.key]).length;
+  const [useSaved, setUseSaved] = useState(false);
+  const fields = fileFields.filter(field => !useSaved || field.key !== "wishes");
+  const readyCount = fields.filter(field => files[field.key]).length;
+  const requiredCount = fields.filter((field) => field.required).length;
+  const validRequiredCount = fields.filter((field) => field.required && files[field.key]).length;
 
   function updateFile(kind: FileKind, file: File | null) {
     setNotice(null);
@@ -86,7 +88,7 @@ export function UploadPage() {
       setNotice({ kind: "error", text: "Выбери семестр, для которого собирается расписание." });
       return false;
     }
-    const missing = fileFields.filter((field) => field.required && !files[field.key]);
+    const missing = fields.filter((field) => field.required && !files[field.key]);
     if (missing.length) {
       setNotice({ kind: "error", text: `Добавь обязательные файлы: ${missing.map((field) => field.title).join(", ")}.` });
       return false;
@@ -98,7 +100,7 @@ export function UploadPage() {
     event.preventDefault();
     setNotice(null);
     if (!validateFiles()) return;
-    if (!files.courses || !files.rooms || !files.wishes) return;
+    if (!files.courses || !files.rooms || (!useSaved && !files.wishes)) return;
 
     setSending(true);
     try {
@@ -106,7 +108,7 @@ export function UploadPage() {
         semesterId,
         coursesFile: files.courses,
         roomsFile: files.rooms,
-        wishesFile: files.wishes,
+        wishesFile: useSaved ? null : files.wishes,
         peFile: files.pe,
       });
       setNotice({ kind: "success", text: `Файлы отправлены. Прогон ${run.run_id} создан.` });
@@ -154,9 +156,19 @@ export function UploadPage() {
         <section className="section-card uploads-card" id="uploads">
           <div className="section-number">02</div>
           <div className="section-body">
-            <div className="section-heading-row"><div><h2>Входные файлы</h2><p>Загрузи таблицы Excel. Один файл на каждый раздел.</p></div><span className="file-counter">{readyCount} из 4 добавлено</span></div>
+            <div className="section-heading-row"><div><h2>Входные файлы</h2><p>Загрузи таблицы Excel. Один файл на каждый раздел.</p></div><span className="file-counter">{readyCount} из {fields.length} добавлено</span></div>
+            <label className="field-label" htmlFor="wish-source">Анкеты преподавателей</label>
+            <div className="select-wrap" style={{ marginBottom: 16 }}>
+              <select id="wish-source" value={useSaved ? "semester" : "file"} disabled={sending}
+                onChange={event => { setUseSaved(event.target.value === "semester"); setNotice(null); }}>
+                <option value="file">Загрузить файл Excel</option>
+                <option value="semester">Использовать анкеты выбранного семестра</option>
+              </select>
+              <span className="select-chevron">⌄</span>
+            </div>
+            {useSaved && <p className="notice info">При запуске в прогон попадут все сохранённые анкеты семестра «{selectedSemester?.name}». Последующие правки не изменят этот прогон.</p>}
             <div className="file-grid">
-              {fileFields.map((field) => {
+              {fields.map((field) => {
                 const file = files[field.key];
                 return <div className={`file-card ${file ? "has-file" : ""}`} key={field.key}>
                   <input

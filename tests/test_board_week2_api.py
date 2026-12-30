@@ -3,10 +3,12 @@
 from __future__ import annotations
 
 import json
+from io import BytesIO
 from contextlib import contextmanager
 from typing import Any
 
 from fastapi.testclient import TestClient
+from openpyxl import load_workbook
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy.pool import StaticPool
@@ -465,3 +467,70 @@ def test_unknown_run_lesson_and_invalid_day_are_rejected(tmp_path, monkeypatch):
         assert client.post("/api/board/run-1/check", json=payload).status_code == 404
         bad_day = {**payload, "day": "Воскресенье"}
         assert client.post("/api/board/run-1/check", json=bad_day).status_code == 422
+
+
+def test_confirm_placement_for_group_without_lessons(tmp_path, monkeypatch):
+    result = _result()
+    soft = {"code": "SOFT", "entity_ids": ["c9_i1"], "message": "Сохранить предупреждение"}
+    _add_unplaced(result, _unplaced_item(), soft=[soft])
+    with _api(tmp_path, monkeypatch, result, _source()) as (client, original):
+        url = "/api/board/run-1"
+        assert client.get(url).json()["filters"]["groups"] == ["G9"]
+        target = {"instance_id": "c9_i1", "day": "Вторник", "slot_index": 2, "room_id": "R2"}
+        assert client.post(url + "/check", json=target).json()["ok"]
+        assert client.post(url + "/place?save=true", json=target).json()["ok"]
+        board = client.get(url).json()
+        assert board["unplaced"] == []
+        assert board["lessons"][0]["instance_id"] == "c9_i1"
+        assert client.post(url + "/place?save=true", json=target).status_code == 409
+        run = client.get("/api/runs/run-1/status").json()
+        assert run["lessons_count"] == 1 and run["unplaced_count"] == 0 and not run["is_partial"]
+        artifacts = "/api/runs/run-1/artifacts/"
+        saved = client.get(artifacts + "result.json").json()
+        assert saved["warnings"] == [soft]
+        assert saved["schedule"][0]["room_id"] == "R2"
+        book = load_workbook(BytesIO(client.get(artifacts + "schedule.xlsx").content), read_only=True)
+        assert any("Химия" in str(row) and "R2" in row for row in book["Расписание"].values)
+        book.close()
+        assert json.loads(original.read_text()) == result
+        files = client.get("/api/semesters/semester-1/files").json()["items"]
+        assert {file["kind"] for file in files} == {"schedule_xlsx", "result_json"}
+
+
+def test_repeated_lesson_preserves_teacher_and_fractional_duration(tmp_path, monkeypatch):
+    result = _result([_lesson("other", teacher_ids=["T9"], group_ids=["G1"], room_id="R1", slot_index=2)])
+    source = _source()
+    source["courses"][0]["instances"][0].update(lessons_per_week=2, duration_slots=1.5)
+    item = _unplaced_item()
+    item["entity_ids"] = ["c9_c9_i1_L1"]
+    _add_unplaced(result, item)
+    with _api(tmp_path, monkeypatch, result, source) as (client, path):
+        before = path.read_bytes()
+        response = client.post("/api/board/run-1/place?save=true", json={
+            "instance_id": "c9_c9_i1_L1", "day": "Понедельник", "slot_index": 1, "room_id": "R2",
+        })
+        assert response.status_code == 200
+        assert not response.json()["ok"]
+        assert "преподаватель: T9" in response.json()["conflicts"][0]["reasons"]
+        assert path.read_bytes() == before
+        assert not list(tmp_path.glob("edit-*"))
+
+
+def test_failed_excel_export_keeps_previous_revision(tmp_path, monkeypatch):
+    result = _result()
+    _add_unplaced(result, _unplaced_item())
+
+    def unavailable(*args, **kwargs):
+        raise OSError("no space")
+
+    monkeypatch.setattr("app.schedule_board.export_result", unavailable)
+    with _api(tmp_path, monkeypatch, result, _source()) as (client, path):
+        response = client.post("/api/board/run-1/place?save=true", json={
+            "instance_id": "c9_i1", "day": "Вторник", "slot_index": 2, "room_id": "R2",
+        })
+        assert response.status_code == 500
+        assert json.loads(path.read_text()) == result
+        assert not list(tmp_path.glob("edit-*"))
+        board = client.get("/api/board/run-1").json()
+        assert board["unplaced"][0]["instance_id"] == "c9_i1"
+        assert not board["lessons"]

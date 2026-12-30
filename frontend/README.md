@@ -1,6 +1,6 @@
 # Frontend
 
-React + TypeScript + Vite. First-week dispatcher page: select a semester, choose input Excel files, validate names and sizes, and display loading/error states.
+React + TypeScript + Vite. Select a semester, edit questionnaires, start runs, track their progress and place unscheduled lessons.
 
 ## Local start
 
@@ -11,4 +11,4 @@ React + TypeScript + Vite. First-week dispatcher page: select a semester, choose
 
 By default, `.env.example` loads the active semester from `VITE_API_BASE_URL` and sends the selected Excel files to `POST /api/runs`. Set `VITE_USE_MOCK_API=true` only for a local demo without the backend.
 
-The backend must be running on port 8000. If `POST /api/runs` is still a Backend 3 stub, the page shows the server error after the upload attempt.
+The backend must be running on port 8000. Start Redis and the worker as described in [the backend guide](../backend/HOWTO.md).

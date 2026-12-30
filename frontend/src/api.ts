@@ -51,7 +51,8 @@ export async function createRun(input: RunUpload): Promise<RunCreated> {
   form.append("semester_id", input.semesterId);
   form.append("courses_file", input.coursesFile);
   form.append("rooms_file", input.roomsFile);
-  form.append("wishes_file", input.wishesFile);
+  if (input.wishesFile) form.append("wishes_file", input.wishesFile);
+  else form.append("use_semester_wishes", "true");
   if (input.peFile) form.append("pe_file", input.peFile);
   form.append("strategy", "two_phase");
   form.append("max_time_sec", "900");

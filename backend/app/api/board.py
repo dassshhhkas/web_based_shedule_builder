@@ -1,14 +1,19 @@
 from __future__ import annotations
 
 import json
+import shutil
+import tempfile
 from pathlib import Path
 from typing import Any
 
 from fastapi import APIRouter, Depends, HTTPException, Query
+from sqlalchemy import delete, update
 from sqlalchemy.orm import Session
 
+from .. import storage
 from ..db import get_db
 from ..models import Run
+from ..models_files import StoredFile
 from ..schemas import (
     BoardFiltersOut,
     BoardGridOut,
@@ -374,6 +379,10 @@ def get_board(
 
     run = _get_run(db, run_id)
     _, lessons, unplaced, meta = _board_data(run)
+    options = filter_options(lessons)
+    options["groups"] = sorted(set(options["groups"]) | {
+        str(group) for item in unplaced for group in item.get("group_ids") or [] if group
+    })
     if group_id:
         unplaced = [
             item
@@ -406,7 +415,7 @@ def get_board(
     return BoardGridOut(
         run_id=run.id,
         semester_id=run.semester_id,
-        filters=BoardFiltersOut(**filter_options(lessons)),
+        filters=BoardFiltersOut(**options),
         lessons=filtered_lessons,
         unplaced=unplaced,
         conflicts=conflicts,
@@ -478,17 +487,54 @@ def check_placement(
     )
 
 
+def _publish_placement(db: Session, run: Run, result: dict, source: dict) -> None:
+    """Publish both artifacts together by switching the run's paths in one transaction."""
+    from app.schedule_board import persist_edited_result
+
+    if run.status != "done" or not run.run_dir:
+        raise HTTPException(409, "Размещение доступно только для завершённого прогона.")
+    directory = Path(tempfile.mkdtemp(prefix="edit-", dir=run.run_dir))
+    try:
+        result_path = directory / "result.json"
+        schedule_path = directory / Path(run.schedule_xlsx_path or "schedule.xlsx").name
+        persist_edited_result(
+            result=result, result_path=result_path, schedule_path=schedule_path, source_data=source,
+        )
+        remaining = len(result.get("unplaced") or (result.get("warning_groups") or {}).get("unplaced") or [])
+        # Reject stale edits if another request published a revision during export.
+        changed = db.execute(
+            update(Run)
+            .where(Run.id == run.id, Run.result_json_path == run.result_json_path)
+            .values(
+                result_json_path=str(result_path), schedule_xlsx_path=str(schedule_path),
+                lessons_count=len(result["schedule"]), warnings_count=len(result.get("warnings") or []),
+                unplaced_count=remaining, is_partial=bool(remaining),
+            )
+        )
+        if changed.rowcount != 1:
+            raise HTTPException(409, "Расписание изменилось. Обновите сетку и повторите проверку.")
+        for kind, path in ((storage.KIND_RESULT_JSON, result_path), (storage.KIND_SCHEDULE_XLSX, schedule_path)):
+            db.execute(delete(StoredFile).where(StoredFile.run_id == run.id, StoredFile.kind == kind))
+            storage.record_file(
+                db, semester_id=run.semester_id, run_id=run.id, kind=kind, stored_path=path, commit=False,
+            )
+        db.commit()
+    except Exception as exc:
+        db.rollback()
+        shutil.rmtree(directory, ignore_errors=True)
+        if isinstance(exc, OSError):
+            raise HTTPException(500, "Ошибка записи файлов. Предыдущее расписание сохранено.") from exc
+        raise
+
+
 @router.post("/{run_id}/place", response_model=PlacementResponse)
 def place_lesson(
     run_id: str,
     payload: PlacementRequest,
+    save: bool = False,
     db: Session = Depends(get_db),
 ) -> PlacementResponse:
-    """Validate and build a placement for an unplaced lesson.
-
-    Week 2 returns the candidate lesson to the UI. Persisting the edited result
-    and rebuilding the Excel/JSON artifacts is the week 3 persistence step.
-    """
+    """Preview placement by default. With save=true publish the validated JSON and Excel."""
     run = _get_run(db, run_id)
     state = _load_board_state(run)
     instance_id = payload.instance_id
@@ -541,6 +587,8 @@ def place_lesson(
         source_data=state["source_data"],
         time_slots=state["time_slots"],
     )
+    if save:
+        _publish_placement(db, run, updated, state["source_data"])
     placed = next(
         (
             row

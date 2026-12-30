@@ -175,7 +175,10 @@ def list_wishes(
     return WishListOut(items=[_to_out(row) for row in rows], total=len(rows))
 
 
-@router.get("/export.xlsx")
+@router.get(
+    "/export.xlsx", response_class=Response,
+    responses={200: {"content": {XLSX_MEDIA_TYPE: {"schema": {"type": "string", "format": "binary"}}}}},
+)
 def export_wishes_excel(
     semester_id: str = Query(..., description="Semester ID"),
     db: Session = Depends(get_db),
@@ -183,6 +186,14 @@ def export_wishes_excel(
     if db.get(Semester, semester_id) is None:
         raise HTTPException(status_code=404, detail="Semester not found")
 
+    return Response(
+        content=semester_wishes_xlsx(db, semester_id),
+        media_type=XLSX_MEDIA_TYPE,
+        headers={"Content-Disposition": 'attachment; filename="teacher-wishes.xlsx"'},
+    )
+
+
+def semester_wishes_xlsx(db: Session, semester_id: str, *, require_entries: bool = False) -> bytes:
     from app.wishes_export import export_wishes_xlsx
     from app.wishes_store import normalize_entry
 
@@ -192,12 +203,9 @@ def export_wishes_excel(
         .order_by(WishEntry.teacher, WishEntry.discipline, WishEntry.lesson_type)
     ).all()
     entries = [normalize_entry(_raw_from_entry(row)) for row in rows]
-    payload = export_wishes_xlsx(entries)
-    return Response(
-        content=payload,
-        media_type=XLSX_MEDIA_TYPE,
-        headers={"Content-Disposition": 'attachment; filename="teacher-wishes.xlsx"'},
-    )
+    if require_entries and not entries:
+        raise HTTPException(422, "В выбранном семестре нет анкет. Заполните анкету или загрузите Excel.")
+    return export_wishes_xlsx(entries)
 
 
 @router.get("/{wish_id}", response_model=WishEntryOut)

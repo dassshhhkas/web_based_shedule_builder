@@ -20,7 +20,7 @@ import re
 from pathlib import Path
 from typing import Any
 
-from sqlalchemy import func, select
+from sqlalchemy import delete, func, select
 from sqlalchemy.orm import Session
 
 from .config import settings
@@ -332,6 +332,11 @@ def archive_semester(
 # File metadata
 # ---------------------------------------------------------------------------
 
+def clear_run_files(db: Session, run_id: str) -> None:
+    """Remove stale registry entries when a failed run directory is removed."""
+    db.execute(delete(StoredFile).where(StoredFile.run_id == run_id))
+
+
 def record_file(
     db: Session,
     *,
@@ -631,20 +636,10 @@ def apply_pipeline_result(
             (KIND_WISHES, run.desires_name, "wishes.xlsx"),
             (KIND_PE, run.pe_name, "physical-education.xlsx"),
         ):
-            candidates = []
-            if original_name:
-                candidates.append(inputs_dir / original_name)
-            if not original_name or original_name != canonical_name:
-                candidates.append(inputs_dir / canonical_name)
-            for candidate in candidates:
-                if candidate.is_file():
-                    _record_file_once(
-                        db,
-                        run=run,
-                        kind=kind,
-                        path=candidate,
-                        original_name=original_name or candidate.name,
-                    )
+            candidate = inputs_dir / canonical_name
+            if not candidate.is_file() and original_name:
+                candidate = inputs_dir / Path(original_name).name
+            _record_file_once(db, run=run, kind=kind, path=candidate, original_name=original_name)
 
     for kind, raw_path in (
         (KIND_DATA_JSON, data_path_raw),

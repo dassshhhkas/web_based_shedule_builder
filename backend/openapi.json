@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "IENIM Schedule Builder API",
-    "description": "Web MVP API for the IENIM schedule builder. Week 1 covers catalog, wish import/read, background runs and board read endpoints.",
+    "description": "Web MVP API for the IENIM schedule builder. Semester questionnaires, background runs, downloads and manual schedule placement.",
     "version": "0.1.0"
   },
   "paths": {
@@ -574,6 +574,51 @@
         }
       }
     },
+    "/api/wishes/export.xlsx": {
+      "get": {
+        "tags": [
+          "wishes"
+        ],
+        "summary": "Export Wishes Excel",
+        "operationId": "export_wishes_excel_api_wishes_export_xlsx_get",
+        "parameters": [
+          {
+            "name": "semester_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Semester ID",
+              "title": "Semester Id"
+            },
+            "description": "Semester ID"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/wishes/{wish_id}": {
       "get": {
         "tags": [
@@ -704,48 +749,6 @@
                 "schema": {
                   "$ref": "#/components/schemas/WishListOut"
                 }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/wishes/export.xlsx": {
-      "get": {
-        "tags": [
-          "wishes"
-        ],
-        "summary": "Export Wishes Excel",
-        "operationId": "export_wishes_excel_api_wishes_export_xlsx_get",
-        "parameters": [
-          {
-            "name": "semester_id",
-            "in": "query",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "description": "Semester ID",
-              "title": "Semester Id"
-            },
-            "description": "Semester ID"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {}
               }
             }
           },
@@ -1188,6 +1191,7 @@
           "board"
         ],
         "summary": "Check Placement",
+        "description": "Check a tentative placement or move without changing the run result.",
         "operationId": "check_placement_api_board__run_id__check_post",
         "parameters": [
           {
@@ -1240,6 +1244,7 @@
           "board"
         ],
         "summary": "Place Lesson",
+        "description": "Preview placement by default. With save=true publish the validated JSON and Excel.",
         "operationId": "place_lesson_api_board__run_id__place_post",
         "parameters": [
           {
@@ -1249,6 +1254,16 @@
             "schema": {
               "type": "string",
               "title": "Run Id"
+            }
+          },
+          {
+            "name": "save",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Save"
             }
           }
         ],
@@ -1292,6 +1307,7 @@
           "board"
         ],
         "summary": "Move Lesson",
+        "description": "Validate a move to another slot and/or room without persisting it yet.",
         "operationId": "move_lesson_api_board__run_id__move_post",
         "parameters": [
           {
@@ -1456,6 +1472,13 @@
             "type": "array",
             "title": "Conflicts"
           },
+          "available_rooms": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Available Rooms"
+          },
           "meta": {
             "additionalProperties": true,
             "type": "object",
@@ -1478,26 +1501,42 @@
           },
           "courses_file": {
             "type": "string",
+            "format": "binary",
             "contentMediaType": "application/octet-stream",
             "title": "Courses File",
             "description": "courses.xlsx"
           },
           "rooms_file": {
             "type": "string",
+            "format": "binary",
             "contentMediaType": "application/octet-stream",
             "title": "Rooms File",
             "description": "rooms.xlsx"
           },
           "wishes_file": {
-            "type": "string",
-            "contentMediaType": "application/octet-stream",
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "binary",
+                "contentMediaType": "application/octet-stream"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Wishes File",
-            "description": "teacher wishes xlsx/json"
+            "description": "Teacher wishes Excel"
+          },
+          "use_semester_wishes": {
+            "type": "boolean",
+            "title": "Use Semester Wishes",
+            "default": false
           },
           "pe_file": {
             "anyOf": [
               {
                 "type": "string",
+                "format": "binary",
                 "contentMediaType": "application/octet-stream"
               },
               {
@@ -1532,8 +1571,7 @@
         "required": [
           "semester_id",
           "courses_file",
-          "rooms_file",
-          "wishes_file"
+          "rooms_file"
         ],
         "title": "Body_create_run_api_runs_post"
       },
@@ -1541,6 +1579,7 @@
         "properties": {
           "file": {
             "type": "string",
+            "format": "binary",
             "contentMediaType": "application/octet-stream",
             "title": "File",
             "description": "Spring wishes Excel file"
