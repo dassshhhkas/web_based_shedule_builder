@@ -75,6 +75,16 @@ def _is_physical_room(room_id: Any) -> bool:
     return not (upper.startswith("__ONLINE") or upper.startswith("__SPORT") or upper.startswith("__SLOT"))
 
 
+def lesson_uses_physical_room(lesson: dict[str, Any]) -> bool:
+    """Return whether the lesson occupies a real room (not online/sport/external)."""
+    venue = str(lesson.get("venue_type") or "").strip().casefold()
+    if venue in {"online", "sport", "external"}:
+        return False
+    if lesson.get("needs_physical_room") is False:
+        return False
+    return _is_physical_room(lesson.get("room_id"))
+
+
 def build_time_slot_index(time_slots: list[dict[str, Any]] | None) -> dict[tuple[str, int], dict[str, Any]]:
     index: dict[tuple[str, int], dict[str, Any]] = {}
     for slot in time_slots or []:
@@ -307,7 +317,13 @@ def conflict_reasons(
         if shared_groups:
             reasons.append(f"группа: {', '.join(sorted(shared_groups))}")
         other_room = str(other.get("room_id") or "")
-        if room and other_room and room == other_room and _is_physical_room(room):
+        if (
+            room
+            and other_room
+            and room == other_room
+            and lesson_uses_physical_room(lesson)
+            and lesson_uses_physical_room(other)
+        ):
             reasons.append(f"аудитория: {room}")
     # unique preserve order
     seen: set[str] = set()
@@ -363,8 +379,10 @@ def occupied_room_ids(
             continue
         if weeks and not week_sets_overlap(probe, lesson):
             continue
+        if not lesson_uses_physical_room(lesson):
+            continue
         room = str(lesson.get("room_id") or "")
-        if _is_physical_room(room):
+        if room:
             occupied.add(room)
     return occupied
 

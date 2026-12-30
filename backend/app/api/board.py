@@ -139,7 +139,7 @@ def _with_unplaced_id(item: dict[str, Any]) -> dict[str, Any]:
     return payload
 
 
-def _board_data(run: Run) -> tuple[dict[str, Any], list[dict[str, Any]], list[dict[str, Any]], dict[str, Any]]:
+def _load_board_state(run: Run) -> dict[str, Any]:
     from app.schedule_board import resolve_time_slots
 
     result = _load_result(run)
@@ -159,7 +159,206 @@ def _board_data(run: Run) -> tuple[dict[str, Any], list[dict[str, Any]], list[di
     meta.setdefault("status", result.get("status"))
     meta.setdefault("lessons_count", len(lessons))
     meta.setdefault("unplaced_instances", len(unplaced))
-    return result, lessons, unplaced, meta
+    return {
+        "result": result,
+        "source_data": source_data,
+        "schedule": schedule,
+        "time_slots": time_slots,
+        "lessons": lessons,
+        "unplaced": unplaced,
+        "meta": meta,
+    }
+
+
+def _board_data(run: Run) -> tuple[dict[str, Any], list[dict[str, Any]], list[dict[str, Any]], dict[str, Any]]:
+    state = _load_board_state(run)
+    return state["result"], state["lessons"], state["unplaced"], state["meta"]
+
+
+def _find_scheduled(state: dict[str, Any], instance_id: str) -> dict[str, Any] | None:
+    for lesson in state["schedule"]:
+        if str(lesson.get("instance_id") or "") == instance_id:
+            return lesson
+    return None
+
+
+def _find_reserved(state: dict[str, Any], instance_id: str) -> dict[str, Any] | None:
+    scheduled_ids = {str(row.get("instance_id") or "") for row in state["schedule"]}
+    for lesson in state["lessons"]:
+        if str(lesson.get("instance_id") or "") == instance_id and instance_id not in scheduled_ids:
+            return lesson
+    return None
+
+
+def _find_unplaced(state: dict[str, Any], instance_id: str) -> dict[str, Any] | None:
+    for item in state["unplaced"]:
+        if str(item.get("instance_id") or "") == instance_id:
+            return item
+    return None
+
+
+def _normalize_room_id(room_id: str | None) -> str | None:
+    if room_id is None:
+        return None
+    value = str(room_id).strip()
+    return value or None
+
+
+def _resolve_day(raw_day: str, state: dict[str, Any]) -> str | None:
+    """Match a request day case-insensitively and keep the day spelling used by the run."""
+    from app.schedule_board import DAYS
+
+    wanted = str(raw_day or "").strip().casefold()
+    if not wanted:
+        return None
+    known_days: list[str] = []
+    for slot in state["time_slots"]:
+        known_days.append(str(slot.get("day") or "").strip())
+    for lesson in state["lessons"]:
+        known_days.append(str(lesson.get("day") or "").strip())
+    known_days.extend(DAYS)
+    for day in known_days:
+        if day and day.casefold() == wanted:
+            return day
+    return None
+
+
+def _allowed_slot_indexes(state: dict[str, Any]) -> dict[str, set[int]]:
+    """Slots available for placement, keyed by case-folded day name."""
+    from app.schedule_board import DEFAULT_SLOT_INDEXES, DAYS
+
+    explicit_slots = list((state["source_data"] or {}).get("time_slots") or [])
+    allowed: dict[str, set[int]] = {}
+    if explicit_slots:
+        for slot in state["time_slots"]:
+            day = str(slot.get("day") or "").strip()
+            try:
+                slot_index = int(slot.get("slot_index") or 0)
+            except (TypeError, ValueError):
+                continue
+            if day and slot_index > 0:
+                allowed.setdefault(day.casefold(), set()).add(slot_index)
+        return allowed
+
+    # Without source time_slots the board infers only occupied pairs from the result.
+    # That is enough for rendering, but manual placement must also allow empty pairs.
+    max_slot_index = max(DEFAULT_SLOT_INDEXES)
+    observed_days = set(DAYS)
+    for slot in state["time_slots"]:
+        observed_days.add(str(slot.get("day") or "").strip())
+        try:
+            max_slot_index = max(max_slot_index, int(slot.get("slot_index") or 0))
+        except (TypeError, ValueError):
+            continue
+    for lesson in state["lessons"]:
+        observed_days.add(str(lesson.get("day") or "").strip())
+    for day in observed_days:
+        if day:
+            allowed[day.casefold()] = set(range(1, max_slot_index + 1))
+    return allowed
+
+
+def _ensure_slot_range(state: dict[str, Any], candidate: dict[str, Any]) -> None:
+    from app.schedule_board import slot_range
+
+    day = str(candidate.get("day") or "")
+    start, end = slot_range(candidate)
+    allowed = _allowed_slot_indexes(state).get(day.casefold(), set())
+    if start < 1 or end < start or any(index not in allowed for index in range(start, end + 1)):
+        raise HTTPException(
+            status_code=422,
+            detail=f"Slot range {start}-{end} is not available for day '{day}'.",
+        )
+
+
+def _scheduled_candidate(
+    state: dict[str, Any],
+    lesson: dict[str, Any],
+    *,
+    day: str,
+    slot_index: int,
+    room_id: str | None,
+) -> dict[str, Any]:
+    from app.schedule_board import move_lesson as move_schedule_lesson
+
+    instance_id = str(lesson.get("instance_id") or "")
+    updated = move_schedule_lesson(
+        state["schedule"],
+        instance_id,
+        day=day,
+        slot_index=slot_index,
+        room_id=room_id,
+        time_slots=state["time_slots"],
+    )
+    moved = next(
+        (row for row in updated if str(row.get("instance_id") or "") == instance_id),
+        None,
+    )
+    if moved is None:  # pragma: no cover - guarded by the lookup above
+        raise HTTPException(status_code=404, detail=f"Lesson not found: {instance_id}")
+    return moved
+
+
+def _unplaced_candidate(
+    state: dict[str, Any],
+    item: dict[str, Any],
+    *,
+    day: str,
+    slot_index: int,
+    room_id: str | None,
+) -> dict[str, Any]:
+    from app.schedule_board import build_lesson_from_unplaced
+
+    return build_lesson_from_unplaced(
+        item,
+        day=day,
+        slot_index=slot_index,
+        room_id=room_id or "",
+        source_data=state["source_data"],
+        time_slots=state["time_slots"],
+    )
+
+
+def _requires_physical_room(lesson: dict[str, Any]) -> bool:
+    venue = str(lesson.get("venue_type") or "").strip().casefold()
+    if venue in {"online", "sport", "external"}:
+        return False
+    return lesson.get("needs_physical_room") is not False
+
+
+def _conflicts_for(state: dict[str, Any], candidate: dict[str, Any]) -> list[dict[str, Any]]:
+    from app.schedule_board import conflict_map
+
+    mapping = conflict_map(state["lessons"], only=[candidate])
+    return [
+        {"instance_id": instance_id, "reasons": reasons}
+        for instance_id, reasons in mapping.items()
+    ]
+
+
+def _warnings_for(result: dict[str, Any], instance_id: str) -> list[dict[str, Any]]:
+    """Return unresolved run warnings linked to a lesson, without its "unplaced" warning."""
+    from app.schedule_board import index_warnings_by_entity
+
+    def fingerprint(item: dict[str, Any]) -> str:
+        return json.dumps(item, ensure_ascii=False, sort_keys=True, default=str)
+
+    unplaced_items = list(result.get("unplaced") or [])
+    unplaced_items.extend((result.get("warning_groups") or {}).get("unplaced") or [])
+    unplaced_fingerprints = {fingerprint(item) for item in unplaced_items}
+    warnings: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    for item in index_warnings_by_entity(result).get(str(instance_id), []):
+        key = fingerprint(item)
+        if (
+            key in unplaced_fingerprints
+            or key in seen
+            or str(item.get("code") or "") == "UNPLACEABLE_INSTANCE_DROPPED"
+        ):
+            continue
+        seen.add(key)
+        warnings.append(item)
+    return warnings
 
 
 @router.get("/{run_id}", response_model=BoardGridOut)
@@ -220,21 +419,184 @@ def get_unplaced(run_id: str, db: Session = Depends(get_db)) -> dict:
 
 
 @router.post("/{run_id}/check", response_model=ConflictCheckResponse)
-def check_placement(run_id: str, payload: ConflictCheckRequest) -> ConflictCheckResponse:
-    # Owned by Backend 4 (week 2).
-    raise HTTPException(status_code=501, detail="Not implemented yet (Backend 4): check placement.")
+def check_placement(
+    run_id: str,
+    payload: ConflictCheckRequest,
+    db: Session = Depends(get_db),
+) -> ConflictCheckResponse:
+    """Check a tentative placement or move without changing the run result."""
+    run = _get_run(db, run_id)
+    state = _load_board_state(run)
+    instance_id = payload.instance_id
+    day = _resolve_day(payload.day, state)
+    if day is None:
+        raise HTTPException(status_code=422, detail=f"Unknown day: {payload.day}")
+    room_id = _normalize_room_id(payload.room_id)
+
+    lesson = _find_scheduled(state, instance_id)
+    if lesson is not None:
+        candidate = _scheduled_candidate(
+            state,
+            lesson,
+            day=day,
+            slot_index=payload.slot_index,
+            room_id=room_id,
+        )
+    elif _find_reserved(state, instance_id) is not None:
+        raise HTTPException(
+            status_code=409,
+            detail=f"Lesson is preassigned and cannot be moved: {instance_id}",
+        )
+    else:
+        item = _find_unplaced(state, instance_id)
+        if item is None:
+            raise HTTPException(status_code=404, detail=f"Lesson not found: {instance_id}")
+        candidate = _unplaced_candidate(
+            state,
+            item,
+            day=day,
+            slot_index=payload.slot_index,
+            room_id=room_id,
+        )
+
+    _ensure_slot_range(state, candidate)
+    conflicts = _conflicts_for(state, candidate)
+    return ConflictCheckResponse(
+        ok=not conflicts,
+        conflicts=conflicts,
+        warnings=_warnings_for(state["result"], instance_id),
+    )
 
 
 @router.post("/{run_id}/place", response_model=PlacementResponse)
-def place_lesson(run_id: str, payload: PlacementRequest) -> PlacementResponse:
-    # Owned by Backend 4 (week 2).
-    raise HTTPException(status_code=501, detail="Not implemented yet (Backend 4): place lesson.")
+def place_lesson(
+    run_id: str,
+    payload: PlacementRequest,
+    db: Session = Depends(get_db),
+) -> PlacementResponse:
+    """Validate and build a placement for an unplaced lesson.
+
+    Week 2 returns the candidate lesson to the UI. Persisting the edited result
+    and rebuilding the Excel/JSON artifacts is the week 3 persistence step.
+    """
+    run = _get_run(db, run_id)
+    state = _load_board_state(run)
+    instance_id = payload.instance_id
+    if _find_scheduled(state, instance_id) is not None:
+        raise HTTPException(status_code=409, detail=f"Lesson is already in the schedule: {instance_id}")
+    if _find_reserved(state, instance_id) is not None:
+        raise HTTPException(
+            status_code=409,
+            detail=f"Lesson is preassigned and cannot be placed again: {instance_id}",
+        )
+    item = _find_unplaced(state, instance_id)
+    if item is None:
+        raise HTTPException(status_code=404, detail=f"Unplaced lesson not found: {instance_id}")
+    day = _resolve_day(payload.day, state)
+    if day is None:
+        raise HTTPException(status_code=422, detail=f"Unknown day: {payload.day}")
+    room_id = _normalize_room_id(payload.room_id)
+    warnings = _warnings_for(state["result"], instance_id)
+    candidate = _unplaced_candidate(
+        state,
+        item,
+        day=day,
+        slot_index=payload.slot_index,
+        room_id=room_id,
+    )
+    _ensure_slot_range(state, candidate)
+    if _requires_physical_room(candidate) and not room_id:
+        return PlacementResponse(
+            ok=False,
+            message="Не выбрана аудитория",
+            warnings=warnings,
+        )
+    conflicts = _conflicts_for(state, candidate)
+    if conflicts:
+        return PlacementResponse(
+            ok=False,
+            message="Занятие не размещено: есть конфликты",
+            conflicts=conflicts,
+            warnings=warnings,
+        )
+
+    from app.schedule_board import place_unplaced
+
+    updated = place_unplaced(
+        state["result"],
+        item,
+        day=day,
+        slot_index=payload.slot_index,
+        room_id=room_id or "",
+        source_data=state["source_data"],
+        time_slots=state["time_slots"],
+    )
+    placed = next(
+        (
+            row
+            for row in reversed(updated.get("schedule") or [])
+            if str(row.get("instance_id") or "") == instance_id
+        ),
+        candidate,
+    )
+    return PlacementResponse(
+        ok=True,
+        message="Занятие размещено",
+        warnings=warnings,
+        lesson=placed,
+    )
 
 
 @router.post("/{run_id}/move", response_model=PlacementResponse)
-def move_lesson(run_id: str, payload: PlacementRequest) -> PlacementResponse:
-    # Owned by Backend 4 (week 2).
-    raise HTTPException(status_code=501, detail="Not implemented yet (Backend 4): move lesson.")
+def move_lesson(
+    run_id: str,
+    payload: PlacementRequest,
+    db: Session = Depends(get_db),
+) -> PlacementResponse:
+    """Validate a move to another slot and/or room without persisting it yet."""
+    run = _get_run(db, run_id)
+    state = _load_board_state(run)
+    instance_id = payload.instance_id
+    lesson = _find_scheduled(state, instance_id)
+    if lesson is None:
+        if _find_reserved(state, instance_id) is not None:
+            raise HTTPException(
+                status_code=409,
+                detail=f"Lesson is preassigned and cannot be moved: {instance_id}",
+            )
+        if _find_unplaced(state, instance_id) is not None:
+            raise HTTPException(
+                status_code=409,
+                detail=f"Lesson is not in the schedule; use /place first: {instance_id}",
+            )
+        raise HTTPException(status_code=404, detail=f"Scheduled lesson not found: {instance_id}")
+    day = _resolve_day(payload.day, state)
+    if day is None:
+        raise HTTPException(status_code=422, detail=f"Unknown day: {payload.day}")
+    room_id = _normalize_room_id(payload.room_id)
+    candidate = _scheduled_candidate(
+        state,
+        lesson,
+        day=day,
+        slot_index=payload.slot_index,
+        room_id=room_id,
+    )
+    _ensure_slot_range(state, candidate)
+    warnings = _warnings_for(state["result"], instance_id)
+    conflicts = _conflicts_for(state, candidate)
+    if conflicts:
+        return PlacementResponse(
+            ok=False,
+            message="Занятие не перенесено: есть конфликты",
+            conflicts=conflicts,
+            warnings=warnings,
+        )
+    return PlacementResponse(
+        ok=True,
+        message="Занятие перенесено",
+        warnings=warnings,
+        lesson=candidate,
+    )
 
 
 @router.post("/{run_id}/export")
