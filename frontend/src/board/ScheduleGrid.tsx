@@ -1,5 +1,5 @@
 import { Fragment } from "react";
-import type { SolverLesson } from "../types";
+import type { BoardSlotSelection, SolverLesson } from "../types";
 import {
   SLOT_INDEXES,
   SLOT_TIMES_SHEET,
@@ -19,6 +19,9 @@ interface ScheduleGridProps {
   sizeSource: SolverLesson[];
   groups: string[];
   days: string[];
+  selectedSlot?: BoardSlotSelection | null;
+  highlightGroups?: string[];
+  onSelectSlot?: (selection: BoardSlotSelection) => void;
 }
 
 function LessonBlock({ lesson, continuation }: { lesson: SolverLesson; continuation: boolean }) {
@@ -36,7 +39,15 @@ function LessonBlock({ lesson, continuation }: { lesson: SolverLesson; continuat
   );
 }
 
-export function ScheduleGrid({ lessons, sizeSource, groups, days }: ScheduleGridProps) {
+export function ScheduleGrid({
+  lessons,
+  sizeSource,
+  groups,
+  days,
+  selectedSlot,
+  highlightGroups = [],
+  onSelectSlot,
+}: ScheduleGridProps) {
   if (!groups.length) {
     return <div className="k48-empty">Нет групп для выбранных фильтров.</div>;
   }
@@ -98,20 +109,39 @@ export function ScheduleGrid({ lessons, sizeSource, groups, days }: ScheduleGrid
                 const lesson = plan.byGroup[group][extraIndex];
                 const continuation = Boolean(lesson && slotRange(lesson).start < plan.slot);
                 const fill = lesson ? courseColor(lesson) : undefined;
+                const selected = selectedSlot?.day === day && selectedSlot.slot === plan.slot && selectedSlot.group_id === group;
+                const highlighted = highlightGroups.includes(group);
+                const className = [
+                  "k48-lesson",
+                  lesson ? "filled" : "",
+                  onSelectSlot ? "selectable" : "",
+                  selected ? "selected" : "",
+                  highlighted ? "target-group" : "",
+                ].filter(Boolean).join(" ");
                 cells.push(
                   <td
-                    className={`k48-lesson ${lesson ? "filled" : ""}`}
+                    className={className}
                     key={`${day}-${plan.slot}-${extraIndex}-${group}-lesson`}
                     style={fill ? { background: fill } : undefined}
                   >
-                    {lesson && <LessonBlock lesson={lesson} continuation={continuation} />}
+                    {onSelectSlot ? (
+                      <button
+                        type="button"
+                        className="k48-slot-button"
+                        aria-label={`Выбрать слот ${day}, пара ${plan.slot}, группа ${group}`}
+                        onClick={() => onSelectSlot({ day, slot: plan.slot, group_id: group })}
+                      >
+                        {lesson ? <LessonBlock lesson={lesson} continuation={continuation} /> : <span className="k48-slot-hint">Выбрать</span>}
+                      </button>
+                    ) : lesson ? <LessonBlock lesson={lesson} continuation={continuation} /> : null}
                   </td>,
                 );
                 cells.push(
                   <td
-                    className={`k48-room ${lesson ? "filled" : ""}`}
+                    className={`k48-room ${lesson ? "filled" : ""} ${selected ? "selected" : ""}`}
                     key={`${day}-${plan.slot}-${extraIndex}-${group}-room`}
                     style={fill ? { background: fill } : undefined}
+                    onClick={onSelectSlot ? () => onSelectSlot({ day, slot: plan.slot, group_id: group }) : undefined}
                   >
                     {lesson ? displayRoom(lesson.room_id) : ""}
                   </td>,

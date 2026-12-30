@@ -51,7 +51,7 @@ function RunDetails({ id }: { id: string }) {
       {run.status === "done" && <div className="run-actions">
         <a href={artifactUrl(id, "schedule.xlsx")} download>Скачать Excel</a>
         <a href={artifactUrl(id, "result.json")} download>Скачать JSON</a>
-        <a href="#board">Открыть сетку</a>
+        <a href={`#board?id=${encodeURIComponent(id)}`}>Открыть сетку</a>
       </div>}
     </>}
   </div></section>;

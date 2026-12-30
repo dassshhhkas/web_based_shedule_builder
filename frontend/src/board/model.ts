@@ -157,7 +157,7 @@ export function filterOptions(lessons: SolverLesson[]): BoardFilterOptions {
 export function lessonMatchesFilters(lesson: SolverLesson, filters: BoardFilters): boolean {
   if (filters.group_id && !lesson.group_ids.includes(filters.group_id)) return false;
   if (filters.teacher_id && !teacherIdsOf(lesson).includes(filters.teacher_id)) return false;
-  if (filters.room_id && displayRoom(lesson.room_id) !== filters.room_id) return false;
+  if (filters.room_id && displayRoom(lesson.room_id) !== filters.room_id && lesson.room_id !== filters.room_id) return false;
   if (filters.day && lesson.day !== filters.day) return false;
   return true;
 }
@@ -165,6 +165,15 @@ export function lessonMatchesFilters(lesson: SolverLesson, filters: BoardFilters
 export function unplacedMatchesFilters(item: UnplacedLesson, filters: BoardFilters): boolean {
   if (filters.group_id && !item.group_ids.includes(filters.group_id)) return false;
   return true;
+}
+
+export function warningText(warning: { message?: string; code?: string }): string {
+  return String(warning.message || warning.code || "Предупреждение");
+}
+
+export function conflictText(conflict: { instance_id: string; reasons: string[] }): string {
+  const reasons = conflict.reasons.length ? conflict.reasons.join("; ") : "есть пересечение";
+  return conflict.instance_id ? `${conflict.instance_id}: ${reasons}` : reasons;
 }
 
 export function visibleDays(filters: BoardFilters): string[] {

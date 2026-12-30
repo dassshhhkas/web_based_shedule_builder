@@ -394,6 +394,15 @@ def get_board(
             only=filtered_lessons,
         ).items()
     ]
+    available_rooms: list[str] = []
+    seen_rooms: set[str] = set()
+    for room in (_load_source_data(run).get("rooms") or []):
+        room_id = str(room.get("id") or room.get("name") or "").strip()
+        if room_id and room_id not in seen_rooms:
+            seen_rooms.add(room_id)
+            available_rooms.append(room_id)
+    if not available_rooms:
+        available_rooms = list(filter_options(lessons).get("rooms") or [])
     return BoardGridOut(
         run_id=run.id,
         semester_id=run.semester_id,
@@ -401,6 +410,7 @@ def get_board(
         lessons=filtered_lessons,
         unplaced=unplaced,
         conflicts=conflicts,
+        available_rooms=available_rooms,
         meta=meta,
     )
 

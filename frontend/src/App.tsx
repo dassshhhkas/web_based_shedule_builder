@@ -24,7 +24,7 @@ export default function App() {
   }, []);
 
   if (page === "runs") return <RunsPage key={route} />;
-  if (page === "board") return <BoardPage />;
+  if (page === "board") return <BoardPage key={route} />;
   if (page === "teachers") return <TeachersPage />;
   return <UploadPage />;
 }

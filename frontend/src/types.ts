@@ -110,11 +110,37 @@ export interface UnplacedLesson {
   message: string;
   course_id: string;
   entity_ids: string[];
+  instance_id?: string;
   name: string;
   group_ids: string[];
   students_needed?: number;
   requirements?: string[];
   cause_code?: string;
+}
+
+export interface BoardConflict {
+  instance_id: string;
+  reasons: string[];
+}
+
+export interface BoardWarning {
+  code?: string;
+  message?: string;
+  entity_ids?: string[];
+  [key: string]: unknown;
+}
+
+export interface BoardCheckRequest {
+  instance_id: string;
+  day: string;
+  slot_index: number;
+  room_id?: string | null;
+}
+
+export interface BoardCheckResponse {
+  ok: boolean;
+  conflicts: BoardConflict[];
+  warnings: BoardWarning[];
 }
 
 export interface ReservedEvent {
@@ -169,7 +195,15 @@ export interface BoardViewModel {
   lessons: SolverLesson[];
   unplaced: UnplacedLesson[];
   filters: BoardFilterOptions;
+  available_rooms: string[];
+  conflicts: BoardConflict[];
   meta: BoardMockResult["meta"];
+}
+
+export interface BoardSlotSelection {
+  day: string;
+  slot: number;
+  group_id: string;
 }
 export type RunStatus = "queued" | "running" | "done" | "failed";
 

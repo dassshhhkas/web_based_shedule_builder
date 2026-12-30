@@ -167,6 +167,7 @@ class BoardGridOut(APIModel):
     lessons: list[dict[str, Any]] = Field(default_factory=list)
     unplaced: list[dict[str, Any]] = Field(default_factory=list)
     conflicts: list[dict[str, Any]] = Field(default_factory=list)
+    available_rooms: list[str] = Field(default_factory=list)
     meta: dict[str, Any] = Field(default_factory=dict)
 
 
