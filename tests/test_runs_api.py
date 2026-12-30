@@ -54,29 +54,72 @@ class InlineQueue:
         return None
 
 
+def _make_fake_pipeline(
+    *,
+    status: str = "SUCCESS",
+    lessons: int = 2,
+    warnings: int = 0,
+    unplaced: int = 0,
+    errors: int = 0,
+    solve_time_sec: float = 0.25,
+    message: str | None = None,
+):
+    def fake_pipeline(**kwargs):
+        run_dir = kwargs["run_dir"]
+        (run_dir / "data.json").write_text("{}", encoding="utf-8")
+        result_payload = {
+            "status": status,
+            "schedule": [],
+            "errors": [],
+            "warnings": [],
+            "unplaced": [{"instance_id": f"unplaced-{index}"} for index in range(unplaced)],
+        }
+        if errors:
+            failure_message = message or "Нет решения"
+            result_payload["errors"] = [{"code": "SOLVER_ERROR", "message": failure_message}]
+            result_payload["message"] = failure_message
+        result_path = run_dir / "result.json"
+        result_path.write_text(json.dumps(result_payload, ensure_ascii=False), encoding="utf-8")
+        schedule_path = run_dir / kwargs["schedule_relpath"]
+        schedule_path.parent.mkdir(parents=True, exist_ok=True)
+        schedule_path.write_bytes(b"xlsx")
+        return {
+            "meta": {
+                "status": status,
+                "lessons": lessons,
+                "warnings": warnings,
+                "unplaced": unplaced,
+                "errors": errors,
+                "solve_time_sec": solve_time_sec,
+            },
+            "result": result_payload,
+            "data_path": run_dir / "data.json",
+            "result_path": result_path,
+            "schedule_path": schedule_path,
+        }
+
+    return fake_pipeline
+
+
+def _upload_files():
+    return {
+        "courses_file": ("courses.xlsx", b"courses"),
+        "rooms_file": ("rooms.xlsx", b"rooms"),
+        "wishes_file": ("wishes.xlsx", b"wishes"),
+    }
+
+
 def test_create_run_worker_artifacts_and_downloads(api_client, monkeypatch):
     client, sessions = api_client
 
     async def fake_pool(_redis_settings):
         return InlineQueue()
 
-    def fake_pipeline(**kwargs):
-        run_dir = kwargs["run_dir"]
-        (run_dir / "data.json").write_text("{}", encoding="utf-8")
-        result_path = run_dir / "result.json"
-        result_path.write_text(json.dumps({"schedule": []}), encoding="utf-8")
-        schedule_path = run_dir / kwargs["schedule_relpath"]
-        schedule_path.parent.mkdir(parents=True, exist_ok=True)
-        schedule_path.write_bytes(b"xlsx")
-        return {
-            "meta": {"lessons": 2, "warnings": 1, "unplaced": 0, "errors": 0, "solve_time_sec": 0.25},
-            "data_path": run_dir / "data.json",
-            "result_path": result_path,
-            "schedule_path": schedule_path,
-        }
-
     monkeypatch.setattr("backend.app.api.runs.create_pool", fake_pool)
-    monkeypatch.setattr("backend.app.worker.run_pipeline", fake_pipeline)
+    monkeypatch.setattr(
+        "backend.app.worker.run_pipeline",
+        _make_fake_pipeline(status="SUCCESS", lessons=2, warnings=1),
+    )
     response = client.post(
         "/api/runs",
         data={"semester_id": "semester-1", "strategy": "two_phase", "schedule_path": "exports/custom.xlsx"},
@@ -92,6 +135,7 @@ def test_create_run_worker_artifacts_and_downloads(api_client, monkeypatch):
         run = db.get(Run, run_id)
         assert run is not None
         assert run.status == "done"
+        assert run.is_partial is False
         assert run.lessons_count == 2
         assert run.schedule_xlsx_path
         assert run.schedule_xlsx_path.endswith("custom.xlsx")
@@ -101,6 +145,160 @@ def test_create_run_worker_artifacts_and_downloads(api_client, monkeypatch):
     assert client.get(f"/api/runs/{run_id}/artifacts/result.json").status_code == 200
     assert client.get(f"/api/runs/{run_id}/artifacts/schedule.xlsx").content == b"xlsx"
     assert client.get("/api/runs?semester_id=semester-1").json()["total"] == 1
+
+
+def test_partial_run_is_done_and_keeps_unplaced_artifacts(api_client, monkeypatch):
+    client, sessions = api_client
+
+    async def fake_pool(_redis_settings):
+        return InlineQueue()
+
+    monkeypatch.setattr("backend.app.api.runs.create_pool", fake_pool)
+    monkeypatch.setattr(
+        "backend.app.worker.run_pipeline",
+        _make_fake_pipeline(status="SUCCESS_WITH_WARNINGS", lessons=3, warnings=5, unplaced=2),
+    )
+    response = client.post(
+        "/api/runs",
+        data={"semester_id": "semester-1"},
+        files=_upload_files(),
+    )
+    assert response.status_code == 201, response.text
+    run_id = response.json()["run_id"]
+
+    with sessions() as db:
+        run = db.get(Run, run_id)
+        assert run is not None
+        assert run.status == "done"
+        assert run.is_partial is True
+        assert run.unplaced_count == 2
+        assert run.error_message is None
+        assert (Path(run.run_dir) / "success").is_file()
+
+    status_payload = client.get(f"/api/runs/{run_id}/status").json()
+    assert status_payload["status"] == "done"
+    assert status_payload["is_partial"] is True
+    assert status_payload["unplaced_count"] == 2
+    result_response = client.get(f"/api/runs/{run_id}/artifacts/result.json")
+    assert result_response.status_code == 200
+    assert len(result_response.json()["unplaced"]) == 2
+    assert client.get(f"/api/runs/{run_id}/artifacts/schedule.xlsx").status_code == 200
+
+
+def test_soft_warnings_without_unplaced_are_not_partial(api_client, monkeypatch):
+    client, sessions = api_client
+
+    async def fake_pool(_redis_settings):
+        return InlineQueue()
+
+    monkeypatch.setattr("backend.app.api.runs.create_pool", fake_pool)
+    monkeypatch.setattr(
+        "backend.app.worker.run_pipeline",
+        _make_fake_pipeline(status="SUCCESS_WITH_WARNINGS", lessons=2, warnings=3, unplaced=0),
+    )
+    response = client.post(
+        "/api/runs",
+        data={"semester_id": "semester-1"},
+        files=_upload_files(),
+    )
+    assert response.status_code == 201, response.text
+    run_id = response.json()["run_id"]
+
+    with sessions() as db:
+        run = db.get(Run, run_id)
+        assert run is not None
+        assert run.status == "done"
+        assert run.is_partial is False
+        assert run.unplaced_count == 0
+        assert run.warnings_count == 3
+        assert run.error_message is None
+
+
+@pytest.mark.parametrize("solver_status", ["ERROR", "NO_SOLUTION"])
+def test_solver_error_marks_run_failed_and_removes_artifacts(
+    api_client, monkeypatch, solver_status
+):
+    client, sessions = api_client
+
+    async def fake_pool(_redis_settings):
+        return InlineQueue()
+
+    monkeypatch.setattr("backend.app.api.runs.create_pool", fake_pool)
+    monkeypatch.setattr(
+        "backend.app.worker.run_pipeline",
+        _make_fake_pipeline(
+            status=solver_status,
+            lessons=0,
+            warnings=2,
+            errors=1,
+            message="Нет подходящего решения",
+        ),
+    )
+    response = client.post(
+        "/api/runs",
+        data={"semester_id": "semester-1"},
+        files=_upload_files(),
+    )
+    assert response.status_code == 201, response.text
+    run_id = response.json()["run_id"]
+
+    with sessions() as db:
+        run = db.get(Run, run_id)
+        assert run is not None
+        assert run.status == "failed"
+        assert run.error_message == "Нет подходящего решения"
+        assert run.errors_count == 1
+        assert run.is_partial is False
+        assert run.finished_at is not None
+        assert run.data_json_path is None
+        assert run.result_json_path is None
+        assert run.schedule_xlsx_path is None
+        assert not Path(run.run_dir).exists()
+
+    assert client.get(f"/api/runs/{run_id}/status").json()["status"] == "failed"
+    assert client.get(f"/api/runs/{run_id}/artifacts/result.json").status_code == 404
+    assert client.get(f"/api/runs/{run_id}/artifacts/schedule.xlsx").status_code == 404
+
+
+def test_worker_reports_running_status_and_progress(api_client, monkeypatch, tmp_path):
+    _, sessions = api_client
+    from backend.app.worker import run_schedule_job
+
+    with sessions() as db:
+        run_dir = tmp_path / "storage" / "runs" / "run-progress"
+        (run_dir / "inputs").mkdir(parents=True)
+        (run_dir / "inputs" / "courses.xlsx").write_bytes(b"courses")
+        (run_dir / "inputs" / "rooms.xlsx").write_bytes(b"rooms")
+        (run_dir / "inputs" / "wishes.xlsx").write_bytes(b"wishes")
+        db.add(Run(id="run-progress", semester_id="semester-1", run_dir=str(run_dir)))
+        db.commit()
+
+    base_pipeline = _make_fake_pipeline(status="SUCCESS")
+    observed = []
+
+    def fake_pipeline(**kwargs):
+        for message in ("Парсинг Excel…", "Экспорт Excel…"):
+            kwargs["on_status"](message)
+            with sessions() as db:
+                run = db.get(Run, "run-progress")
+                observed.append((run.status, run.progress_message, run.started_at))
+        return base_pipeline(**kwargs)
+
+    monkeypatch.setattr("backend.app.worker.run_pipeline", fake_pipeline)
+    import asyncio
+
+    asyncio.run(run_schedule_job({}, "run-progress"))
+
+    assert [(status, message) for status, message, _ in observed] == [
+        ("running", "Парсинг Excel…"),
+        ("running", "Экспорт Excel…"),
+    ]
+    assert all(started_at is not None for _, _, started_at in observed)
+    with sessions() as db:
+        run = db.get(Run, "run-progress")
+        assert run.status == "done"
+        assert run.progress_message == "Schedule calculation completed"
+        assert run.is_partial is False
 
 
 def test_create_run_rejects_unknown_semester(api_client):
@@ -180,7 +378,14 @@ def test_worker_failure_marks_failed_and_removes_directory(api_client, monkeypat
         (run_dir / "inputs" / "courses.xlsx").write_bytes(b"courses")
         (run_dir / "inputs" / "rooms.xlsx").write_bytes(b"rooms")
         (run_dir / "inputs" / "wishes.xlsx").write_bytes(b"wishes")
-        run = Run(id="run-failure", semester_id="semester-1", run_dir=str(run_dir))
+        run = Run(
+            id="run-failure",
+            semester_id="semester-1",
+            run_dir=str(run_dir),
+            data_json_path=str(run_dir / "data.json"),
+            result_json_path=str(run_dir / "result.json"),
+            schedule_xlsx_path=str(run_dir / "schedule.xlsx"),
+        )
         db.add(run)
         db.commit()
 
@@ -192,4 +397,8 @@ def test_worker_failure_marks_failed_and_removes_directory(api_client, monkeypat
         run = db.get(Run, "run-failure")
         assert run.status == "failed"
         assert run.error_message == "bad input"
+        assert run.is_partial is False
+        assert run.data_json_path is None
+        assert run.result_json_path is None
+        assert run.schedule_xlsx_path is None
         assert not run_dir.exists()
