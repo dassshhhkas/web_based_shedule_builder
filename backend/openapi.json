@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "IENIM Schedule Builder API",
-    "description": "Web MVP API contract for the IENIM schedule builder. B1 owns foundation/storage/semesters; B2/B3/B4 endpoints are stubbed in the contract.",
+    "description": "Web MVP API for the IENIM schedule builder. Week 1 covers catalog, wish import/read, background runs and board read endpoints.",
     "version": "0.1.0"
   },
   "paths": {
@@ -34,6 +34,20 @@
         ],
         "summary": "List Semesters",
         "operationId": "list_semesters_api_semesters_get",
+        "parameters": [
+          {
+            "name": "include_archived",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Include archived semesters in the list",
+              "default": true,
+              "title": "Include Archived"
+            },
+            "description": "Include archived semesters in the list"
+          }
+        ],
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -41,6 +55,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/SemesterListOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
                 }
               }
             }
@@ -54,14 +78,14 @@
         "summary": "Create Semester",
         "operationId": "create_semester_api_semesters_post",
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/SemesterCreate"
               }
             }
-          },
-          "required": true
+          }
         },
         "responses": {
           "201": {
@@ -225,6 +249,151 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/SemesterOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/semesters/{semester_id}/archive": {
+      "post": {
+        "tags": [
+          "semesters"
+        ],
+        "summary": "Archive Semester",
+        "description": "Archive semester non-destructively.\n\nNever deletes wishes, runs, file metadata or files on disk. If the semester\nwas active, the newest remaining non-archived semester becomes active.",
+        "operationId": "archive_semester_api_semesters__semester_id__archive_post",
+        "parameters": [
+          {
+            "name": "semester_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Semester Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SemesterOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/semesters/{semester_id}/files": {
+      "get": {
+        "tags": [
+          "semesters"
+        ],
+        "summary": "List Semester Files",
+        "description": "Return stored file metadata for this semester (never touches files on disk).\n\nWorks for archived semesters too (metadata reading is non-destructive).",
+        "operationId": "list_semester_files_api_semesters__semester_id__files_get",
+        "parameters": [
+          {
+            "name": "semester_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Semester Id"
+            }
+          },
+          {
+            "name": "run_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Filter by run ID",
+              "title": "Run Id"
+            },
+            "description": "Filter by run ID"
+          },
+          {
+            "name": "kind",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Filter by kind (courses, rooms, wishes, pe, result_json, schedule_xlsx, ...)",
+              "title": "Kind"
+            },
+            "description": "Filter by kind (courses, rooms, wishes, pe, result_json, schedule_xlsx, ...)"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 1000,
+              "minimum": 1,
+              "default": 100,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StoredFileListOut"
                 }
               }
             }
@@ -1352,6 +1521,11 @@
             "type": "boolean",
             "title": "Parse Room Occupancy",
             "default": false
+          },
+          "schedule_path": {
+            "type": "string",
+            "title": "Schedule Path",
+            "default": "schedule.xlsx"
           }
         },
         "type": "object",
@@ -2034,6 +2208,110 @@
         },
         "type": "object",
         "title": "SemesterUpdate"
+      },
+      "StoredFileListOut": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/StoredFileOut"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "total"
+        ],
+        "title": "StoredFileListOut"
+      },
+      "StoredFileOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "semester_id": {
+            "type": "string",
+            "title": "Semester Id"
+          },
+          "run_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Run Id"
+          },
+          "kind": {
+            "type": "string",
+            "title": "Kind"
+          },
+          "original_name": {
+            "type": "string",
+            "title": "Original Name"
+          },
+          "stored_path": {
+            "type": "string",
+            "title": "Stored Path"
+          },
+          "size_bytes": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Size Bytes"
+          },
+          "sha256": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sha256"
+          },
+          "content_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Content Type"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "semester_id",
+          "kind",
+          "original_name",
+          "stored_path",
+          "created_at"
+        ],
+        "title": "StoredFileOut"
       },
       "ValidationError": {
         "properties": {
