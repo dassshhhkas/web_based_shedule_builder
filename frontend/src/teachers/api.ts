@@ -115,7 +115,10 @@ export async function loadTeacherWorkspace(): Promise<TeacherWorkspace> {
   };
 }
 
-function wishPayload(entry: WishEntry) {
+export type WishDraft = Omit<WishEntry, "id" | "source" | "created_at" | "updated_at"> &
+  Partial<Pick<WishEntry, "id" | "source" | "created_at" | "updated_at">>;
+
+function wishPayload(entry: WishDraft) {
   return {
     teacher: entry.teacher,
     discipline: entry.discipline,
@@ -133,13 +136,16 @@ function wishPayload(entry: WishEntry) {
   };
 }
 
-export async function saveWish(entry: WishEntry): Promise<WishEntry> {
+export async function saveWish(entry: WishDraft): Promise<WishEntry> {
   if (USE_MOCK_API) {
     await delay(MOCK_DELAY_MS);
+    const now = new Date().toISOString();
     const saved: WishEntry = {
       ...entry,
-      source: entry.source || "website",
-      updated_at: new Date().toISOString(),
+      id: entry.id ?? crypto.randomUUID(),
+      source: "website",
+      created_at: entry.created_at ?? now,
+      updated_at: now,
     };
     try {
       const stored = readMockWishes();
@@ -153,8 +159,9 @@ export async function saveWish(entry: WishEntry): Promise<WishEntry> {
     return saved;
   }
 
-  const response = await fetch(`${API_BASE}/wishes/${encodeURIComponent(entry.id)}`, {
-    method: "PUT",
+  const path = entry.id ? `/wishes/${encodeURIComponent(entry.id)}` : "/wishes";
+  const response = await fetch(API_BASE + path, {
+    method: entry.id ? "PUT" : "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ ...wishPayload(entry), semester_id: entry.semester_id }),
   });

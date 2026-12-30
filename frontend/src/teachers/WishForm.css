@@ -1,0 +1,35 @@
+.wish-form { container-type: inline-size; font-size: 12px; color: #47546b; }
+.wish-form fieldset { border: 0; min-width: 0; margin: 0 0 16px; padding: 0; }
+.wish-form h3 { margin: 22px 0 10px; padding-top: 16px; border-top: 1px solid #eef0f4; font-size: 14px; color: #242b3f; }
+.wish-form p { margin: 6px 0; line-height: 1.5; }
+.wish-fields, .wish-equipment { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.wish-form label { display: grid; gap: 6px; font-weight: 600; min-width: 0; }
+.wish-form :is(input:not([type=checkbox]), select, textarea) {
+  font: inherit; font-weight: 400; color: #34425b; padding: 10px;
+  min-width: 0; width: 100%; background: white; border: 1px solid #dfe4ed; border-radius: 8px;
+}
+.wish-form textarea { resize: vertical; }
+.wish-form :focus-visible { outline: 2px solid #5368df; outline-offset: 1px; }
+.wish-form table { width: 100%; table-layout: fixed; border-spacing: 4px; margin: 6px 0 12px; }
+.wish-form th { font-size: 11px; color: #657086; padding: 4px 0; }
+.wish-form td { padding: 0; }
+.wish-form [data-mark] { display: grid; place-items: center; border: 0; border-radius: 6px; font-weight: 700; }
+.wish-form [data-mark="0"] { background: #eaf7f1; color: #237b60; }
+.wish-form [data-mark="1"] { background: #fff1c8; color: #906110; }
+.wish-form [data-mark="2"] { background: #ffe4e7; color: #af3446; }
+.wish-form td button { width: 100%; height: 35px; font-size: 16px; }
+.wish-form td button:hover { filter: brightness(.94); }
+.wish-legend { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.wish-legend span { display: flex; align-items: center; gap: 5px; font-size: 11px; }
+.wish-legend b { width: 20px; height: 20px; }
+.wish-warning { color: #8d5911; }
+.wish-equipment { margin-bottom: 18px; gap: 6px; }
+.wish-equipment label { display: flex; align-items: center; cursor: pointer; min-height: 30px; font-weight: 400; }
+.wish-equipment input { accent-color: #4b61e4; width: 16px; height: 16px; flex: none; }
+.wish-form .notice { margin-bottom: 0; padding: 12px; }
+@container (max-width: 420px) {
+  .wish-fields, .wish-equipment { grid-template-columns: 1fr; }
+  .wish-form table { border-spacing: 2px 4px; }
+  .wish-form .teacher-card-head, .wish-form .form-footer { flex-direction: column; align-items: stretch; }
+  .wish-form .teacher-status-badge { align-self: flex-start; }
+}
